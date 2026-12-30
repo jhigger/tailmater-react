@@ -9,25 +9,15 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TypographyRouteImport } from './routes/typography'
-import { Route as ShapeRouteImport } from './routes/shape'
-import { Route as ElevationRouteImport } from './routes/elevation'
-import { Route as ColorsRouteImport } from './routes/colors'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ColorsRouteImport } from './routes/colors'
+import { Route as ElevationRouteImport } from './routes/elevation'
+import { Route as ShapeRouteImport } from './routes/shape'
+import { Route as TypographyRouteImport } from './routes/typography'
 
-const TypographyRoute = TypographyRouteImport.update({
-  id: '/typography',
-  path: '/typography',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ShapeRoute = ShapeRouteImport.update({
-  id: '/shape',
-  path: '/shape',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ElevationRoute = ElevationRouteImport.update({
-  id: '/elevation',
-  path: '/elevation',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ColorsRoute = ColorsRouteImport.update({
@@ -35,9 +25,19 @@ const ColorsRoute = ColorsRouteImport.update({
   path: '/colors',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ElevationRoute = ElevationRouteImport.update({
+  id: '/elevation',
+  path: '/elevation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShapeRoute = ShapeRouteImport.update({
+  id: '/shape',
+  path: '/shape',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TypographyRoute = TypographyRouteImport.update({
+  id: '/typography',
+  path: '/typography',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -81,25 +81,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/typography': {
-      id: '/typography'
-      path: '/typography'
-      fullPath: '/typography'
-      preLoaderRoute: typeof TypographyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/shape': {
-      id: '/shape'
-      path: '/shape'
-      fullPath: '/shape'
-      preLoaderRoute: typeof ShapeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/elevation': {
-      id: '/elevation'
-      path: '/elevation'
-      fullPath: '/elevation'
-      preLoaderRoute: typeof ElevationRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/colors': {
@@ -109,11 +95,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ColorsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/elevation': {
+      id: '/elevation'
+      path: '/elevation'
+      fullPath: '/elevation'
+      preLoaderRoute: typeof ElevationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shape': {
+      id: '/shape'
+      path: '/shape'
+      fullPath: '/shape'
+      preLoaderRoute: typeof ShapeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/typography': {
+      id: '/typography'
+      path: '/typography'
+      fullPath: '/typography'
+      preLoaderRoute: typeof TypographyRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
