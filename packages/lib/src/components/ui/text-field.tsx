@@ -145,8 +145,8 @@ function TextField({
 }
 
 /**
- * Connects up to three related `TextField`s or `ComboboxInput`s, such as the parts of an
- * address. Name the group with `aria-label` or `aria-labelledby`.
+ * Connects up to three related `TextField`s, `ComboboxInput`s or `SelectTrigger`s, such as
+ * the parts of an address. Name the group with `aria-label` or `aria-labelledby`.
  */
 function TextFieldGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -155,7 +155,7 @@ function TextFieldGroup({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="text-field-group"
       className={cn(
         // Not `:first-child` and `:last-child`: a `Combobox` can add hidden inputs.
-        "flex w-full flex-col gap-0.5 [&>[data-slot=text-field]:not(:first-of-type)]:[--text-field-top:var(--corner-extra-small)] [&>[data-slot=text-field]:not(:last-of-type)]:[--text-field-bottom:var(--corner-extra-small)]",
+        "flex w-full flex-col gap-0.5 [&>:is([data-slot=text-field],[data-slot=select-field]):not(:first-of-type)]:[--text-field-top:var(--corner-extra-small)] [&>:is([data-slot=text-field],[data-slot=select-field]):not(:last-of-type)]:[--text-field-bottom:var(--corner-extra-small)]",
         className
       )}
       {...props}

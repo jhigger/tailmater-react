@@ -4,6 +4,16 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogMedia,
+  AlertDialogTitle,
+  AlertDialogTrigger,
   Avatar,
   AvatarFallback,
   AvatarImage,
@@ -32,6 +42,16 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
+  ContextMenu,
+  ContextMenuCheckboxItem,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuSeparator,
+  ContextMenuShortcut,
+  ContextMenuSub,
+  ContextMenuSubContent,
+  ContextMenuSubTrigger,
+  ContextMenuTrigger,
   DatePicker,
   DatePickerDialogContent,
   DateRangePickerDialogContent,
@@ -86,6 +106,17 @@ import {
   ListItemMedia,
   ListItemTitle,
   ListItemTrailing,
+  Menubar,
+  MenubarCheckboxItem,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarSeparator,
+  MenubarShortcut,
+  MenubarSub,
+  MenubarSubContent,
+  MenubarSubTrigger,
+  MenubarTrigger,
   NavigationBar,
   NavigationItem,
   NavigationRail,
@@ -117,6 +148,14 @@ import {
   SearchResultGroup,
   SearchResultLabel,
   SearchResults,
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
   Separator,
   Shape,
   Sheet,
@@ -796,6 +835,51 @@ function CarouselDemos() {
   );
 }
 
+function AlertDialogDemo() {
+  const [isOpen, setIsOpen] = React.useState(false);
+
+  return (
+    <>
+      <AlertDialog open={isOpen} onOpenChange={setIsOpen}>
+        <AlertDialogTrigger render={<Button variant="secondary" />}>
+          Delete photos
+        </AlertDialogTrigger>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete 3 photos?</AlertDialogTitle>
+            <AlertDialogDescription>
+              They will also disappear from your other devices. You cannot undo this.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={() => setIsOpen(false)}>Delete</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+      <AlertDialog>
+        <AlertDialogTrigger render={<Button variant="secondary" />}>
+          With an icon
+        </AlertDialogTrigger>
+        <AlertDialogContent size="sm">
+          <AlertDialogHeader>
+            <AlertDialogMedia>
+              <Icon>restart_alt</Icon>
+            </AlertDialogMedia>
+            <AlertDialogTitle>Settings were reset</AlertDialogTitle>
+            <AlertDialogDescription>
+              An update changed your settings. You can set them again at any time.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Got it</AlertDialogCancel>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
+  );
+}
+
 function Containment() {
   return (
     <Section id="containment" title="Containment">
@@ -991,6 +1075,10 @@ function Containment() {
               <TextField label="Event name" className="max-w-md" />
             </DialogContent>
           </Dialog>
+        </Demo>
+
+        <Demo title="Alert dialog" className="flex flex-wrap gap-4">
+          <AlertDialogDemo />
         </Demo>
       </div>
 
@@ -1479,6 +1567,78 @@ function Navigation() {
           </DropdownMenu>
         ))}
       </Demo>
+      <Demo title="Context menu">
+        <ContextMenu>
+          <ContextMenuTrigger className="flex h-36 w-80 max-w-full items-center justify-center rounded-(--corner-large) border border-dashed border-border type-body-medium text-muted-foreground">
+            Right-click or hold here
+          </ContextMenuTrigger>
+          <ContextMenuContent>
+            <ContextMenuItem>
+              <Icon>content_cut</Icon>
+              Cut
+              <ContextMenuShortcut>⌘X</ContextMenuShortcut>
+            </ContextMenuItem>
+            <ContextMenuItem>
+              <Icon>content_copy</Icon>
+              Copy
+              <ContextMenuShortcut>⌘C</ContextMenuShortcut>
+            </ContextMenuItem>
+            <ContextMenuItem disabled>
+              <Icon>content_paste</Icon>
+              Paste
+              <ContextMenuShortcut>⌘V</ContextMenuShortcut>
+            </ContextMenuItem>
+            <ContextMenuSeparator />
+            <ContextMenuCheckboxItem defaultChecked>Show grid</ContextMenuCheckboxItem>
+            <ContextMenuSub>
+              <ContextMenuSubTrigger>Share</ContextMenuSubTrigger>
+              <ContextMenuSubContent>
+                <ContextMenuItem>Email</ContextMenuItem>
+                <ContextMenuItem>Copy link</ContextMenuItem>
+              </ContextMenuSubContent>
+            </ContextMenuSub>
+          </ContextMenuContent>
+        </ContextMenu>
+      </Demo>
+      <Demo title="Menubar" className="w-[360px] max-w-full">
+        <Menubar aria-label="Document">
+          <MenubarMenu>
+            <MenubarTrigger>File</MenubarTrigger>
+            <MenubarContent>
+              <MenubarItem>
+                New
+                <MenubarShortcut>⌘N</MenubarShortcut>
+              </MenubarItem>
+              <MenubarSub>
+                <MenubarSubTrigger>Open recent</MenubarSubTrigger>
+                <MenubarSubContent>
+                  <MenubarItem>Budget</MenubarItem>
+                  <MenubarItem>Travel plan</MenubarItem>
+                </MenubarSubContent>
+              </MenubarSub>
+              <MenubarSeparator />
+              <MenubarItem>
+                Print
+                <MenubarShortcut>⌘P</MenubarShortcut>
+              </MenubarItem>
+            </MenubarContent>
+          </MenubarMenu>
+          <MenubarMenu>
+            <MenubarTrigger>Edit</MenubarTrigger>
+            <MenubarContent>
+              <MenubarItem>Undo</MenubarItem>
+              <MenubarItem disabled>Redo</MenubarItem>
+            </MenubarContent>
+          </MenubarMenu>
+          <MenubarMenu>
+            <MenubarTrigger>View</MenubarTrigger>
+            <MenubarContent>
+              <MenubarCheckboxItem defaultChecked>Ruler</MenubarCheckboxItem>
+              <MenubarCheckboxItem>Outline</MenubarCheckboxItem>
+            </MenubarContent>
+          </MenubarMenu>
+        </Menubar>
+      </Demo>
     </Section>
   );
 }
@@ -1811,6 +1971,68 @@ const cities = [
   "Quezon City",
 ];
 
+const themes = { system: "Follow the system", light: "Light", dark: "Dark" };
+
+function SelectDemo() {
+  return (
+    <>
+      {(["filled", "outlined"] as const).map((variant) => (
+        <Select key={variant} items={themes}>
+          <SelectTrigger
+            variant={variant}
+            label="Theme"
+            description="You can change it later"
+            leading={<Icon>palette</Icon>}
+          >
+            <SelectValue placeholder="Choose one" />
+          </SelectTrigger>
+          <SelectContent>
+            {Object.entries(themes).map(([value, label]) => (
+              <SelectItem key={value} value={value}>
+                {label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      ))}
+      <Select>
+        <SelectTrigger label="Time zone" error="Choose a time zone">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            <SelectLabel>Asia</SelectLabel>
+            <SelectItem value="Manila">Manila</SelectItem>
+            <SelectItem value="Tokyo">Tokyo</SelectItem>
+            <SelectItem value="Jakarta">Jakarta</SelectItem>
+          </SelectGroup>
+          <SelectSeparator />
+          <SelectGroup>
+            <SelectLabel>Europe</SelectLabel>
+            <SelectItem value="Berlin">Berlin</SelectItem>
+            <SelectItem value="Lisbon">Lisbon</SelectItem>
+            <SelectItem value="Oslo" disabled>
+              Oslo
+            </SelectItem>
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+      <Select defaultValue="Name">
+        <SelectTrigger size="sm" variant="outlined" label="Sort by">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {["Name", "Date", "Size"].map((value) => (
+            <SelectItem key={value} value={value}>
+              {value}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </>
+  );
+}
+
 function TextInputs() {
   return (
     <Section id="text-inputs" title="Text inputs">
@@ -1856,6 +2078,9 @@ function TextInputs() {
           </Combobox>
         </Demo>
       ))}
+      <Demo title="Select" className="flex w-[360px] max-w-full flex-col gap-6 pt-2">
+        <SelectDemo />
+      </Demo>
       <Demo title="Connected fields" className="w-[360px] max-w-full pt-2">
         <TextFieldGroup aria-label="Address">
           <TextField label="Street" autoComplete="address-line1" />

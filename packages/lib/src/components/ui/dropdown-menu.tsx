@@ -87,7 +87,7 @@ function DropdownMenuContent({
           className={cn(
             "z-50 max-h-(--available-height) w-max max-w-[min(17.5rem,var(--available-width))] min-w-[max(7rem,var(--anchor-width))] origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-(--menu-corner) text-(color:--menu-foreground) transition-[scale,opacity,border-radius] outline-none motion-spatial-fast data-closed:overflow-hidden data-ending-style:scale-80 data-ending-style:opacity-0 data-ending-style:motion-effects-fast data-starting-style:scale-80 data-starting-style:opacity-0 motion-reduce:data-ending-style:scale-100 motion-reduce:data-starting-style:scale-100",
             // A menu gets smaller corners while one of its submenus is open.
-            "[--menu-corner:var(--corner-large)] has-[[data-slot=dropdown-menu-sub-trigger][data-popup-open]]:[--menu-corner:var(--corner-small)]",
+            "[--menu-corner:var(--corner-large)] has-[[aria-haspopup=menu][data-popup-open]]:[--menu-corner:var(--corner-small)]",
             menuColors[menuColor],
             grouped
               ? // The groups have the background. A `box-shadow` on them would be cut off here.
@@ -216,7 +216,7 @@ function DropdownMenuSubTrigger({
 function DropdownMenuSubContent({
   align = "start",
   alignOffset = 0,
-  side = "right",
+  side = "inline-end",
   sideOffset = 0,
   className,
   ...props

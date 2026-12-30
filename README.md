@@ -105,7 +105,7 @@ For spacing, use Tailwind's own classes. Its scale covers every Material step.
 
 | Source | Components |
 |--------|------------|
-| shadcn/ui, restyled | Accordion, Avatar, Badge, Button, Button Group, Calendar, Card, Carousel, Checkbox, Combobox, Dialog, Drawer, Dropdown Menu, Field, Input, Label, Progress, Radio Group, Separator, Sheet, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
+| shadcn/ui, restyled | Accordion, Alert Dialog, Avatar, Badge, Button, Button Group, Calendar, Card, Carousel, Checkbox, Combobox, Context Menu, Dialog, Drawer, Dropdown Menu, Field, Input, Label, Menubar, Progress, Radio Group, Select, Separator, Sheet, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
 | Material only | App Bar (the bottom one is deprecated), Chip, Circular Progress, Date Picker, FAB, FAB Menu, Icon, Icon Button, List, Navigation Bar, Navigation Drawer (deprecated), Navigation Item, Navigation Rail, Notification Badge, Rich Tooltip, Scroll Field, Search, Segmented Button (deprecated), Shape, Split Button, Text Field, Time Picker, Toolbar |
 
 Chart is planned.
@@ -148,14 +148,16 @@ Chart is planned.
 | Segmented button | A connected button group. `SegmentedButton` still works but is deprecated, following Material |
 | Bottom sheet | `Drawer`, with `modal={false}` and `disablePointerDismissal` for a standard one. `showSwipeHandle` adds the drag handle |
 | Side sheet | `Sheet` |
-| Connected text fields | `TextFieldGroup` around up to three `TextField`s |
+| Connected text fields | `TextFieldGroup` around up to three `TextField`s, `ComboboxInput`s or `SelectTrigger`s |
 | Standard and segmented list | `List` with `variant` `standard` and `segmented`. Place a segmented one on a container such as `bg-surface-container`, or color its items with a class such as `*:bg-surface-container` |
 | Selection list | A `ListItemButton` with `render={<label />}` around a `Checkbox`, `RadioGroupItem` or `Switch`. The whole row is selected when it is on. For the current page, use `aria-current` on the `ListItemButton` |
 | List item with several actions | A `ListItemButton` for the main one, then a `ListItemTrailing` with an `IconButton` |
+| Basic dialog | `Dialog`, or `AlertDialog` when people have to choose before they go on. An `AlertDialogMedia` holds its icon and centers the title |
 | Vertical menu | `DropdownMenu`. `<DropdownMenuContent grouped>` puts a gap between its groups, and `color="vibrant"` makes it stand out |
 | Search bar | `SearchBar` with a `SearchInput`, or a `SearchAutocomplete` when it has suggestions. It is 24px narrower than its container and fills it on focus, so leave 12px around it on phones |
 | Docked and full-screen search results | `SearchResults`. They open when the `SearchAutocomplete` is clicked, before anything is typed; `openOnInputClick={false}` waits for the first letter. In windows narrower than 600px the bar and the results fill the screen, with a back button that `backLabel` on the `SearchAutocompleteBar` names. In larger ones the results are docked to the bar and the page behind them is dimmed. For groups with a gap between them, pass `items` as `{ value, items }` and render each as a `SearchResultGroup` with a `SearchResultLabel` and a `SearchResultCollection` |
-| Text field with a dropdown menu | `Combobox` with `ComboboxInput` |
+| Context menu | `ContextMenu`, for a right click or a long press. Not everyone finds it, so offer its actions somewhere else too |
+| Text field with a dropdown menu | `Select` with a `SelectTrigger`, or `Combobox` with a `ComboboxInput` when people can type to filter the options |
 | Loading indicator | `Spinner`, with `contained` over other content. It is for waits of up to about 5 seconds and replaces most uses of a `CircularProgress` without a `value`. It is 48px, or the size of the icons in a button. For another size, add a class such as `size-24`, from 24px to 240px |
 | Progress indicators | `Progress` and `CircularProgress`, for waits of more than about 5 seconds. `shape="wavy"` gives them a moving wave, which flattens near the start and the end. `thickness` is 4 by default, and 8 is Material's example of a thick one. Leave out the `value` of a `CircularProgress`, or pass `null` to both, while the progress is unknown |
 | Shape library | `Shape` with a `shape` such as `cookie-9` or `heart`, for images and decoration. See [Shapes](#shapes) |
@@ -210,6 +212,7 @@ Material advises to use shapes sparingly, and not for containers with a lot of t
 
 ### Additions to the shadcn/ui components
 
+- `AlertDialogAction`: a text button like `AlertDialogCancel`, following Material. As in shadcn/ui, it does not close the dialog by itself
 - `Button`: `variant="elevated"`, sizes `xl` and `2xl`, and `shape` `round` or `square`
 - `ButtonGroup`: `variant` `standard` or `connected`. The buttons of a `standard` group have space between them, and the ones beside a pressed button make room for it
 - `Card`: `variant` `elevated`, `filled` or `outlined`
@@ -220,6 +223,8 @@ Material advises to use shapes sparingly, and not for containers with a lot of t
 - `Drawer`: the handle can be selected as well as dragged. It goes to the next of the `snapPoints`, then closes the drawer
 - `DropdownMenuContent`: `grouped`, for a gap between groups instead of separators, and `color` `standard` or `vibrant`. Submenus take the color of the menu they are in
 - `Progress`: an animation while `value` is `null`, `shape` `flat` or `wavy`, and `thickness` in pixels
+- `SelectContent`: opens below or above its field, following Material. `alignItemWithTrigger` puts the selected item over the field, like shadcn/ui
+- `SelectTrigger`: looks like a `TextField`, so it takes `label`, `variant`, `description`, `error` and `leading`. `size="sm"` hides the label visually, but screen readers still read it
 - `Slider`: a gap around the handle and a dot at the end of the track, `SliderLabel`, `SliderValue`, and an `aria-label` per thumb. `size` from `xs` (the default) to `xl`, an `icon` inside the track from `md` on, and `centered` for a range with a middle, like -50 to 50
 - `Spinner`: the Material loading indicator, `contained`, and `role="progressbar"`
 - `Switch`: `showIcons`
@@ -234,7 +239,8 @@ Base UI provides roles, keyboard support and focus management. Tests run axe on 
 
 - Icon-only controls need an `aria-label`. TypeScript enforces this for `IconButton`, `SplitButtonTrigger`, `NavigationRailTrigger`, `Fab`, `FabMenuTrigger`, `CircularProgress`, navigation landmarks and search inputs.
 - Name `Checkbox`, `Switch` and `RadioGroupItem` with a `<label>` or an `aria-label`, `Progress` with a `ProgressLabel` or an `aria-label`, and `ScrollField` and `TimePicker` with an `aria-label` or `aria-labelledby`. The time and date pickers take translations of their texts in `labels`.
-- Give every `Dialog`, `Drawer` and `Sheet` a title.
+- Give every `Dialog`, `AlertDialog`, `Drawer` and `Sheet` a title.
+- Name a `SelectTrigger` with its `label`, a `FieldLabel` with `htmlFor` or an `aria-label`, and a `Menubar` with an `aria-label`.
 - For links that look like buttons, use `<a className={buttonVariants()}>`, which keeps link semantics.
 
 ## Migrating from the Radix version
