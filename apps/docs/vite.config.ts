@@ -44,6 +44,7 @@ export default defineConfig({
     // Use the library source, so docs update without rebuilding the package.
     alias: [
       { find: /^@tailmater\/react$/, replacement: lib("index.ts") },
+      { find: /^@tailmater\/react\/chart$/, replacement: lib("chart.ts") },
       { find: /^@\//, replacement: lib("") },
     ],
   },
