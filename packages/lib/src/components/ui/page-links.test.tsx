@@ -95,7 +95,9 @@ describe("Pagination", () => {
       "?page=2",
     );
 
-    // Skips the disabled one.
+    // Still a link for screen readers, but the keyboard skips it.
+    const previous = screen.getByRole("link", { name: "Go to previous page" });
+    expect(previous.getAttribute("aria-disabled")).toBe("true");
     await user.tab();
     expect(document.activeElement).toBe(current);
     await expectAccessible();

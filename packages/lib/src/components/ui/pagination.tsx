@@ -63,6 +63,8 @@ function PaginationLink({
     props: mergeProps<"a">(
       {
         "aria-current": isActive ? "page" : undefined,
+        // Without an `href` it would not be a link anymore, and could not have a label.
+        role: props["aria-disabled"] ? "link" : undefined,
         // Not a `Button`, which would give the link the role of a button.
         className: cn(
           buttonVariants({
