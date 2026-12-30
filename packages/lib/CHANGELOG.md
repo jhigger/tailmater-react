@@ -1,5 +1,19 @@
 # @tailmater/react
 
+## 0.4.0
+
+### Minor Changes
+
+- c1b690f: Add shadcn/ui's `ChartContainer`, `ChartTooltip` and `ChartLegend` for Recharts, and the chart colors `--chart-1` to `--chart-5`, which work in light and dark and with color blindness. Import them from `@tailmater/react/chart` and install `recharts` next to it. Projects without charts do not need it
+- 59ca69c: Add DatePicker, DatePickerDialogContent and DateRangePickerDialogContent, and shadcn/ui's Calendar in Material styling
+- 5c0e092: Add shadcn/ui's `Select`, `AlertDialog`, `ContextMenu` and `Menubar` in Material styling. `SelectTrigger` looks like a `TextField` and takes its `label`, `variant`, `description`, `error` and `leading`. Submenus of a `DropdownMenu` open to the left in right-to-left layouts
+- 87a6795: Add RichTooltip, a tooltip with an optional title and buttons
+- df606ce: Add shadcn/ui's `Carousel` with Material layouts: `layout` is `multi-browse`, `hero`, `center-aligned-hero`, `uncontained` or `full-screen`, and `itemSize` sets the width of the large items. `CarouselItemContent` is the visible part of an item, which changes its size while scrolling
+
+### Patch Changes
+
+- c3230ee: One notch of a mouse wheel moves a `ScrollField`, and the scroll fields of a `TimePicker`, by one value instead of two. The page behind them no longer scrolls at the last value in Firefox and Safari
+
 ## 0.3.0
 
 ### Minor Changes
