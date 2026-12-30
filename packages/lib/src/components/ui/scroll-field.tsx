@@ -10,6 +10,9 @@ const LOOP_REACH = 100
 const SCROLL_PAUSE = 150
 const TYPING_PAUSE = 1000
 
+/** Wheel events with less time between them, in milliseconds, belong to the same movement. */
+const WHEEL_PAUSE = 200
+
 interface ScrollFieldProps extends Omit<
   React.ComponentProps<"div">,
   "children" | "defaultValue" | "onChange" | "role" | "tabIndex"
@@ -149,6 +152,7 @@ function ScrollFieldList({
   const isJumpingRef = React.useRef(false)
   const pauseRef = React.useRef<number>(undefined)
   const typedRef = React.useRef({ text: "", time: 0 })
+  const wheelRef = React.useRef({ time: -Infinity, notch: 0 })
   // False in server-rendered HTML and until React has taken it over.
   const isReady = React.useSyncExternalStore(
     () => () => {},
@@ -287,6 +291,48 @@ function ScrollFieldList({
     targetRef.current = null
   }
 
+  // One notch of a mouse wheel scrolls further than a row, which would skip values, so it is
+  // turned into one value. Trackpads and smooth wheels start with small distances and scroll
+  // the list themselves.
+  const wheelHandlerRef = React.useRef((_event: WheelEvent) => {})
+  React.useLayoutEffect(() => {
+    wheelHandlerRef.current = (event) => {
+      const list = listRef.current
+      if (disabled || !list || event.ctrlKey || event.deltaY === 0) return
+      // Firefox only counts in lines, which trackpads never do, when this is read first.
+      const isInPixels = event.deltaMode === WheelEvent.DOM_DELTA_PIXEL
+      const distance = Math.abs(event.deltaY)
+      const wheel = wheelRef.current
+      if (event.timeStamp - wheel.time > WHEEL_PAUSE) {
+        const isNotch = !isInPixels || distance > rowHeight(list)
+        wheel.notch = isNotch ? distance : 0
+      }
+      wheel.time = event.timeStamp
+      if (wheel.notch === 0 || !event.cancelable) {
+        takeOver()
+        // Firefox and Safari would go on with the page, in spite of `overscroll-contain`.
+        const isAtEnd =
+          event.deltaY < 0
+            ? list.scrollTop <= 0
+            : list.scrollTop + list.clientHeight >= list.scrollHeight - 1
+        if (isAtEnd && event.cancelable) event.preventDefault()
+        return
+      }
+      event.preventDefault()
+      // Browsers can combine several notches of a fast turn into one event.
+      const notches = Math.max(1, Math.round(distance / wheel.notch))
+      selectRow(row + Math.sign(event.deltaY) * notches)
+    }
+  })
+  React.useEffect(() => {
+    const list = listRef.current
+    if (!list) return
+    // React's `onWheel` can't prevent scrolling.
+    const handleWheel = (event: WheelEvent) => wheelHandlerRef.current(event)
+    list.addEventListener("wheel", handleWheel, { passive: false })
+    return () => list.removeEventListener("wheel", handleWheel)
+  }, [])
+
   const list = (
     <div
       ref={listRef}
@@ -303,7 +349,6 @@ function ScrollFieldList({
       onScroll={handleScroll}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
-      onWheel={takeOver}
       onTouchStart={() => {
         isTouchedRef.current = true
         takeOver()
