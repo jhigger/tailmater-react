@@ -69,6 +69,45 @@ describe("ScrollField", () => {
     expect(selected()).toBe("4");
   });
 
+  it("moves by one value for each notch of a mouse wheel", () => {
+    render(<ScrollField aria-label="Rounds" min={1} max={9} />);
+    const list = screen.getByRole("listbox");
+    // `fireEvent` returns false when the event is prevented from scrolling the list or the page.
+    expect(fireEvent.wheel(list, { deltaY: 100 })).toBe(false);
+    expect(selected()).toBe("2");
+    fireEvent.wheel(list, { deltaY: 100 });
+    expect(selected()).toBe("3");
+    // Two notches in one event.
+    fireEvent.wheel(list, { deltaY: 200 });
+    expect(selected()).toBe("5");
+    fireEvent.wheel(list, { deltaY: -100 });
+    expect(selected()).toBe("4");
+  });
+
+  it("counts a notch in lines, and goes round with the wheel when it loops", () => {
+    render(<ScrollField aria-label="Hour" min={1} max={12} defaultValue={12} loop />);
+    const list = screen.getByRole("listbox");
+    fireEvent.wheel(list, { deltaY: 3, deltaMode: WheelEvent.DOM_DELTA_LINE });
+    expect(selected()).toBe("1");
+    fireEvent.wheel(list, { deltaY: -3, deltaMode: WheelEvent.DOM_DELTA_LINE });
+    expect(selected()).toBe("12");
+  });
+
+  it("leaves trackpads, zooming and disabled fields to the browser", () => {
+    const { rerender } = render(<ScrollField aria-label="Rounds" max={9} />);
+    const list = screen.getByRole("listbox");
+    vi.spyOn(list, "scrollHeight", "get").mockReturnValue(10 * 52);
+    expect(fireEvent.wheel(list, { deltaY: 100, ctrlKey: true })).toBe(true);
+    // A trackpad starts slowly. What follows is the same movement, however fast it gets.
+    expect(fireEvent.wheel(list, { deltaY: 4 })).toBe(true);
+    expect(fireEvent.wheel(list, { deltaY: 90 })).toBe(true);
+    // At the end, the page behind the field stays where it is.
+    expect(fireEvent.wheel(list, { deltaY: -4 })).toBe(false);
+    rerender(<ScrollField aria-label="Rounds" max={9} disabled />);
+    expect(fireEvent.wheel(list, { deltaY: 100 })).toBe(true);
+    expect(selected()).toBe("0");
+  });
+
   it("takes typed values in input mode", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
