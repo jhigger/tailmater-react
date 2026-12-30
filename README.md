@@ -105,10 +105,10 @@ For spacing, use Tailwind's own classes. Its scale covers every Material step.
 
 | Source | Components |
 |--------|------------|
-| shadcn/ui, restyled | Accordion, Alert Dialog, Avatar, Badge, Button, Button Group, Calendar, Card, Carousel, Checkbox, Combobox, Context Menu, Dialog, Drawer, Dropdown Menu, Field, Input, Label, Menubar, Progress, Radio Group, Select, Separator, Sheet, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
+| shadcn/ui, restyled | Accordion, Alert Dialog, Avatar, Badge, Button, Button Group, Calendar, Card, Carousel, Chart, Checkbox, Combobox, Context Menu, Dialog, Drawer, Dropdown Menu, Field, Input, Label, Menubar, Progress, Radio Group, Select, Separator, Sheet, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
 | Material only | App Bar (the bottom one is deprecated), Chip, Circular Progress, Date Picker, FAB, FAB Menu, Icon, Icon Button, List, Navigation Bar, Navigation Drawer (deprecated), Navigation Item, Navigation Rail, Notification Badge, Rich Tooltip, Scroll Field, Search, Segmented Button (deprecated), Shape, Split Button, Text Field, Time Picker, Toolbar |
 
-Chart is planned.
+The chart needs Recharts, so it has [its own import](#charts).
 
 ### Material names
 
@@ -210,12 +210,37 @@ It fills its box, so an element that is not square stretches the shape. To morph
 
 Material advises to use shapes sparingly, and not for containers with a lot of text. The crop also hides focus rings and shadows, so put a `Shape` inside a button instead of making it one.
 
+### Charts
+
+`ChartContainer`, `ChartTooltip` and `ChartLegend` style the charts of [Recharts](https://recharts.org). Only projects that use them need Recharts. The shadcn CLI installs it with the `chart` component. With the npm package, run `npm install recharts` and import from `@tailmater/react/chart`:
+
+```tsx
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@tailmater/react/chart";
+import { Bar, BarChart, XAxis } from "recharts";
+
+const config = { visitors: { label: "Visitors", color: "var(--chart-1)" } };
+
+<ChartContainer config={config}>
+  <BarChart data={data} aria-label="Visitors per month">
+    <XAxis dataKey="month" tickLine={false} axisLine={false} />
+    <ChartTooltip content={<ChartTooltipContent />} />
+    <Bar dataKey="visitors" fill="var(--color-visitors)" radius={[4, 4, 0, 0]} />
+  </BarChart>
+</ChartContainer>;
+```
+
+- Material 3 has no charts. The colors, type and corners come from the theme, and the tooltip looks like a rich tooltip.
+- `--chart-1` to `--chart-5` can be told apart with and without color blindness, in light and dark. Add a legend or labels anyway, so that color is never the only difference.
+- Give every chart an `aria-label`. People can focus it and read its values with the arrow keys. When the exact numbers matter, show them in a `Table` too.
+- In a right-to-left layout, add `reversed` to the horizontal axis and `orientation="right"` to the vertical one.
+
 ### Additions to the shadcn/ui components
 
 - `AlertDialogAction`: a text button like `AlertDialogCancel`, following Material. As in shadcn/ui, it does not close the dialog by itself
 - `Button`: `variant="elevated"`, sizes `xl` and `2xl`, and `shape` `round` or `square`
 - `ButtonGroup`: `variant` `standard` or `connected`. The buttons of a `standard` group have space between them, and the ones beside a pressed button make room for it
 - `Card`: `variant` `elevated`, `filled` or `outlined`
+- `ChartTooltipContent`: read by screen readers while the arrow keys move through the chart
 - `Checkbox`: an icon for the indeterminate state
 - `ComboboxChip`: `removeLabel`, by default "Remove" and the chip's text
 - `ComboboxInput`: a `TextField`, so it takes `label`, `variant`, `description`, `error` and `leading`

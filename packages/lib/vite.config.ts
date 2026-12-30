@@ -8,7 +8,7 @@ export default defineConfig({
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
   },
   pack: {
-    entry: ["src/index.ts"],
+    entry: ["src/index.ts", "src/chart.ts"],
     format: "esm",
     platform: "neutral",
     dts: true,

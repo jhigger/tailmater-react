@@ -210,6 +210,7 @@ import {
 } from "@tailmater/react";
 import { createFileRoute } from "@tanstack/react-router";
 
+import { ChartDemos } from "../components/ChartDemos";
 import { Demo, Section } from "../components/Showcase";
 
 const images = `${import.meta.env.BASE_URL}src/img`;
@@ -228,6 +229,7 @@ function Home() {
         <Actions />
         <Communication />
         <Containment />
+        <ChartDemos />
         <Navigation />
         <Selection />
         <TextInputs />

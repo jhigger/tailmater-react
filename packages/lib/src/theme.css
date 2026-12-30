@@ -205,6 +205,17 @@
   --input: #79747e;
   --ring: #6750a4;
 
+  /*
+   * Chart colors. In both modes, people with and without color blindness can tell any two of
+   * them apart, and they have a contrast of 3:1 on every surface. Check that again when
+   * changing one.
+   */
+  --chart-1: #6750a4;
+  --chart-2: #008f95;
+  --chart-3: #af721a;
+  --chart-4: #a73c59;
+  --chart-5: #236000;
+
   --surface-container-lowest: #ffffff;
   --surface-container-low: #f8f3f9;
   --surface-container: #f3eef7;
@@ -245,6 +256,12 @@
   --input: #938f99;
   --ring: #d0bcff;
 
+  --chart-1: #9a82db;
+  --chart-2: #0a938f;
+  --chart-3: #b67237;
+  --chart-4: #fe9db4;
+  --chart-5: #92bd54;
+
   --surface-container-lowest: #0f0d13;
   --surface-container-low: #26242a;
   --surface-container: #2a2830;
@@ -284,6 +301,11 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
   --color-surface-container-lowest: var(--surface-container-lowest);
   --color-surface-container-low: var(--surface-container-low);
   --color-surface-container: var(--surface-container);
