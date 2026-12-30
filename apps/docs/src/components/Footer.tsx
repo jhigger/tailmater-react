@@ -18,11 +18,11 @@ export function Footer() {
         Development by{" "}
         <a
           className="text-primary underline underline-offset-4"
-          href="https://twitter.com/ari_budin"
+          href="https://jhigger.vercel.app/"
           target="_blank"
           rel="noreferrer"
         >
-          Ari budin
+          Jhigger
         </a>
       </p>
     </footer>
