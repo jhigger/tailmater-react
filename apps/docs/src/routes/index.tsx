@@ -4,6 +4,9 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
+  Alert,
+  AlertAction,
+  AlertDescription,
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -14,10 +17,18 @@ import {
   AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
+  AlertTitle,
   Avatar,
   AvatarFallback,
   AvatarImage,
   Badge,
+  Breadcrumb,
+  BreadcrumbEllipsis,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
   Button,
   ButtonGroup,
   Calendar,
@@ -125,6 +136,13 @@ import {
   NavigationRailSection,
   NavigationRailTrigger,
   NotificationBadge,
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
   Progress,
   ProgressLabel,
   ProgressValue,
@@ -164,6 +182,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
+  Skeleton,
   Slider,
   SliderLabel,
   SliderValue,
@@ -616,6 +635,40 @@ function Communication() {
       </Demo>
       <Demo title="Toast (snackbar)" framed className="flex flex-col gap-4 p-10">
         <ToastButtons />
+      </Demo>
+
+      <Demo title="Alerts" className="flex w-[480px] max-w-full flex-col gap-4">
+        <Alert>
+          <Icon>info</Icon>
+          <AlertTitle>A new version is available</AlertTitle>
+          <AlertDescription>It has faster search and fixes for offline maps.</AlertDescription>
+          <AlertAction>
+            <Button variant="ghost">Update</Button>
+          </AlertAction>
+        </Alert>
+        <Alert variant="destructive">
+          <Icon>error</Icon>
+          <AlertTitle>Your payment did not go through</AlertTitle>
+          <AlertDescription>
+            Check the number of your card, or <a href="#communication">use another one</a>.
+          </AlertDescription>
+        </Alert>
+        <Alert>
+          <AlertDescription>You are reading an older version of this page.</AlertDescription>
+        </Alert>
+      </Demo>
+
+      <Demo title="Skeleton" framed className="flex w-72 max-w-full flex-col gap-4 p-6">
+        <div className="flex items-center gap-4">
+          <Skeleton className="size-10 rounded-full" />
+          <div className="flex grow flex-col gap-2">
+            <Skeleton className="h-4 w-3/5" />
+            <Skeleton className="h-3 w-2/5" />
+          </div>
+        </div>
+        <Skeleton className="h-36 rounded-(--corner-medium)" />
+        <Skeleton className="h-4" />
+        <Skeleton className="h-4 w-4/5" />
       </Demo>
 
       <Demo title="Badges" className="flex flex-col items-start gap-2">
@@ -1182,6 +1235,50 @@ function ScrollingSearchAppBar() {
   );
 }
 
+function PaginationDemo() {
+  const [page, setPage] = React.useState(1);
+  const goTo = (next: number) => (event: React.MouseEvent) => {
+    // Real links lead to an address such as "?page=2".
+    event.preventDefault();
+    setPage(next);
+  };
+  const linkTo = (next: number) =>
+    next < 1 || next > 10
+      ? { "aria-disabled": true }
+      : { href: `?page=${next}`, onClick: goTo(next) };
+  // The first and last page, and the ones around this one.
+  const numbers = Array.from({ length: 10 }, (_, index) => index + 1).filter(
+    (number) => number === 1 || number === 10 || Math.abs(number - page) <= 1,
+  );
+
+  return (
+    <Pagination>
+      <PaginationContent>
+        <PaginationItem>
+          <PaginationPrevious {...linkTo(page - 1)} />
+        </PaginationItem>
+        {numbers.map((number, index) => (
+          <React.Fragment key={number}>
+            {number - (numbers[index - 1] ?? 0) > 1 && (
+              <PaginationItem>
+                <PaginationEllipsis />
+              </PaginationItem>
+            )}
+            <PaginationItem>
+              <PaginationLink isActive={number === page} {...linkTo(number)}>
+                {number}
+              </PaginationLink>
+            </PaginationItem>
+          </React.Fragment>
+        ))}
+        <PaginationItem>
+          <PaginationNext {...linkTo(page + 1)} />
+        </PaginationItem>
+      </PaginationContent>
+    </Pagination>
+  );
+}
+
 function Navigation() {
   return (
     <Section id="navigation" title="Navigation">
@@ -1504,6 +1601,40 @@ function Navigation() {
         </Tabs>
       </Demo>
 
+      <Demo title="Breadcrumb">
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="#navigation">Home</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  render={<IconButton size="sm" aria-label="Show 2 more pages" />}
+                >
+                  <BreadcrumbEllipsis />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent>
+                  <DropdownMenuItem render={<a href="#navigation">Trips</a>} />
+                  <DropdownMenuItem render={<a href="#navigation">Asia</a>} />
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink href="#navigation">Japan</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>Kyoto</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </Demo>
+      <Demo title="Pagination">
+        <PaginationDemo />
+      </Demo>
       <Demo title="Menus" className="flex flex-wrap gap-4">
         <DropdownMenu>
           <DropdownMenuTrigger render={<Button />}>
