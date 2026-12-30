@@ -1,5 +1,11 @@
 # @tailmater/react
 
+## 0.6.0
+
+### Minor Changes
+
+- 490d326: The theme sets the background and text color of the page, so dark mode covers all of it, and has colors for shadcn/ui's sidebar
+
 ## 0.5.0
 
 ### Minor Changes
