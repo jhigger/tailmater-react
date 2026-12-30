@@ -1,5 +1,12 @@
 # @tailmater/react
 
+## 0.5.0
+
+### Minor Changes
+
+- 831bbe4: Add `Command` and `InputOTP`. Disabled `PaginationLink`s keep the role of a link, so screen readers read their label. `FieldDescription` lines up with its field in right-to-left layouts.
+- 5303a4d: Add shadcn/ui's `Alert`, `Breadcrumb`, `Pagination` and `Skeleton` in Material styling. `PaginationLink` is a real link and takes `render` for the links of a router
+
 ## 0.4.0
 
 ### Minor Changes
