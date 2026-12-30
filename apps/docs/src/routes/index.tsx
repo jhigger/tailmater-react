@@ -93,6 +93,13 @@ import {
   ProgressValue,
   RadioGroup,
   RadioGroupItem,
+  RichTooltip,
+  RichTooltipAction,
+  RichTooltipActions,
+  RichTooltipContent,
+  RichTooltipDescription,
+  RichTooltipTitle,
+  RichTooltipTrigger,
   ScrollField,
   SearchAutocomplete,
   SearchAutocompleteBar,
@@ -571,6 +578,36 @@ function Communication() {
         ))}
       </Demo>
 
+      <Demo title="Rich tooltips" className="flex flex-wrap items-center gap-4">
+        <RichTooltip>
+          <RichTooltipTrigger render={<IconButton aria-label="Paint tool" />}>
+            <Icon>brush</Icon>
+          </RichTooltipTrigger>
+          <RichTooltipContent>
+            <RichTooltipTitle>Paint tool</RichTooltipTitle>
+            <RichTooltipDescription>
+              Add annotations and highlights with the paint tool.
+            </RichTooltipDescription>
+            <RichTooltipActions>
+              <RichTooltipAction>Learn more</RichTooltipAction>
+            </RichTooltipActions>
+          </RichTooltipContent>
+        </RichTooltip>
+        <RichTooltip persistent>
+          <RichTooltipTrigger render={<Button variant="outline" />}>Permissions</RichTooltipTrigger>
+          <RichTooltipContent>
+            <RichTooltipTitle>Permissions</RichTooltipTitle>
+            <RichTooltipDescription>
+              Add and remove members and give them roles. Visit{" "}
+              <a href="#communication">permission settings</a> for details.
+            </RichTooltipDescription>
+            <RichTooltipActions>
+              <RichTooltipAction>Request access</RichTooltipAction>
+              <RichTooltipAction>Not now</RichTooltipAction>
+            </RichTooltipActions>
+          </RichTooltipContent>
+        </RichTooltip>
+      </Demo>
       <Demo title="Notification badges" framed className="flex gap-8 p-10">
         <NavigationItem
           href="#communication"
