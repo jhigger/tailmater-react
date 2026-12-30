@@ -17,6 +17,12 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselItemContent,
+  CarouselNext,
+  CarouselPrevious,
   Checkbox,
   ChipGroup,
   CircularProgress,
@@ -159,6 +165,7 @@ import {
   TopAppBarSearch,
   TopAppBarSubtitle,
   TopAppBarTitle,
+  cn,
   useScrolled,
   getShapePath,
 } from "@tailmater/react";
@@ -666,6 +673,129 @@ function ShapeDemo() {
   );
 }
 
+const landscapes = [
+  { title: "Misty hills", year: 2025, colors: ["#fcd5ce", "#f08080", "#6d597a", "#355070"] },
+  { title: "Pine forest", year: 2024, colors: ["#d8f3dc", "#fefae0", "#52b788", "#1b4332"] },
+  { title: "Red desert", year: 2024, colors: ["#ffe8d6", "#fff3b0", "#e07a5f", "#9e2a2b"] },
+  { title: "Winter night", year: 2023, colors: ["#1d3557", "#f1faee", "#457b9d", "#0b132b"] },
+  { title: "Lavender field", year: 2023, colors: ["#e0c3fc", "#ffd6a5", "#9d4edd", "#3c096c"] },
+  { title: "Quiet lake", year: 2022, colors: ["#caf0f8", "#ffb703", "#0096c7", "#03045e"] },
+  { title: "Golden coast", year: 2021, colors: ["#ffcb69", "#fff1d0", "#dd6e42", "#4f6d7a"] },
+  { title: "Green valley", year: 2020, colors: ["#d9ed92", "#fefae0", "#76c893", "#184e77"] },
+];
+
+/** A drawn landscape: the sky, the sun and two rows of hills. */
+function getPicture([sky, sun, back, front]: string[]) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><path fill="${sky}" d="M0 0h400v300H0z"/><circle cx="215" cy="105" r="38" fill="${sun}"/><path fill="${back}" d="M0 210 90 120l70 65 65-50 95 80 80-60v145H0z"/><path fill="${front}" d="M0 250q100-70 200-20t200-25v95H0z"/></svg>`;
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
+
+const carouselLayouts = [
+  { layout: "multi-browse", title: "Multi-browse carousel" },
+  { layout: "hero", title: "Hero carousel" },
+  { layout: "center-aligned-hero", title: "Center-aligned hero carousel" },
+] as const;
+
+function CarouselDemos() {
+  const [opened, setOpened] = React.useState("");
+
+  return (
+    <>
+      {carouselLayouts.map(({ layout, title }) => (
+        <Demo key={layout} title={title} className="w-[640px] max-w-full">
+          <Carousel layout={layout} aria-label={`Landscapes, ${title}`}>
+            <CarouselContent className="h-56">
+              {landscapes.map(({ title, year, colors }) => (
+                <CarouselItem key={title}>
+                  <CarouselItemContent
+                    render={<button type="button" aria-label={`${title} ${year}`} />}
+                    onClick={() => setOpened(title)}
+                  >
+                    <img src={getPicture(colors)} alt="" />
+                    <span className="absolute inset-x-0 bottom-0 flex flex-col bg-linear-to-t from-black/70 px-4 pt-8 pb-4 text-white @max-[5rem]:hidden">
+                      <span className="truncate type-title-medium @max-[9rem]:hidden">{title}</span>{" "}
+                      <span className="type-body-small">{year}</span>
+                    </span>
+                  </CarouselItemContent>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <div className="flex items-center gap-2 px-4 pt-1">
+              <CarouselPrevious />
+              <CarouselNext />
+              {layout === "multi-browse" && (
+                <Button variant="ghost" className="ms-auto" render={<a href="#containment" />}>
+                  Show all
+                </Button>
+              )}
+            </div>
+          </Carousel>
+        </Demo>
+      ))}
+      <p role="status" className="sr-only">
+        {opened && `Opened ${opened}`}
+      </p>
+
+      <Demo title="Uncontained carousel" className="w-[640px] max-w-full">
+        <Carousel itemSize={200} aria-label="Landscapes with text">
+          <CarouselContent>
+            {landscapes.map(({ title, year, colors }) => (
+              <CarouselItem key={title}>
+                <CarouselItemContent
+                  className="h-40"
+                  render={<a href="#containment" aria-label={title} />}
+                >
+                  <img src={getPicture(colors)} alt="" />
+                </CarouselItemContent>
+                <p className="px-2 pt-2 type-title-small">{title}</p>
+                <p className="px-2 type-body-small text-muted-foreground">Drawn in {year}</p>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+        </Carousel>
+      </Demo>
+
+      <Demo title="Uncontained multi-aspect ratio carousel" className="w-[640px] max-w-full">
+        <Carousel aria-label="Landscapes of different widths">
+          <CarouselContent className="h-48">
+            {landscapes.map(({ title, colors }, index) => (
+              <CarouselItem
+                key={title}
+                className={cn(
+                  "basis-auto",
+                  ["aspect-video", "aspect-9/16", "aspect-square", "aspect-3/4"][index % 4],
+                )}
+              >
+                <CarouselItemContent render={<a href="#containment" aria-label={title} />}>
+                  <img src={getPicture(colors)} alt="" />
+                </CarouselItemContent>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+        </Carousel>
+      </Demo>
+
+      <Demo title="Full-screen carousel" framed className="h-[600px] w-[340px] max-w-full">
+        <Carousel layout="full-screen" className="h-full" aria-label="Landscape feed">
+          <CarouselContent>
+            {landscapes.map(({ title, year, colors }) => (
+              <CarouselItem key={title}>
+                <CarouselItemContent render={<a href="#containment" />}>
+                  <img src={getPicture(colors)} alt="" />
+                  <span className="absolute inset-x-0 bottom-0 flex flex-col bg-linear-to-t from-black/70 px-4 pt-12 pb-6 text-white">
+                    <span className="type-headline-small">{title}</span>{" "}
+                    <span className="type-body-medium">Drawn in {year}</span>
+                  </span>
+                </CarouselItemContent>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+        </Carousel>
+      </Demo>
+    </>
+  );
+}
+
 function Containment() {
   return (
     <Section id="containment" title="Containment">
@@ -687,6 +817,8 @@ function Containment() {
       </Demo>
 
       <ShapeDemo />
+
+      <CarouselDemos />
 
       <Demo title="Divider" framed className="flex w-[280px] flex-col gap-6 p-10">
         <Separator />
