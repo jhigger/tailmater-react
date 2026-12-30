@@ -105,7 +105,7 @@ For spacing, use Tailwind's own classes. Its scale covers every Material step.
 
 | Source | Components |
 |--------|------------|
-| shadcn/ui, restyled | Accordion, Avatar, Badge, Button, Button Group, Calendar, Card, Checkbox, Combobox, Dialog, Drawer, Dropdown Menu, Field, Input, Label, Progress, Radio Group, Separator, Sheet, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
+| shadcn/ui, restyled | Accordion, Avatar, Badge, Button, Button Group, Calendar, Card, Carousel, Checkbox, Combobox, Dialog, Drawer, Dropdown Menu, Field, Input, Label, Progress, Radio Group, Separator, Sheet, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
 | Material only | App Bar (the bottom one is deprecated), Chip, Circular Progress, Date Picker, FAB, FAB Menu, Icon, Icon Button, List, Navigation Bar, Navigation Drawer (deprecated), Navigation Item, Navigation Rail, Notification Badge, Rich Tooltip, Scroll Field, Search, Segmented Button (deprecated), Shape, Split Button, Text Field, Time Picker, Toolbar |
 
 Chart is planned.
@@ -161,6 +161,9 @@ Chart is planned.
 | Shape library | `Shape` with a `shape` such as `cookie-9` or `heart`, for images and decoration. See [Shapes](#shapes) |
 | Snackbar | `Toaster` and `toast.add()` |
 | Plain tooltip | `Tooltip` |
+| Carousel | `Carousel` with `layout` `multi-browse`, `hero`, `center-aligned-hero`, `uncontained` or `full-screen`, and an `aria-label`. Put a `CarouselItemContent` in each `CarouselItem`, rendered as a link or button so that the keyboard can reach it. A picture or video in it fills the item. Text can adapt to its size with classes such as `@max-[7rem]:hidden`. Set the height on the `CarouselContent`, or on the `Carousel` for `full-screen` |
+| Large item width | `itemSize`, the preferred width in pixels. Without it, heroes show one large item, and multi-browse items are about 186px wide. `uncontained` also takes classes such as `basis-1/2`, or `basis-auto aspect-video` for items of different widths |
+| Show all items | On pages that scroll vertically, add a "Show all" button below the carousel or an arrow `IconButton` next to its title. `CarouselPrevious` and `CarouselNext` go below or above too, as Material wants no buttons in or beside a carousel |
 | Rich tooltip | `RichTooltip` with a `RichTooltipTrigger` and, in a `RichTooltipContent`, an optional `RichTooltipTitle`, a `RichTooltipDescription` and optional `RichTooltipActions` with one or two `RichTooltipAction`s. It opens on hover, on keyboard focus and when a finger holds the trigger. Do not put anything in it that people must know |
 | Persistent rich tooltip | `<RichTooltip persistent>`. It opens with a click and stays until people press something else. `defaultOpen` shows it when the page loads, for example to explain a new feature |
 | Primary and secondary tabs | `TabsList` with `variant` `default` and `line` |
