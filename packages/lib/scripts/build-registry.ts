@@ -49,7 +49,7 @@ function buildTheme() {
       else if (["utility", "keyframes", "property"].includes(name)) {
         css[`@${name} ${params}`] = toCssObject(node as Container);
       } else if (name === "import") css[`@import ${params}`] = {};
-      // `@source` and `@custom-variant` are already part of a shadcn project's setup.
+      // `@source`, `@custom-variant` and `@layer base` are already part of a shadcn project's setup.
     } else if (node.type !== "comment") {
       throw new Error(`theme.css: the registry does not know what to do with "${node.toString()}"`);
     }

@@ -10,7 +10,7 @@ Components that also exist in shadcn/ui keep its names, props and structure, so 
 
 ## Install with the shadcn CLI
 
-The docs serve the registry. Add it to your project's `components.json`:
+The project needs shadcn/ui, which `npx shadcn@latest init` sets up. The docs serve the registry. Add it to your project's `components.json`:
 
 ```json
 {
@@ -20,19 +20,31 @@ The docs serve the registry. Add it to your project's `components.json`:
 }
 ```
 
-Then add the components you need. The theme and other dependencies come along automatically:
+Add the theme once, and answer yes when the CLI asks to overwrite the existing CSS variables. Without this step, the components keep shadcn's gray colors:
+
+```bash
+npx shadcn@latest add @tailmater/theme
+```
+
+Then add the components you need. Other components they use come along automatically:
 
 ```bash
 npx shadcn@latest add @tailmater/button @tailmater/dialog
 ```
 
-The theme sets the standard shadcn color variables (`--primary`, `--secondary`, `--border` and so on), so other shadcn components in your project pick up the Material colors too. Components with the same name, such as `button`, are replaced.
+The CLI asks before it replaces a component with the same name. Answer yes for `button`, which `init` has already added. When you add a component from shadcn/ui later, answer no to keep the Material versions.
+
+The theme sets the standard shadcn color variables (`--primary`, `--secondary`, `--border` and so on), so other shadcn components in your project pick up the Material colors too.
 
 ## Install as a package
+
+The project needs [Tailwind CSS v4](https://tailwindcss.com/docs/installation).
 
 ```bash
 npm install @tailmater/react
 ```
+
+Import the theme in your CSS file, after Tailwind. It also sets the background and text color of the page:
 
 ```css
 @import "tailwindcss";
@@ -54,7 +66,7 @@ export default function App() {
 
 ## Fonts
 
-The theme uses Roboto, and `Icon` needs the Material Symbols variable font. Icons that components draw themselves, such as the check in a checkbox, do not.
+The theme uses Roboto, and `Icon` needs the Material Symbols variable font. Icons that components draw themselves, such as the check in a checkbox, do not. Add them to the `<head>` of the page, which is in `app/layout.tsx` in Next.js:
 
 ```html
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" />
@@ -69,7 +81,9 @@ The icon font has thousands of icons and is almost 500 KB. In production, list t
 
 An icon that is not in the list shows up as cut-off text, so add new ones there too.
 
-Dark mode applies inside any element with the `dark` class.
+## Dark mode
+
+Add the `dark` class to the `<html>` element. For only a part of the page, add `bg-background text-foreground` next to it.
 
 ## Right-to-left
 
