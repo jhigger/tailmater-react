@@ -53,6 +53,15 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
+  Command,
+  CommandDialog,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandSeparator,
+  CommandShortcut,
   ContextMenu,
   ContextMenuCheckboxItem,
   ContextMenuContent,
@@ -108,6 +117,10 @@ import {
   Icon,
   IconButton,
   Input,
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSeparator,
+  InputOTPSlot,
   InputChip,
   List,
   ListItem,
@@ -1279,6 +1292,66 @@ function PaginationDemo() {
   );
 }
 
+function CommandItems({ onSelect }: { onSelect?: () => void }) {
+  return (
+    <>
+      <CommandInput placeholder="Type a command or search" />
+      <CommandList>
+        <CommandEmpty>No commands found</CommandEmpty>
+        <CommandGroup heading="Suggestions">
+          <CommandItem onSelect={onSelect}>
+            <Icon>edit</Icon>
+            Compose
+            <CommandShortcut>C</CommandShortcut>
+          </CommandItem>
+          <CommandItem onSelect={onSelect}>
+            <Icon>calendar_today</Icon>
+            Open calendar
+          </CommandItem>
+          <CommandItem disabled>
+            <Icon>undo</Icon>
+            Undo send
+          </CommandItem>
+        </CommandGroup>
+        <CommandSeparator />
+        <CommandGroup heading="Settings">
+          <CommandItem onSelect={onSelect}>
+            <Icon>person</Icon>
+            Profile
+            <CommandShortcut>⌘P</CommandShortcut>
+          </CommandItem>
+          <CommandItem onSelect={onSelect} data-checked>
+            <Icon>notifications</Icon>
+            Notifications
+          </CommandItem>
+        </CommandGroup>
+      </CommandList>
+    </>
+  );
+}
+
+function CommandDialogDemo() {
+  const [open, setOpen] = React.useState(false);
+
+  return (
+    <>
+      <Button variant="outline" onClick={() => setOpen(true)}>
+        Open in a dialog
+      </Button>
+      <CommandDialog
+        open={open}
+        onOpenChange={setOpen}
+        title="Commands"
+        description="Find a command and run it"
+      >
+        <Command label="Commands">
+          <CommandItems onSelect={() => setOpen(false)} />
+        </Command>
+      </CommandDialog>
+    </>
+  );
+}
+
 function Navigation() {
   return (
     <Section id="navigation" title="Navigation">
@@ -1365,7 +1438,7 @@ function Navigation() {
         {["w-[412px] max-w-full", "w-full"].map((width) => (
           <NavigationBar
             key={width}
-            aria-label={width === "w-full" ? "Wide navigation bar" : "Navigation bar"}
+            aria-label={width === "w-full" ? "Mail, wide" : "Mail"}
             className={width}
           >
             <NavigationItem
@@ -1524,6 +1597,13 @@ function Navigation() {
             )}
           </SearchResults>
         </SearchAutocomplete>
+      </Demo>
+
+      <Demo title="Command" className="flex w-[360px] max-w-full flex-col items-start gap-4">
+        <Command label="Commands" className="h-auto border border-border">
+          <CommandItems />
+        </Command>
+        <CommandDialogDemo />
       </Demo>
 
       <Demo
@@ -2166,6 +2246,41 @@ function SelectDemo() {
   );
 }
 
+function OtpDemo() {
+  const [code, setCode] = React.useState("");
+  const isWrong = code.length === 6 && code !== "123456";
+
+  return (
+    <Field data-invalid={isWrong}>
+      <FieldLabel htmlFor="otp">Verification code</FieldLabel>
+      <InputOTP
+        id="otp"
+        maxLength={6}
+        pattern="^\d+$"
+        value={code}
+        onChange={setCode}
+        aria-invalid={isWrong}
+        aria-describedby="otp-help"
+      >
+        <InputOTPGroup>
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
+          <InputOTPSlot index={2} />
+        </InputOTPGroup>
+        <InputOTPSeparator />
+        <InputOTPGroup>
+          <InputOTPSlot index={3} />
+          <InputOTPSlot index={4} />
+          <InputOTPSlot index={5} />
+        </InputOTPGroup>
+      </InputOTP>
+      <FieldDescription id="otp-help" role="status">
+        {isWrong ? "Wrong code. Try 123456." : "Try 123456, or anything else for an error."}
+      </FieldDescription>
+    </Field>
+  );
+}
+
 function TextInputs() {
   return (
     <Section id="text-inputs" title="Text inputs">
@@ -2213,6 +2328,20 @@ function TextInputs() {
       ))}
       <Demo title="Select" className="flex w-[360px] max-w-full flex-col gap-6 pt-2">
         <SelectDemo />
+      </Demo>
+      <Demo title="Input OTP" className="flex w-[360px] max-w-full flex-col gap-6 pt-2">
+        <OtpDemo />
+        <Field>
+          <FieldLabel htmlFor="otp-disabled">Disabled</FieldLabel>
+          <InputOTP id="otp-disabled" maxLength={4} defaultValue="12" disabled>
+            <InputOTPGroup>
+              <InputOTPSlot index={0} />
+              <InputOTPSlot index={1} />
+              <InputOTPSlot index={2} />
+              <InputOTPSlot index={3} />
+            </InputOTPGroup>
+          </InputOTP>
+        </Field>
       </Demo>
       <Demo title="Connected fields" className="w-[360px] max-w-full pt-2">
         <TextFieldGroup aria-label="Address">

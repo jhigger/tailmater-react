@@ -31,8 +31,8 @@ export default defineConfig({
       // for addresses that do not exist, so that they show "Not Found" with the navigation.
       spa: {
         enabled: true,
-        // Has to be a page that exists. The query keeps it from replacing the start page.
-        maskPath: "/?404",
+        // Leads to `routes/$.tsx`, like every address that does not exist.
+        maskPath: "/404",
         prerender: { outputPath: "/404" },
       },
     }),

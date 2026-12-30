@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SplatRouteImport } from './routes/$'
 import { Route as ColorsRouteImport } from './routes/colors'
 import { Route as ElevationRouteImport } from './routes/elevation'
 import { Route as ShapeRouteImport } from './routes/shape'
@@ -18,6 +19,11 @@ import { Route as TypographyRouteImport } from './routes/typography'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SplatRoute = SplatRouteImport.update({
+  id: '/$',
+  path: '/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ColorsRoute = ColorsRouteImport.update({
@@ -43,6 +49,7 @@ const TypographyRoute = TypographyRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
   '/colors': typeof ColorsRoute
   '/elevation': typeof ElevationRoute
   '/shape': typeof ShapeRoute
@@ -50,6 +57,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
   '/colors': typeof ColorsRoute
   '/elevation': typeof ElevationRoute
   '/shape': typeof ShapeRoute
@@ -58,6 +66,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
   '/colors': typeof ColorsRoute
   '/elevation': typeof ElevationRoute
   '/shape': typeof ShapeRoute
@@ -65,14 +74,22 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/colors' | '/elevation' | '/shape' | '/typography'
+  fullPaths: '/' | '/$' | '/colors' | '/elevation' | '/shape' | '/typography'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/colors' | '/elevation' | '/shape' | '/typography'
-  id: '__root__' | '/' | '/colors' | '/elevation' | '/shape' | '/typography'
+  to: '/' | '/$' | '/colors' | '/elevation' | '/shape' | '/typography'
+  id:
+    | '__root__'
+    | '/'
+    | '/$'
+    | '/colors'
+    | '/elevation'
+    | '/shape'
+    | '/typography'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SplatRoute: typeof SplatRoute
   ColorsRoute: typeof ColorsRoute
   ElevationRoute: typeof ElevationRoute
   ShapeRoute: typeof ShapeRoute
@@ -86,6 +103,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$': {
+      id: '/$'
+      path: '/$'
+      fullPath: '/$'
+      preLoaderRoute: typeof SplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/colors': {
@@ -121,6 +145,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SplatRoute: SplatRoute,
   ColorsRoute: ColorsRoute,
   ElevationRoute: ElevationRoute,
   ShapeRoute: ShapeRoute,
