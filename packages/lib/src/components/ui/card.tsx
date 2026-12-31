@@ -9,8 +9,9 @@ const cardVariants = cva(
   {
     variants: {
       variant: {
-        elevated: "bg-card shadow",
-        filled: "bg-surface-container-highest",
+        elevated: "bg-card shadow forced-colors:not-focus-visible:edge",
+        filled:
+          "bg-surface-container-highest forced-colors:not-focus-visible:edge",
         outlined: "border border-border bg-background",
       },
     },

@@ -18,7 +18,7 @@ function SearchBar({ className, ...props }: React.ComponentProps<"div">) {
       role="search"
       data-slot="search-bar"
       className={cn(
-        "mx-auto flex h-14 w-[calc(100%-1.5rem)] max-w-180 items-center gap-2 rounded-full bg-surface-container-high px-2 text-foreground outline-ring transition-[width] motion-spatial-fast focus-within:w-full focus-within:outline-2 [&>:is(svg,[data-slot=icon])]:mx-2 [&>:is(svg,[data-slot=icon])]:shrink-0 [&>:is(svg,[data-slot=icon])]:text-muted-foreground",
+        "mx-auto flex h-14 w-[calc(100%-1.5rem)] max-w-180 items-center gap-2 rounded-full bg-surface-container-high px-2 text-foreground outline-ring transition-[width] motion-spatial-fast focus-within:w-full focus-within:outline-2 forced-colors:not-focus-within:edge [&>:is(svg,[data-slot=icon])]:mx-2 [&>:is(svg,[data-slot=icon])]:shrink-0 [&>:is(svg,[data-slot=icon])]:text-muted-foreground",
         className
       )}
       {...props}
@@ -322,7 +322,7 @@ function SearchResults<ItemValue>({
             fullScreen
               ? "size-full bg-surface-container-low pt-[calc(4.5rem+env(safe-area-inset-top,0px))]"
               : // The list or its groups have the background. A `box-shadow` on them would be cut off.
-                "max-h-[min(var(--available-height),66dvh)] min-h-[min(15rem,var(--available-height),66dvh)] max-w-[min(45rem,var(--available-width))] min-w-(--anchor-width) rounded-(--corner-medium) filter-[drop-shadow(0_1px_2px_rgb(0_0_0/0.3))_drop-shadow(0_2px_6px_rgb(0_0_0/0.15))]",
+                "max-h-[min(var(--available-height),66dvh)] min-h-[min(15rem,var(--available-height),66dvh)] max-w-[min(45rem,var(--available-width))] min-w-(--anchor-width) rounded-(--corner-medium) forced-colors:edge filter-[drop-shadow(0_1px_2px_rgb(0_0_0/0.3))_drop-shadow(0_2px_6px_rgb(0_0_0/0.15))]",
             className
           )}
           {...props}

@@ -150,7 +150,7 @@ function Wave({
     <ProgressWave
       {...wavePaths[wavelength]}
       pathLength={PATH_WIDTH}
-      className="stroke-primary"
+      className="stroke-primary forced-colors:stroke-[CanvasText]"
       {...props}
     />
   )
@@ -197,7 +197,7 @@ function IndeterminateLines({ isWavy }: { isWavy: boolean }) {
         {track.map(([from, to]) => (
           <StraightLine
             key={from}
-            className="stroke-secondary"
+            className="stroke-secondary forced-colors:stroke-[CanvasText] forced-colors:[stroke-width:min(var(--width),1px)]!"
             from={`(${from})`}
             to={`(${to})`}
           />
@@ -215,7 +215,7 @@ function IndeterminateLines({ isWavy }: { isWavy: boolean }) {
           ) : (
             <StraightLine
               key={line}
-              className="stroke-primary"
+              className="stroke-primary forced-colors:stroke-[CanvasText]"
               from={from}
               to={to}
             />

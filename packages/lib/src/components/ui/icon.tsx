@@ -51,6 +51,8 @@ function createIcon(path: string) {
         viewBox="0 0 24 24"
         fill="currentColor"
         {...props}
+        // High contrast themes change the color of text, but not of SVG.
+        className={cn("forced-colors:text-inherit!", props.className)}
         aria-hidden
       >
         <path d={path} />

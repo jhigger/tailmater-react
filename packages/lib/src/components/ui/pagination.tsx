@@ -73,7 +73,7 @@ function PaginationLink({
             // Selected buttons change their shape as well as their color.
             shape: isActive ? "square" : "round",
           }),
-          !isActive && "text-foreground",
+          isActive ? "forced-colors:highlight" : "text-foreground",
           "aria-disabled:pointer-events-none aria-disabled:text-foreground/38",
           className
         ),

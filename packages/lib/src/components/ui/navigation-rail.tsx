@@ -180,7 +180,7 @@ function NavigationRail({
               if (link && !opensElsewhere) context.setExpanded(false)
             }}
             className={cn(
-              "fixed inset-y-0 start-0 z-50 flex overflow-hidden rounded-e-(--corner-large) bg-surface-container text-foreground shadow-md outline-none",
+              "fixed inset-y-0 start-0 z-50 flex overflow-hidden rounded-e-(--corner-large) bg-surface-container text-foreground shadow-md forced-colors:edge outline-none",
               hideWhenCollapsed
                 ? "w-max max-w-90 min-w-55 transition-[translate] duration-300 ease-[cubic-bezier(0,0,0,1)] data-ending-style:-translate-x-full data-starting-style:-translate-x-full motion-reduce:transition-none rtl:data-ending-style:translate-x-full rtl:data-starting-style:translate-x-full"
                 : railWidth

@@ -92,7 +92,7 @@ function DropdownMenuContent({
             grouped
               ? // The groups have the background. A `box-shadow` on them would be cut off here.
                 "flex flex-col gap-0.5 filter-[drop-shadow(0_1px_2px_rgb(0_0_0/0.3))_drop-shadow(0_2px_6px_rgb(0_0_0/0.15))]"
-              : "bg-(--menu) px-1 shadow-md",
+              : "bg-(--menu) px-1 shadow-md forced-colors:edge",
             className
           )}
           {...props}
@@ -114,7 +114,7 @@ function useMenuGroup() {
   return {
     context,
     className: grouped
-      ? "flow-root shrink-0 rounded-(--corner-small) bg-(--menu) px-1 transition-[border-radius] motion-spatial-fast first:rounded-t-(--menu-corner) last:rounded-b-(--menu-corner)"
+      ? "flow-root shrink-0 rounded-(--corner-small) bg-(--menu) px-1 forced-colors:edge transition-[border-radius] motion-spatial-fast first:rounded-t-(--menu-corner) last:rounded-b-(--menu-corner)"
       : "not-first:[--menu-item-top:var(--corner-extra-small)] not-last:[--menu-item-bottom:var(--corner-extra-small)]",
   }
 }
@@ -319,7 +319,10 @@ function DropdownMenuSeparator({
   return (
     <MenuPrimitive.Separator
       data-slot="dropdown-menu-separator"
-      className={cn("mx-2 my-1.5 h-px bg-(--menu-border)", className)}
+      className={cn(
+        "mx-2 my-1.5 h-px bg-(--menu-border) forced-colors:bg-[CanvasText]",
+        className
+      )}
       {...props}
     />
   )

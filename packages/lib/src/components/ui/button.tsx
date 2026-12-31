@@ -53,15 +53,15 @@ const buttonVariants = cva(
       variant: {
         // Material names: filled, elevated (not in shadcn/ui), outlined, tonal and text.
         default:
-          "bg-primary text-primary-foreground hover:shadow active:shadow-none data-disabled:bg-foreground/10",
+          "bg-primary text-primary-foreground hover:shadow active:shadow-none data-disabled:bg-foreground/10 forced-colors:not-focus-visible:edge",
         elevated:
-          "bg-surface-container-low text-primary shadow hover:shadow-md active:shadow data-disabled:bg-foreground/10",
+          "bg-surface-container-low text-primary shadow hover:shadow-md active:shadow data-disabled:bg-foreground/10 forced-colors:not-focus-visible:edge",
         outline: "border border-border text-muted-foreground",
         secondary:
-          "bg-secondary text-secondary-foreground hover:shadow active:shadow-none data-disabled:bg-foreground/10",
+          "bg-secondary text-secondary-foreground hover:shadow active:shadow-none data-disabled:bg-foreground/10 forced-colors:not-focus-visible:edge",
         ghost: "text-primary",
         destructive:
-          "bg-destructive text-destructive-foreground hover:shadow active:shadow-none data-disabled:bg-foreground/10",
+          "bg-destructive text-destructive-foreground hover:shadow active:shadow-none data-disabled:bg-foreground/10 forced-colors:not-focus-visible:edge",
         link: "text-primary underline-offset-4 after:hidden hover:underline",
       },
       size: buttonSizes,

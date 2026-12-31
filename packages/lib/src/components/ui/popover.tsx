@@ -43,7 +43,7 @@ function PopoverContent({
           data-slot="popover-content"
           // Material has no popover. This is the container of its docked date picker.
           className={cn(
-            "z-50 flex max-h-(--available-height) w-72 max-w-(--available-width) origin-(--transform-origin) flex-col gap-4 overflow-y-auto rounded-(--corner-large) bg-surface-container-high p-4 text-sm tracking-[0.25px] text-foreground shadow-lg outline-ring focus-visible:outline-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 motion-reduce:duration-0",
+            "z-50 flex max-h-(--available-height) w-72 max-w-(--available-width) origin-(--transform-origin) flex-col gap-4 overflow-y-auto rounded-(--corner-large) bg-surface-container-high p-4 text-sm tracking-[0.25px] text-foreground shadow-lg forced-colors:not-focus-visible:edge outline-ring focus-visible:outline-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 motion-reduce:duration-0",
             className
           )}
           {...props}

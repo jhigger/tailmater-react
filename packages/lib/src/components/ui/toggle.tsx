@@ -7,7 +7,7 @@ import { cn } from "cn"
 import { buttonShapes, buttonSizes } from "@/components/ui/button"
 
 const toggleVariants = cva(
-  "group/toggle relative inline-flex cursor-pointer items-center justify-center rounded-(--button-corner) text-sm font-medium tracking-[0.00714em] whitespace-nowrap outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 active:[--button-corner:var(--button-pressed)] transition-[color,background-color,border-color,box-shadow,border-radius] motion-effects-default select-none state-layer aria-invalid:border-destructive aria-pressed:[--icon-fill:1] pointer-coarse:before:absolute pointer-coarse:before:top-1/2 pointer-coarse:before:left-1/2 pointer-coarse:before:size-full pointer-coarse:before:min-h-12 pointer-coarse:before:min-w-12 pointer-coarse:before:-translate-1/2 data-disabled:pointer-events-none data-disabled:text-foreground/38 data-disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--icon-size)",
+  "group/toggle relative inline-flex cursor-pointer items-center justify-center rounded-(--button-corner) text-sm font-medium tracking-[0.00714em] whitespace-nowrap outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 active:[--button-corner:var(--button-pressed)] transition-[color,background-color,border-color,box-shadow,border-radius] motion-effects-default select-none state-layer aria-invalid:border-destructive aria-pressed:[--icon-fill:1] pointer-coarse:before:absolute pointer-coarse:before:top-1/2 pointer-coarse:before:left-1/2 pointer-coarse:before:size-full pointer-coarse:before:min-h-12 pointer-coarse:before:min-w-12 pointer-coarse:before:-translate-1/2 data-disabled:pointer-events-none data-disabled:text-foreground/38 data-disabled:shadow-none forced-colors:aria-pressed:highlight [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--icon-size)",
   {
     variants: {
       variant: {
@@ -18,11 +18,11 @@ const toggleVariants = cva(
         outline:
           "border border-border text-muted-foreground aria-pressed:border-inverse-surface aria-pressed:bg-inverse-surface aria-pressed:text-inverse-surface-foreground data-disabled:aria-pressed:border-transparent data-disabled:aria-pressed:bg-foreground/10 data-disabled:aria-pressed:text-foreground/38",
         filled:
-          "bg-surface-container text-muted-foreground aria-pressed:bg-primary aria-pressed:text-primary-foreground data-disabled:bg-foreground/10 data-disabled:aria-pressed:bg-foreground/10 data-disabled:aria-pressed:text-foreground/38",
+          "bg-surface-container text-muted-foreground forced-colors:not-focus-visible:edge aria-pressed:bg-primary aria-pressed:text-primary-foreground data-disabled:bg-foreground/10 data-disabled:aria-pressed:bg-foreground/10 data-disabled:aria-pressed:text-foreground/38",
         secondary:
-          "bg-secondary text-secondary-foreground aria-pressed:bg-secondary-strong aria-pressed:text-secondary-strong-foreground data-disabled:bg-foreground/10 data-disabled:aria-pressed:bg-foreground/10 data-disabled:aria-pressed:text-foreground/38",
+          "bg-secondary text-secondary-foreground forced-colors:not-focus-visible:edge aria-pressed:bg-secondary-strong aria-pressed:text-secondary-strong-foreground data-disabled:bg-foreground/10 data-disabled:aria-pressed:bg-foreground/10 data-disabled:aria-pressed:text-foreground/38",
         elevated:
-          "bg-surface-container-low text-primary shadow hover:shadow-md active:shadow aria-pressed:bg-primary aria-pressed:text-primary-foreground data-disabled:bg-foreground/10 data-disabled:aria-pressed:bg-foreground/10 data-disabled:aria-pressed:text-foreground/38",
+          "bg-surface-container-low text-primary shadow forced-colors:not-focus-visible:edge hover:shadow-md active:shadow aria-pressed:bg-primary aria-pressed:text-primary-foreground data-disabled:bg-foreground/10 data-disabled:aria-pressed:bg-foreground/10 data-disabled:aria-pressed:text-foreground/38",
       },
       size: buttonSizes,
       shape: buttonShapes,

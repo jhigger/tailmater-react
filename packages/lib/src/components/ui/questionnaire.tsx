@@ -44,9 +44,12 @@ function QuestionnaireProgress({
             data-slot="questionnaire-progress-track"
             className="flex h-1 w-full *:rounded-full *:transition-[flex-grow] *:motion-effects-slow motion-reduce:*:transition-none"
           >
-            <span className="bg-primary" style={{ flexGrow: current }} />
             <span
-              className="relative ms-1 bg-secondary after:absolute after:inset-y-0 after:end-0 after:w-1 after:rounded-full after:bg-primary data-full:ms-0 data-full:after:hidden"
+              className="bg-primary forced-colors:bg-[CanvasText]"
+              style={{ flexGrow: current }}
+            />
+            <span
+              className="relative ms-1 bg-secondary forced-colors:edge after:absolute after:inset-y-0 after:end-0 after:w-1 after:rounded-full after:bg-primary forced-colors:after:bg-[CanvasText] data-full:ms-0 data-full:after:hidden"
               data-full={current === total || undefined}
               style={{ flexGrow: total - current }}
             />

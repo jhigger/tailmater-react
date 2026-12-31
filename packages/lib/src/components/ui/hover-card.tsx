@@ -42,7 +42,7 @@ function HoverCardContent({
           data-slot="hover-card-content"
           // The container of `RichTooltip`, which opens the same way.
           className={cn(
-            "z-50 w-72 max-w-(--available-width) origin-(--transform-origin) rounded-(--corner-medium) bg-surface-container p-4 text-sm tracking-[0.25px] text-foreground shadow-md outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 motion-reduce:duration-0",
+            "z-50 w-72 max-w-(--available-width) origin-(--transform-origin) rounded-(--corner-medium) bg-surface-container p-4 text-sm tracking-[0.25px] text-foreground shadow-md forced-colors:edge outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 motion-reduce:duration-0",
             className
           )}
           {...props}

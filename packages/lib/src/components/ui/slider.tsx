@@ -92,7 +92,7 @@ function SliderStop({ className }: { className: string }) {
     <span
       data-slot="slider-stop"
       className={cn(
-        "absolute size-1 rounded-full bg-secondary-foreground group-data-disabled/slider:bg-foreground/38",
+        "absolute size-1 rounded-full bg-secondary-foreground group-data-disabled/slider:bg-foreground/38 forced-colors:bg-[CanvasText]",
         className
       )}
     />
@@ -163,7 +163,7 @@ function SliderValueIndicator({
       // The handle already tells screen readers its value.
       aria-hidden
       className={cn(
-        "pointer-events-none absolute z-10 flex h-11 min-w-12 items-center justify-center rounded-full bg-inverse-surface px-3 type-label-large whitespace-nowrap text-inverse-surface-foreground tabular-nums transition-[scale] motion-spatial-fast [scale:var(--slider-value-scale,0)]",
+        "pointer-events-none absolute z-10 flex h-11 min-w-12 items-center justify-center rounded-full bg-inverse-surface forced-colors:edge px-3 type-label-large whitespace-nowrap text-inverse-surface-foreground tabular-nums transition-[scale] motion-spatial-fast [scale:var(--slider-value-scale,0)]",
         isVertical
           ? "end-[calc(100%+12px)] top-1/2 origin-right -translate-y-1/2 rtl:origin-left"
           : "bottom-[calc(100%+12px)] left-1/2 origin-bottom -translate-x-1/2"
@@ -203,7 +203,7 @@ function SliderIcon({
       <span
         className={cn(
           icon,
-          "hidden text-primary-foreground group-data-disabled/slider:text-inverse-surface-foreground",
+          "hidden text-primary-foreground group-data-disabled/slider:text-inverse-surface-foreground forced-colors:forced-color-adjust-none forced-colors:text-[Canvas]!",
           isVertical
             ? "inset-x-0 bottom-2.5 mx-auto [@container(min-height:60px)]:flex"
             : "inset-y-0 start-2.5 my-auto [@container(min-width:60px)]:flex"
@@ -301,7 +301,7 @@ function Slider({
       <SliderPrimitive.Control className="relative col-span-full flex h-[max(3rem,var(--slider-handle))] w-full cursor-pointer touch-none items-center select-none data-disabled:cursor-default data-vertical:h-full data-vertical:min-h-40 data-vertical:w-[max(3rem,var(--slider-handle))] data-vertical:flex-col">
         <SliderPrimitive.Track
           data-slot="slider-track"
-          className="relative grow overflow-hidden rounded-(--slider-corner) select-none data-horizontal:h-(--slider-track) data-horizontal:w-full data-vertical:h-full data-vertical:w-(--slider-track)"
+          className="relative grow overflow-hidden rounded-(--slider-corner) select-none data-horizontal:h-(--slider-track) data-horizontal:w-full data-vertical:h-full data-vertical:w-(--slider-track) forced-colors:edge"
           style={({ values, min, max }) =>
             trackParts(values, min, max, isCentered) as React.CSSProperties
           }
@@ -311,7 +311,7 @@ function Slider({
               isVertical={isVertical}
               start="0px"
               end="var(--slider-before-end)"
-              className="bg-secondary group-data-disabled/slider:bg-foreground/12"
+              className="bg-secondary group-data-disabled/slider:bg-foreground/12 forced-colors:bg-transparent"
             >
               {stopPositions.length === 0 && (
                 <SliderStop
@@ -333,13 +333,13 @@ function Slider({
             isVertical={isVertical}
             start="var(--slider-active-start)"
             end="var(--slider-active-end)"
-            className="bg-primary group-data-disabled/slider:bg-foreground/38"
+            className="bg-primary group-data-disabled/slider:bg-foreground/38 forced-colors:bg-[CanvasText] forced-colors:group-data-disabled/slider:bg-[GrayText]"
           />
           <SliderSegment
             isVertical={isVertical}
             start="var(--slider-after-start)"
             end="100%"
-            className="bg-secondary group-data-disabled/slider:bg-foreground/12"
+            className="bg-secondary group-data-disabled/slider:bg-foreground/12 forced-colors:bg-transparent"
           >
             {!hasStopAtEnd && (
               <SliderStop
@@ -359,7 +359,7 @@ function Slider({
                   positions={stopPositions}
                   start="0px"
                   end="var(--slider-before-end)"
-                  className="bg-secondary-foreground group-data-disabled/slider:bg-foreground/38"
+                  className="bg-secondary-foreground group-data-disabled/slider:bg-foreground/38 forced-colors:bg-[CanvasText]"
                 />
               )}
               <SliderStops
@@ -367,14 +367,14 @@ function Slider({
                 positions={stopPositions}
                 start="var(--slider-active-start)"
                 end="var(--slider-active-end)"
-                className="bg-primary-foreground group-data-disabled/slider:bg-inverse-surface-foreground"
+                className="bg-primary-foreground group-data-disabled/slider:bg-inverse-surface-foreground forced-colors:bg-[Canvas]"
               />
               <SliderStops
                 isVertical={isVertical}
                 positions={stopPositions}
                 start="var(--slider-after-start)"
                 end="100%"
-                className="bg-secondary-foreground group-data-disabled/slider:bg-foreground/38"
+                className="bg-secondary-foreground group-data-disabled/slider:bg-foreground/38 forced-colors:bg-[CanvasText]"
               />
             </>
           )}
@@ -389,7 +389,7 @@ function Slider({
             className={({ dragging, activeThumbIndex }) =>
               cn(
                 // `after` is the visible bar. It gets narrower without moving the thumb.
-                "relative block shrink-0 rounded-full outline-ring select-none after:pointer-events-none after:absolute after:inset-0 after:rounded-full after:bg-primary after:transition-[inset] after:motion-spatial-fast has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:[--slider-value-scale:1] data-disabled:after:bg-foreground/38",
+                "relative block shrink-0 rounded-full outline-ring select-none after:pointer-events-none after:absolute after:inset-0 after:rounded-full after:bg-primary after:transition-[inset] after:motion-spatial-fast has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:[--slider-value-scale:1] data-disabled:after:bg-foreground/38 forced-colors:after:bg-[CanvasText] forced-colors:data-disabled:after:bg-[GrayText]",
                 isVertical
                   ? "h-1 w-(--slider-handle) has-focus-visible:after:inset-y-px"
                   : "h-(--slider-handle) w-1 has-focus-visible:after:inset-x-px",

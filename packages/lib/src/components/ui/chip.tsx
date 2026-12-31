@@ -102,7 +102,7 @@ function FilterChip({ className, children, icon, ...props }: FilterChipProps) {
           "group/filter-chip",
           chipClassName,
           interactiveClassName,
-          "px-4 text-muted-foreground active:[--chip-corner:var(--corner-small)] data-pressed:border-transparent data-pressed:bg-secondary data-pressed:ps-2 data-pressed:text-secondary-foreground data-pressed:not-active:[--chip-corner:var(--chip-round)] data-disabled:data-pressed:border-transparent data-disabled:data-pressed:bg-foreground/12 data-disabled:data-pressed:text-foreground/38",
+          "px-4 text-muted-foreground active:[--chip-corner:var(--corner-small)] data-pressed:border-transparent data-pressed:bg-secondary data-pressed:ps-2 data-pressed:text-secondary-foreground forced-colors:data-pressed:highlight data-pressed:not-active:[--chip-corner:var(--chip-round)] data-disabled:data-pressed:border-transparent data-disabled:data-pressed:bg-foreground/12 data-disabled:data-pressed:text-foreground/38",
           icon && "ps-2",
           className
         )}
@@ -212,7 +212,7 @@ function InputChip({
       className={cn(
         "group/input-chip",
         chipClassName,
-        "ps-3 pe-1 text-muted-foreground has-data-pressed:border-transparent has-data-pressed:bg-secondary has-data-pressed:text-secondary-foreground has-data-pressed:[--chip-corner:var(--chip-round)] has-[[data-slot=input-chip-toggle]:active]:[--chip-corner:var(--corner-small)] has-[[data-slot=input-chip-toggle]:focus-visible]:outline-2 has-[[data-slot=input-chip-toggle]:focus-visible]:outline-offset-2",
+        "ps-3 pe-1 text-muted-foreground has-data-pressed:border-transparent has-data-pressed:bg-secondary has-data-pressed:text-secondary-foreground forced-colors:has-data-pressed:highlight has-data-pressed:[--chip-corner:var(--chip-round)] has-[[data-slot=input-chip-toggle]:active]:[--chip-corner:var(--corner-small)] has-[[data-slot=input-chip-toggle]:focus-visible]:outline-2 has-[[data-slot=input-chip-toggle]:focus-visible]:outline-offset-2",
         // Leaves room for two 48px targets.
         isSelectable && "min-w-22 justify-between",
         icon && "ps-2",

@@ -577,6 +577,42 @@
   &[data-disabled]::after {
     opacity: 0;
   }
+  /* Often the only sign of which item the arrow keys are on. */
+  @media (forced-colors: active) {
+    &[data-highlighted]::after {
+      opacity: 1;
+      background-color: transparent;
+      border: 2px solid Highlight;
+    }
+  }
+}
+
+/*
+ * High contrast themes remove background colors and shadows. Use these with `forced-colors:`, to
+ * show what is lost with them. `edge` is the edge of a surface; on something that can take the
+ * focus, add `not-focus-visible:` to keep its focus outline. For what is selected there is
+ * `highlight`, or `edge-selected` when it contains more than text and icons.
+ */
+@utility edge {
+  outline: 1px solid;
+  outline-offset: -1px;
+}
+
+@utility edge-selected {
+  outline: 3px solid Highlight;
+  outline-offset: -3px;
+}
+
+@utility highlight {
+  /* Otherwise browsers put a box in the color of the page behind the text. */
+  forced-color-adjust: none;
+  border-color: Highlight;
+  outline-color: CanvasText;
+  background-color: Highlight;
+  color: HighlightText;
+  & * {
+    color: inherit;
+  }
 }
 
 /*

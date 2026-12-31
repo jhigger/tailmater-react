@@ -175,12 +175,15 @@ function Calendar({
           defaultClassNames.day
         ),
         range_start: cn(
-          "before:start-1/2 before:bg-secondary",
+          "before:start-1/2 before:bg-secondary forced-colors:before:border-y",
           defaultClassNames.range_start
         ),
-        range_middle: cn("before:bg-secondary", defaultClassNames.range_middle),
+        range_middle: cn(
+          "before:bg-secondary forced-colors:before:border-y",
+          defaultClassNames.range_middle
+        ),
         range_end: cn(
-          "before:end-1/2 before:bg-secondary",
+          "before:end-1/2 before:bg-secondary forced-colors:before:border-y",
           defaultClassNames.range_end
         ),
         today: cn(defaultClassNames.today),
@@ -233,8 +236,8 @@ function CalendarDayButton({
         "h-[calc(var(--cell-size)-0.5rem)] w-[calc(var(--cell-size)-0.5rem)] shrink text-base font-normal tracking-[0.03125em] text-foreground [--button-pressed:50%] [--button-round:50%] aria-disabled:text-foreground/38",
         modifiers.outside && "text-muted-foreground",
         modifiers.today &&
-          "text-primary inset-ring inset-ring-primary data-[range-middle=true]:text-primary",
-        "data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:text-secondary-foreground data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground",
+          "text-primary inset-ring inset-ring-primary forced-colors:not-focus-visible:edge data-[range-middle=true]:text-primary",
+        "data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:text-secondary-foreground data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground forced-colors:data-[range-end=true]:highlight forced-colors:data-[range-start=true]:highlight forced-colors:data-[selected-single=true]:highlight",
         defaultClassNames.day,
         className
       )}

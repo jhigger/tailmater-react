@@ -137,7 +137,7 @@ function FabMenuItem({ className, ...props }: MenuPrimitive.Item.Props) {
     <MenuPrimitive.Item
       data-slot="fab-menu-item"
       className={cn(
-        "pointer-events-auto relative flex min-h-14 shrink-0 cursor-pointer items-center gap-2 rounded-(--corner-extra-large) px-6 py-2 type-title-medium outline-ring select-none state-layer [--icon-size:1.5rem] focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 data-disabled:cursor-default data-disabled:opacity-38 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--icon-size)",
+        "pointer-events-auto relative flex min-h-14 shrink-0 cursor-pointer items-center gap-2 rounded-(--corner-extra-large) px-6 py-2 type-title-medium outline-ring select-none state-layer [--icon-size:1.5rem] focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 data-disabled:cursor-default data-disabled:opacity-38 forced-colors:not-focus-visible:edge [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--icon-size)",
         // Items grow from the trailing edge, the one next to the FAB first. When open, the clip is
         // 8px outside of the item to leave the focus outline visible.
         "transition-[clip-path] motion-spatial-fast [clip-path:inset(-8px_round_36px)] group-data-starting-style/fab-menu-content:[clip-path:inset(0_0_0_100%_round_28px)] group-data-ending-style/fab-menu-content:[clip-path:inset(0_0_0_100%_round_28px)] rtl:group-data-starting-style/fab-menu-content:[clip-path:inset(0_100%_0_0_round_28px)] rtl:group-data-ending-style/fab-menu-content:[clip-path:inset(0_100%_0_0_round_28px)]",

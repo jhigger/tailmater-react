@@ -23,8 +23,8 @@ function NotificationBadge({
       className={cn(
         "inline-flex items-center justify-center rounded-full bg-destructive text-destructive-foreground",
         isDot
-          ? "size-1.5"
-          : "h-4 min-w-4 px-1 text-[11px] leading-none font-medium tracking-[0.045em]",
+          ? "size-1.5 forced-colors:bg-[CanvasText]"
+          : "h-4 min-w-4 forced-colors:edge px-1 text-[11px] leading-none font-medium tracking-[0.045em]",
         className
       )}
       {...props}

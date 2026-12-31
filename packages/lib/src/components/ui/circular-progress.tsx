@@ -83,7 +83,7 @@ function CircularProgress({
   const indicatorProps = {
     strokeDasharray: isIndeterminate ? undefined : `${percent} 100`,
     className: cn(
-      "stroke-primary",
+      "stroke-primary forced-colors:stroke-[CanvasText]",
       isIndeterminate
         ? "animate-progress-circular"
         : "transition-[stroke-dasharray] duration-300"
@@ -130,7 +130,7 @@ function CircularProgress({
               }
               strokeDashoffset={isIndeterminate ? undefined : -(percent + gap)}
               className={cn(
-                "stroke-secondary",
+                "stroke-secondary forced-colors:stroke-none",
                 isIndeterminate
                   ? "animate-progress-circular-track"
                   : "transition-[stroke-dasharray,stroke-dashoffset] duration-300"

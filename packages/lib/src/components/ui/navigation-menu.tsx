@@ -68,7 +68,7 @@ function NavigationMenuItem({
 
 /** Also for a `NavigationMenuLink` in the bar, next to the triggers. */
 const navigationMenuTriggerStyle = cva(
-  "group/navigation-menu-trigger relative inline-flex h-10 w-max cursor-pointer items-center justify-center gap-1 rounded-full px-4 py-0 type-label-large whitespace-nowrap text-muted-foreground outline-ring transition-[background-color,color] motion-effects-default select-none state-layer focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:text-foreground/38 aria-[current=page]:bg-secondary aria-[current=page]:text-secondary-foreground data-popup-open:bg-secondary data-popup-open:text-secondary-foreground pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:-inset-y-1"
+  "group/navigation-menu-trigger relative inline-flex h-10 w-max cursor-pointer items-center justify-center gap-1 rounded-full px-4 py-0 type-label-large whitespace-nowrap text-muted-foreground outline-ring transition-[background-color,color] motion-effects-default select-none state-layer focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:text-foreground/38 aria-[current=page]:bg-secondary aria-[current=page]:text-secondary-foreground forced-colors:aria-[current=page]:highlight data-popup-open:bg-secondary data-popup-open:text-secondary-foreground pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:-inset-y-1"
 )
 
 function NavigationMenuTrigger({
@@ -133,7 +133,7 @@ function NavigationMenuPositioner({
       >
         <NavigationMenuPrimitive.Popup
           data-slot="navigation-menu-popup"
-          className="relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-(--corner-large) bg-surface-container-low text-popover-foreground shadow-md transition-[opacity,width,height,scale] outline-none motion-spatial-fast ease-(--motion-effects-default-easing) data-ending-style:scale-90 data-ending-style:opacity-0 data-ending-style:motion-effects-fast data-starting-style:scale-90 data-starting-style:opacity-0"
+          className="relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-(--corner-large) bg-surface-container-low text-popover-foreground shadow-md forced-colors:edge transition-[opacity,width,height,scale] outline-none motion-spatial-fast ease-(--motion-effects-default-easing) data-ending-style:scale-90 data-ending-style:opacity-0 data-ending-style:motion-effects-fast data-starting-style:scale-90 data-starting-style:opacity-0"
         >
           <NavigationMenuPrimitive.Viewport className="relative size-full overflow-hidden rounded-[inherit]" />
         </NavigationMenuPrimitive.Popup>
@@ -154,7 +154,7 @@ function NavigationMenuLink({
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
       className={cn(
-        "relative flex items-center gap-3 rounded-(--corner-medium) p-3 type-body-medium outline-ring transition-[background-color,color] motion-effects-default state-layer focus-visible:outline-2 aria-[current=page]:bg-secondary aria-[current=page]:text-secondary-foreground in-data-[slot=navigation-menu-content]:focus-visible:-outline-offset-2 [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+        "relative flex items-center gap-3 rounded-(--corner-medium) p-3 type-body-medium outline-ring transition-[background-color,color] motion-effects-default state-layer focus-visible:outline-2 aria-[current=page]:bg-secondary aria-[current=page]:text-secondary-foreground forced-colors:aria-[current=page]:highlight in-data-[slot=navigation-menu-content]:focus-visible:-outline-offset-2 [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
         className
       )}
       {...props}

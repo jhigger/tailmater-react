@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 const alertVariants = cva(
-  "group/alert relative grid w-full grid-cols-[auto_minmax(0,1fr)_auto] rounded-(--corner-large) p-4 text-start *:data-[slot=icon]:col-start-1 *:data-[slot=icon]:row-span-2 *:[svg]:col-start-1 *:[svg]:row-span-2 *:[svg:not([class*='size-'])]:size-6",
+  "group/alert relative grid w-full grid-cols-[auto_minmax(0,1fr)_auto] rounded-(--corner-large) p-4 text-start forced-colors:edge *:data-[slot=icon]:col-start-1 *:data-[slot=icon]:row-span-2 *:[svg]:col-start-1 *:[svg]:row-span-2 *:[svg:not([class*='size-'])]:size-6",
   {
     variants: {
       variant: {

@@ -1108,7 +1108,7 @@ function DatePickerDialogBody({
               onCancel={() => picker.closeList()}
               className="grid h-84 grid-cols-3 justify-items-center px-3"
               // `before` fills the space around it, for fingers.
-              optionClassName="my-2 h-9 w-18 rounded-full text-muted-foreground outline-offset-2 before:absolute before:-inset-x-2 before:-inset-y-2 aria-selected:bg-primary aria-selected:text-primary-foreground"
+              optionClassName="my-2 h-9 w-18 rounded-full text-muted-foreground outline-offset-2 before:absolute before:-inset-x-2 before:-inset-y-2 aria-selected:bg-primary aria-selected:text-primary-foreground forced-colors:aria-selected:highlight"
             />
           )}
         </div>
@@ -1176,10 +1176,12 @@ const DateRangeMonth = React.memo(function DateRangeMonth({
         month_caption:
           "flex h-(--cell-size) items-center px-3 type-title-small text-muted-foreground",
         // The band goes on to the edge when the range does.
-        range_start: "before:start-1/2 before:bg-secondary last:before:-end-3",
+        range_start:
+          "before:start-1/2 before:bg-secondary forced-colors:before:border-y last:before:-end-3",
         range_middle:
-          "before:bg-secondary first:before:-start-3 last:before:-end-3",
-        range_end: "before:end-1/2 before:bg-secondary first:before:-start-3",
+          "before:bg-secondary forced-colors:before:border-y first:before:-start-3 last:before:-end-3",
+        range_end:
+          "before:end-1/2 before:bg-secondary forced-colors:before:border-y first:before:-start-3",
       }}
     />
   )
@@ -1553,7 +1555,8 @@ function DatePickerDialogFrame({
       ref={popupRef}
       showCloseButton={false}
       initialFocus={() => getInitialFocus(popupRef.current)}
-      className={cn("gap-0 p-0", className)}
+      // The list of months would cover an edge drawn inside the dialog.
+      className={cn("gap-0 p-0 forced-colors:outline-offset-0", className)}
       render={(popupProps, { open }) => (
         <DatePickerDialogPopup {...popupProps} isOpen={open} />
       )}
