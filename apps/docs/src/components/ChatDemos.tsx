@@ -35,6 +35,14 @@ import {
   MessageScrollerProvider,
   MessageScrollerViewport,
   Spinner,
+  Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceDescription,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
   XIcon,
   useMessageScroller,
 } from "@tailmater/react";
@@ -310,6 +318,56 @@ export function ChatDemos() {
             Ana changed the title. <a href="#communication">Undo</a>
           </MarkerContent>
         </Marker>
+      </Demo>
+
+      <Demo title="Trace" className="w-80 max-w-full">
+        <Trace>
+          <TraceCollapsible defaultOpen>
+            <TraceCollapsibleTrigger>
+              <TraceLine>
+                <TraceIcon>
+                  <Icon>search</Icon>
+                </TraceIcon>
+                <TraceTitle>Looked for places to stay</TraceTitle>
+                <TraceDescription>3 s</TraceDescription>
+              </TraceLine>
+            </TraceCollapsibleTrigger>
+            <TraceCollapsibleContent>
+              Found 4 places near the lake. Two of them have a free room on Saturday.
+            </TraceCollapsibleContent>
+          </TraceCollapsible>
+          <a href="#communication">
+            <TraceLine>
+              <TraceIcon>
+                <Icon>map</Icon>
+              </TraceIcon>
+              <TraceTitle>Opened the map</TraceTitle>
+            </TraceLine>
+          </a>
+          <TraceCollapsible>
+            <TraceCollapsibleTrigger>
+              <TraceLine status="error">
+                <TraceIcon>
+                  <Icon>error</Icon>
+                </TraceIcon>
+                <TraceTitle>Could not load the weather</TraceTitle>
+              </TraceLine>
+            </TraceCollapsibleTrigger>
+            <TraceCollapsibleContent>The service did not answer in time.</TraceCollapsibleContent>
+          </TraceCollapsible>
+          <TraceLine status="running">
+            <TraceIcon>
+              <Spinner />
+            </TraceIcon>
+            <TraceTitle>Comparing the prices</TraceTitle>
+          </TraceLine>
+          <TraceLine status="pending">
+            <TraceIcon>
+              <Icon>radio_button_unchecked</Icon>
+            </TraceIcon>
+            <TraceTitle>Next: book a room</TraceTitle>
+          </TraceLine>
+        </Trace>
       </Demo>
     </>
   );

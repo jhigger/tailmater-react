@@ -78,4 +78,5 @@ export * from "@/components/ui/toggle";
 export * from "@/components/ui/toggle-group";
 export * from "@/components/ui/toolbar";
 export * from "@/components/ui/tooltip";
+export * from "@/components/ui/trace";
 export { cn } from "cn";
