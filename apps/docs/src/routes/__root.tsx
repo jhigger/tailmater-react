@@ -12,6 +12,9 @@ declare module "@tanstack/react-router" {
   }
 }
 
+// The full font during development, so that a new icon shows up without a restart.
+const iconNames = import.meta.env.DEV ? "" : `&icon_names=${import.meta.env.ICON_NAMES}`;
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -37,7 +40,7 @@ export const Route = createRootRoute({
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1&display=block",
+        href: `https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1&display=block${iconNames}`,
       },
     ],
   }),

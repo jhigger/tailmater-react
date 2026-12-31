@@ -28,7 +28,7 @@ Vite+ (`vp`) runs everything. It needs Node 22.18+, 24.11+ or 26+ (not 25) and p
 - Compose with Base UI's `render` prop, not `asChild`.
 - Keep `"use client"` where upstream has it, and add it to files that use hooks.
 - Follow Material Design 3 for spacing, elevation and interaction states.
-- Export new components from `src/index.ts`, show them in `apps/docs/src/routes/index.tsx`, and test them with `expectAccessible()`.
+- Export new components from `src/index.ts`, show them in their section in `apps/docs/src/components/sections`, and test them with `expectAccessible()`.
 
 ## Generated files
 
