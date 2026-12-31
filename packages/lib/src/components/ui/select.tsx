@@ -119,8 +119,9 @@ function SelectTrigger({
         <SelectPrimitive.Label
           data-slot="select-field-label"
           className={cn(
+            // Transforms stay smooth while the page is busy, unlike `top` and `font-size`.
             hasFloatingLabel
-              ? "pointer-events-none absolute end-12 top-4 truncate text-base tracking-[0.03125em] text-muted-foreground transition-[top,font-size,line-height] motion-spatial-fast peer-focus-visible:top-2 peer-focus-visible:text-xs peer-aria-invalid:text-destructive peer-data-popup-open:top-2 peer-data-popup-open:text-xs peer-not-data-placeholder:top-2 peer-not-data-placeholder:text-xs"
+              ? "pointer-events-none absolute end-12 top-4 truncate text-base tracking-[0.03125em] text-muted-foreground origin-top-left transition-[translate,scale] motion-spatial-fast rtl:origin-top-right peer-focus-visible:-translate-y-2.25 peer-focus-visible:scale-75 peer-aria-invalid:text-destructive peer-data-popup-open:-translate-y-2.25 peer-data-popup-open:scale-75 peer-not-data-placeholder:-translate-y-2.25 peer-not-data-placeholder:scale-75"
               : "sr-only",
             leading ? "start-14" : "start-4"
           )}

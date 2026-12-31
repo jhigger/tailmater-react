@@ -92,7 +92,8 @@ function TextField({
             <Field.Label
               data-slot="text-field-label"
               className={cn(
-                "absolute end-4 top-4 truncate text-base tracking-[0.03125em] text-muted-foreground transition-[top,font-size,line-height] motion-spatial-fast peer-focus:top-2 peer-focus:text-xs peer-not-placeholder-shown:top-2 peer-not-placeholder-shown:text-xs data-invalid:text-destructive",
+                // Transforms stay smooth while the page is busy, unlike `top` and `font-size`.
+                "absolute end-4 top-4 truncate text-base tracking-[0.03125em] text-muted-foreground origin-top-left transition-[translate,scale] motion-spatial-fast rtl:origin-top-right peer-focus:-translate-y-2.25 peer-focus:scale-75 peer-not-placeholder-shown:-translate-y-2.25 peer-not-placeholder-shown:scale-75 data-invalid:text-destructive",
                 leading ? "start-14" : "start-4",
                 // The row of the label is outside of the `<textarea>`, so let it focus the field.
                 multiline ? "cursor-text" : "pointer-events-none"
