@@ -119,7 +119,7 @@ For spacing, use Tailwind's own classes. Its scale covers every Material step.
 
 | Source | Components |
 |--------|------------|
-| shadcn/ui, restyled | Accordion, Alert, Alert Dialog, Avatar, Badge, Breadcrumb, Button, Button Group, Calendar, Card, Carousel, Chart, Checkbox, Collapsible, Combobox, Command, Context Menu, Dialog, Drawer, Dropdown Menu, Empty, Field, Input, Input Group, Input OTP, Label, Menubar, Pagination, Popover, Progress, Radio Group, Resizable, Select, Separator, Sheet, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
+| shadcn/ui, restyled | Accordion, Alert, Alert Dialog, Avatar, Badge, Breadcrumb, Button, Button Group, Calendar, Card, Carousel, Chart, Checkbox, Collapsible, Combobox, Command, Context Menu, Dialog, Drawer, Dropdown Menu, Empty, Field, Input, Input Group, Input OTP, Label, Menubar, Pagination, Popover, Progress, Radio Group, Resizable, Scroll Area, Select, Separator, Sheet, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
 | Material only | App Bar (the bottom one is deprecated), Chip, Circular Progress, Date Picker, FAB, FAB Menu, Icon, Icon Button, List, Navigation Bar, Navigation Drawer (deprecated), Navigation Item, Navigation Rail, Notification Badge, Rich Tooltip, Scroll Field, Search, Segmented Button (deprecated), Shape, Split Button, Text Field, Time Picker, Toolbar |
 
 The chart needs Recharts, so it has [its own import](#charts).
@@ -295,6 +295,7 @@ Base UI provides roles, keyboard support and focus management. Tests run axe on 
 - Name a `Command` with its `label`, and an `InputOTP` with a `FieldLabel` with `htmlFor` or an `aria-label`. For a wrong code, set `aria-invalid` on the `InputOTP`.
 - Name an `InputGroupInput` or `InputGroupTextarea` with a `FieldLabel` with `htmlFor` or an `aria-label`. Screen readers do not read the text in an `InputGroupAddon` along with it, so link text that matters with `aria-describedby`.
 - Give every `ResizableHandle` an `aria-label` that says what it resizes, like "Width of the messages". People can move it with the arrow keys.
+- Name a `ScrollArea` with an `aria-label` or `aria-labelledby`. People can focus it to scroll with the keyboard.
 - Name a `SelectTrigger` with its `label`, a `FieldLabel` with `htmlFor` or an `aria-label`, and a `Menubar` with an `aria-label`.
 - An `Alert` that appears interrupts screen readers. When it can wait, add `role="status"`.
 - When an `Empty` replaces something people were using, like a list after a search, put it in an element with `role="status"` that is always on the page. Its title is not a heading, so add one with `<EmptyTitle role="heading" aria-level={2}>` where the page needs it.
