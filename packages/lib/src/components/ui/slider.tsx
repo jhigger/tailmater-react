@@ -100,6 +100,81 @@ function SliderStop({ className }: { className: string }) {
 }
 
 /**
+ * Dots at the values that the handle can stop at. They lie over the whole track, and only show
+ * between `start` and `end`, because their color depends on the part of the track.
+ */
+function SliderStops({
+  isVertical,
+  positions,
+  start,
+  end,
+  className,
+}: {
+  isVertical: boolean
+  positions: string[]
+  start: string
+  end: string
+  className: string
+}) {
+  return (
+    <div
+      aria-hidden
+      data-slot="slider-stops"
+      className={cn(
+        "pointer-events-none absolute inset-0",
+        isVertical
+          ? "[clip-path:inset(calc(100%-var(--stops-end))_0_var(--stops-start)_0)]"
+          : "[clip-path:inset(0_calc(100%-var(--stops-end))_0_var(--stops-start))] rtl:[clip-path:inset(0_var(--stops-start)_0_calc(100%-var(--stops-end)))]"
+      )}
+      style={
+        { "--stops-start": start, "--stops-end": end } as React.CSSProperties
+      }
+    >
+      {positions.map((position) => (
+        <span
+          key={position}
+          className={cn(
+            "absolute size-1 rounded-full",
+            isVertical ? "inset-x-0 mx-auto" : "inset-y-0 my-auto",
+            className
+          )}
+          style={{
+            // The outer dots keep the same distance from the ends as `SliderStop`.
+            [isVertical ? "bottom" : "insetInlineStart"]:
+              `clamp(4px, ${position} - 2px, 100% - 8px)`,
+          }}
+        />
+      ))}
+    </div>
+  )
+}
+
+/** Bubble with the value of a handle, while people drag it or use the keyboard. */
+function SliderValueIndicator({
+  isVertical,
+  index,
+}: {
+  isVertical: boolean
+  index: number
+}) {
+  return (
+    <SliderPrimitive.Value
+      data-slot="slider-value-indicator"
+      // The handle already tells screen readers its value.
+      aria-hidden
+      className={cn(
+        "pointer-events-none absolute z-10 flex h-11 min-w-12 items-center justify-center rounded-full bg-inverse-surface px-3 type-label-large whitespace-nowrap text-inverse-surface-foreground tabular-nums transition-[scale] motion-spatial-fast [scale:var(--slider-value-scale,0)]",
+        isVertical
+          ? "end-[calc(100%+12px)] top-1/2 origin-right -translate-y-1/2 rtl:origin-left"
+          : "bottom-[calc(100%+12px)] left-1/2 origin-bottom -translate-x-1/2"
+      )}
+    >
+      {(formattedValues) => formattedValues[index]}
+    </SliderPrimitive.Value>
+  )
+}
+
+/**
  * Icon at the start of the track, or right after the handle when the active part is too short
  * for it. It is drawn once for each place, and a container query on the active part picks one:
  * 60px fits the largest icon (32px), 10px on both sides of it, and the gap before the handle.
@@ -159,9 +234,12 @@ function Slider({
   value,
   min = 0,
   max = 100,
+  step = 1,
   orientation = "horizontal",
   size = "xs",
   centered = false,
+  stops = false,
+  valueIndicator = false,
   icon,
   ...props
 }: Omit<SliderPrimitive.Root.Props, "aria-label"> & {
@@ -171,6 +249,10 @@ function Slider({
   size?: keyof typeof sliderSizes
   /** Fill the track from the middle, for a range like -50 to 50. Not for two thumbs. */
   centered?: boolean
+  /** Show a dot for every `step`. Only for sliders with few steps, and without an `icon`. */
+  stops?: boolean
+  /** Show the value in a bubble at the handle, while people drag it or use the keyboard. */
+  valueIndicator?: boolean
   /**
    * Icon inside the track that shows what the slider controls. Only for the sizes `md`, `lg`
    * and `xl`, and not for `centered` sliders or two thumbs, where it hides which end is the start.
@@ -184,6 +266,17 @@ function Slider({
   const isVertical = orientation === "vertical"
   const hasIcon =
     icon != null && !isRange && !isCentered && size !== "xs" && size !== "sm"
+  const stopPositions =
+    stops && !hasIcon && step > 0
+      ? Array.from(
+          { length: Math.floor((max - min) / step + 1e-9) + 1 },
+          (_, index) => handlePosition(min + index * step, min, max)
+        )
+      : []
+  // Otherwise the end still needs its own dot.
+  const hasStopAtEnd =
+    stopPositions.length > 0 &&
+    Math.abs(min + (stopPositions.length - 1) * step - max) < 1e-9
   const names = Array.isArray(ariaLabel) ? ariaLabel : [ariaLabel]
 
   return (
@@ -199,6 +292,7 @@ function Slider({
       value={value}
       min={min}
       max={max}
+      step={step}
       orientation={orientation}
       thumbAlignment="edge"
       {...props}
@@ -219,13 +313,15 @@ function Slider({
               end="var(--slider-before-end)"
               className="bg-secondary group-data-disabled/slider:bg-foreground/12"
             >
-              <SliderStop
-                className={
-                  isVertical
-                    ? "inset-x-0 bottom-1 mx-auto"
-                    : "inset-y-0 start-1 my-auto"
-                }
-              />
+              {stopPositions.length === 0 && (
+                <SliderStop
+                  className={
+                    isVertical
+                      ? "inset-x-0 bottom-1 mx-auto"
+                      : "inset-y-0 start-1 my-auto"
+                  }
+                />
+              )}
             </SliderSegment>
           )}
           {/*
@@ -245,14 +341,43 @@ function Slider({
             end="100%"
             className="bg-secondary group-data-disabled/slider:bg-foreground/12"
           >
-            <SliderStop
-              className={
-                isVertical
-                  ? "inset-x-0 top-1 mx-auto"
-                  : "inset-y-0 end-1 my-auto"
-              }
-            />
+            {!hasStopAtEnd && (
+              <SliderStop
+                className={
+                  isVertical
+                    ? "inset-x-0 top-1 mx-auto"
+                    : "inset-y-0 end-1 my-auto"
+                }
+              />
+            )}
           </SliderSegment>
+          {stopPositions.length > 0 && (
+            <>
+              {(isRange || isCentered) && (
+                <SliderStops
+                  isVertical={isVertical}
+                  positions={stopPositions}
+                  start="0px"
+                  end="var(--slider-before-end)"
+                  className="bg-secondary-foreground group-data-disabled/slider:bg-foreground/38"
+                />
+              )}
+              <SliderStops
+                isVertical={isVertical}
+                positions={stopPositions}
+                start="var(--slider-active-start)"
+                end="var(--slider-active-end)"
+                className="bg-primary-foreground group-data-disabled/slider:bg-inverse-surface-foreground"
+              />
+              <SliderStops
+                isVertical={isVertical}
+                positions={stopPositions}
+                start="var(--slider-after-start)"
+                end="100%"
+                className="bg-secondary-foreground group-data-disabled/slider:bg-foreground/38"
+              />
+            </>
+          )}
           {hasIcon && <SliderIcon isVertical={isVertical}>{icon}</SliderIcon>}
         </SliderPrimitive.Track>
         {Array.from({ length: _values.length }, (_, index) => (
@@ -264,16 +389,22 @@ function Slider({
             className={({ dragging, activeThumbIndex }) =>
               cn(
                 // `after` is the visible bar. It gets narrower without moving the thumb.
-                "relative block shrink-0 rounded-full outline-ring select-none after:pointer-events-none after:absolute after:inset-0 after:rounded-full after:bg-primary after:transition-[inset] after:motion-spatial-fast has-focus-visible:outline-2 has-focus-visible:outline-offset-2 data-disabled:after:bg-foreground/38",
+                "relative block shrink-0 rounded-full outline-ring select-none after:pointer-events-none after:absolute after:inset-0 after:rounded-full after:bg-primary after:transition-[inset] after:motion-spatial-fast has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:[--slider-value-scale:1] data-disabled:after:bg-foreground/38",
                 isVertical
                   ? "h-1 w-(--slider-handle) has-focus-visible:after:inset-y-px"
                   : "h-(--slider-handle) w-1 has-focus-visible:after:inset-x-px",
                 dragging &&
-                  activeThumbIndex === index &&
-                  (isVertical ? "after:inset-y-px" : "after:inset-x-px")
+                  activeThumbIndex === index && [
+                    "[--slider-value-scale:1]",
+                    isVertical ? "after:inset-y-px" : "after:inset-x-px",
+                  ]
               )
             }
-          />
+          >
+            {valueIndicator && (
+              <SliderValueIndicator isVertical={isVertical} index={index} />
+            )}
+          </SliderPrimitive.Thumb>
         ))}
       </SliderPrimitive.Control>
     </SliderPrimitive.Root>
