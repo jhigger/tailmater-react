@@ -1,5 +1,18 @@
 # @tailmater/react
 
+## 0.7.0
+
+### Minor Changes
+
+- 1578c9c: `Slider`: `stops` shows a dot at every `step`, and `valueIndicator` shows the value in a bubble at the handle while people move it.
+- 39577fa: `CardButton` is a card that is one large button or link, with Material's hovered, focused, pressed, dragged and disabled states.
+- 6e8ce94: `<Sheet variant="standard">` stays beside the content instead of covering it, with an optional `divider`. `detached` keeps a side sheet 16px away from the edges. Following Material, `SheetFooter` now aligns its buttons to the start, and side sheets are at most 400px wide.
+- 789cf3f: `ScrollField`, and the time pickers with it, can be dragged with a mouse.
+
+### Patch Changes
+
+- 90dbe38: A page with a `Command` list no longer scrolls to it when the page loads.
+
 ## 0.6.0
 
 ### Minor Changes
