@@ -1,5 +1,26 @@
 # @tailmater/react
 
+## 0.8.0
+
+### Minor Changes
+
+- 8f226d0: Add `InputGroup`, a field with text, icons or buttons attached, like "https://" before an address or a row of actions below a message.
+- f55ca06: Add `CodeBlock`, and `@tailmater/react/highlight` to color its code with Shiki.
+- 484cd51: Add `Popover`, a box that opens from a button and can hold anything, like a short form. `DatePicker` now uses it.
+- bca6a2c: Add `ResizablePanelGroup`, `ResizablePanel` and `ResizableHandle`, for panels people can resize, with Material's drag handle.
+- 19804ae: Add `Questionnaire`, a form that asks one question at a time.
+- 022223a: Add `Message`, `Bubble`, `MessageScroller`, `Attachment` and `Marker`, the parts of a chat.
+- 1285c67: Add `Trace`, the steps that an assistant or a job went through.
+- f836d6c: Add `NativeSelect`, `Kbd`, `HoverCard`, `AspectRatio` and `DirectionProvider`.
+- b0d2dd9: Add `Empty`, the message people see when there is nothing to show yet, with an icon or a `Shape`, a text and buttons.
+- 6d84725: Give `<DialogContent variant="fullscreen">` Material's layout: a bar that stays at the top with the close button first, an optional `divider` and the new `DialogHeaderAction`, and a `DialogFooter` that is a bar at the bottom. It now fills only windows narrower than 600px and is a basic dialog in larger ones. A dialog that opens from another one now dims it.
+- 65d5bf9: Add `ScrollArea` and `ScrollBar`, for scrollbars that look the same in every browser.
+- 0c791d6: Add `Collapsible`, which shows or hides one section.
+
+### Patch Changes
+
+- 295071c: Fix a jump at the end of the opening animation of a detached standard side sheet.
+
 ## 0.7.0
 
 ### Minor Changes
