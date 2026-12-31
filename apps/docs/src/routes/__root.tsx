@@ -4,6 +4,7 @@ import appCss from "../style.css?url";
 import { Header } from "../components/Header";
 import { Navigation } from "../components/Navigation";
 import { Footer } from "../components/Footer";
+import { Preloader } from "../components/Preloader";
 import { initThemeScript } from "../utils/theme";
 
 declare module "@tanstack/react-router" {
@@ -11,6 +12,9 @@ declare module "@tanstack/react-router" {
     title?: string;
   }
 }
+
+// The full font during development, so that a new icon shows up without a restart.
+const iconNames = import.meta.env.DEV ? "" : `&icon_names=${import.meta.env.ICON_NAMES}`;
 
 export const Route = createRootRoute({
   head: () => ({
@@ -37,7 +41,7 @@ export const Route = createRootRoute({
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1&display=block",
+        href: `https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1&display=block${iconNames}`,
       },
     ],
   }),
@@ -53,9 +57,10 @@ function RootComponent() {
       <Header title={title} />
       <main className="flex flex-row gap-4 md:pl-24 px-2 md:pr-0 pt-20 md:pt-0">
         <Navigation />
-        <div className="flex flex-col w-full gap-12 md:gap-2 overflow-hidden">
+        <div className="peer flex flex-col w-full gap-12 md:gap-2 overflow-hidden">
           <Outlet />
         </div>
+        <Preloader />
       </main>
       <Footer />
     </RootDocument>

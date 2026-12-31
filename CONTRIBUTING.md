@@ -38,7 +38,7 @@ The repository uses [Vite+](https://viteplus.dev/) for the dev server, builds, t
 2. Change `lucide-react` imports to `@/components/ui/icon`, then style it with the semantic tokens from `src/theme.css` (`bg-primary`, `text-muted-foreground`), which handle dark mode.
 3. Export it from `src/index.ts`.
 4. Test it, including `expectAccessible()`.
-5. Show it in `apps/docs/src/routes/index.tsx`.
+5. Show it in its section in `apps/docs/src/components/sections`.
 
 The registry is generated from these files, so it needs no changes.
 

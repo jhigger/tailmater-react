@@ -5,6 +5,8 @@ import viteReact from "@vitejs/plugin-react";
 import { nitro } from "nitro/vite";
 import { defineConfig, lazyPlugins } from "vite-plus";
 
+import { findIconNames } from "./icon-names";
+
 const lib = (path: string) =>
   fileURLToPath(new URL(`../../packages/lib/src/${path}`, import.meta.url));
 
@@ -13,6 +15,11 @@ const base = process.env.DOCS_BASE ?? "/";
 
 export default defineConfig({
   base,
+  define: {
+    "import.meta.env.ICON_NAMES": JSON.stringify(
+      findIconNames(fileURLToPath(new URL("src", import.meta.url))).join(","),
+    ),
+  },
   plugins: lazyPlugins(() => [
     tanstackStart({
       srcDirectory: "src",

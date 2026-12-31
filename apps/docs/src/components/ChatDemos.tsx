@@ -240,7 +240,7 @@ export function ChatDemos() {
           {["media.png", "media2.png", "goodash-react.jpg", "cover-goodash.jpg"].map((file) => (
             <Attachment key={file} orientation="vertical">
               <AttachmentMedia variant="image">
-                <img src={`${images}/${file}`} alt="" />
+                <img src={`${images}/${file}`} alt="" loading="lazy" />
               </AttachmentMedia>
               <AttachmentContent>
                 <AttachmentTitle>{file}</AttachmentTitle>
