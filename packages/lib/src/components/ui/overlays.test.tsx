@@ -4,6 +4,14 @@ import { describe, it, expect, vi } from "vite-plus/test";
 
 import { expectAccessible } from "@/test/axe";
 
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogFooter,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "./alert-dialog";
 import { Button } from "./button";
 import {
   Dialog,
@@ -11,6 +19,8 @@ import {
   DialogContent,
   DialogDescription,
   DialogFooter,
+  DialogHeader,
+  DialogHeaderAction,
   DialogTitle,
   DialogTrigger,
 } from "./dialog";
@@ -70,6 +80,78 @@ describe("Dialog", () => {
     await user.keyboard("{Escape}");
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     await waitFor(() => expect(document.activeElement).toBe(trigger));
+  });
+
+  it("starts with the close button and has an action in the bar when it is full screen", async () => {
+    const onSave = vi.fn();
+    const user = userEvent.setup();
+    render(
+      <Dialog defaultOpen>
+        <DialogContent variant="fullscreen">
+          <DialogHeader divider>
+            <DialogTitle>New event</DialogTitle>
+            <DialogHeaderAction onClick={onSave}>Save</DialogHeaderAction>
+          </DialogHeader>
+          <DialogDescription>Add the details.</DialogDescription>
+        </DialogContent>
+      </Dialog>,
+    );
+    const dialog = await screen.findByRole("dialog", { name: "New event" });
+    const close = screen.getByRole("button", { name: "Close" });
+    const save = screen.getByRole("button", { name: "Save" });
+    await waitFor(() => expect(document.activeElement).toBe(close));
+    await expectAccessible(dialog);
+
+    await user.tab();
+    expect(document.activeElement).toBe(save);
+    await user.keyboard("{Enter}");
+    expect(onSave).toHaveBeenCalledOnce();
+
+    await user.click(close);
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("leaves the action of the bar out of a basic dialog", async () => {
+    render(
+      <Dialog defaultOpen>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>New event</DialogTitle>
+            <DialogHeaderAction>Save</DialogHeaderAction>
+          </DialogHeader>
+        </DialogContent>
+      </Dialog>,
+    );
+    await screen.findByRole("dialog", { name: "New event" });
+    expect(screen.queryByRole("button", { name: "Save" })).toBeNull();
+  });
+
+  it("dims a dialog behind the one that opens from it", async () => {
+    const user = userEvent.setup();
+    render(
+      <Dialog defaultOpen>
+        <DialogContent variant="fullscreen">
+          <DialogTitle>New event</DialogTitle>
+          <AlertDialog>
+            <AlertDialogTrigger>Cancel</AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogTitle>Discard this event?</AlertDialogTitle>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Keep editing</AlertDialogCancel>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        </DialogContent>
+      </Dialog>,
+    );
+    await user.click(await screen.findByRole("button", { name: "Cancel" }));
+    const question = await screen.findByRole("alertdialog", { name: "Discard this event?" });
+    expect(document.querySelector("[data-slot=alert-dialog-overlay]")).not.toBeNull();
+    await expectAccessible(question);
+
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+    expect(screen.getByRole("dialog", { name: "New event" })).toBeDefined();
   });
 });
 
