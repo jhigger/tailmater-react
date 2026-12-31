@@ -12,7 +12,7 @@ import {
 } from "./app-bar";
 import { Avatar, AvatarFallback } from "./avatar";
 import { Button } from "./button";
-import { Card, CardContent, CardHeader, CardTitle } from "./card";
+import { Card, CardButton, CardContent, CardHeader, CardTitle } from "./card";
 import { CircularProgress } from "./circular-progress";
 import { Fab } from "./fab";
 import { Icon } from "./icon";
@@ -137,6 +137,16 @@ describe("Structure", () => {
           </CardHeader>
           <CardContent>Content</CardContent>
         </Card>
+        <CardButton>
+          <CardHeader>
+            <CardTitle>Album</CardTitle>
+          </CardHeader>
+        </CardButton>
+        <CardButton variant="filled" dragged render={<a href="#trip" />}>
+          <CardHeader>
+            <CardTitle>Trip</CardTitle>
+          </CardHeader>
+        </CardButton>
         <Separator />
         <List>
           <ListItem>
@@ -177,6 +187,10 @@ describe("Structure", () => {
     );
     expect(screen.getAllByRole("listitem")).toHaveLength(2);
     expect(screen.getByRole("button", { name: "Two" }).getAttribute("type")).toBe("button");
+    expect(screen.getByRole("button", { name: "Album" }).getAttribute("type")).toBe("button");
+    const trip = screen.getByRole("link", { name: "Trip" });
+    expect(trip.hasAttribute("type")).toBe(false);
+    expect(trip.hasAttribute("data-dragged")).toBe(true);
     await expectAccessible();
   });
 });

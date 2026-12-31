@@ -33,6 +33,7 @@ import {
   ButtonGroup,
   Calendar,
   Card,
+  CardButton,
   CardContent,
   CardDescription,
   CardFooter,
@@ -968,6 +969,33 @@ function Containment() {
             </CardFooter>
           </Card>
         ))}
+      </Demo>
+      <Demo title="Clickable cards" className="flex flex-wrap gap-6">
+        {(["outlined", "elevated", "filled"] as const).map((variant) => (
+          <CardButton
+            key={variant}
+            variant={variant}
+            className="w-56"
+            render={<a href="#containment" />}
+          >
+            <CardHeader>
+              <CardTitle className="capitalize">{variant}</CardTitle>
+              <CardDescription>The whole card is a link.</CardDescription>
+            </CardHeader>
+          </CardButton>
+        ))}
+        <CardButton variant="outlined" className="w-56" dragged>
+          <CardHeader>
+            <CardTitle>Dragged</CardTitle>
+            <CardDescription>Lifted above the others.</CardDescription>
+          </CardHeader>
+        </CardButton>
+        <CardButton variant="filled" className="w-56" disabled>
+          <CardHeader>
+            <CardTitle>Disabled</CardTitle>
+            <CardDescription>Not available now.</CardDescription>
+          </CardHeader>
+        </CardButton>
       </Demo>
 
       <ShapeDemo />

@@ -1,4 +1,6 @@
 import * as React from "react"
+import { mergeProps } from "@base-ui/react/merge-props"
+import { useRender } from "@base-ui/react/use-render"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
@@ -34,6 +36,57 @@ function Card({
       {...props}
     />
   )
+}
+
+const cardButtonVariants = cva(
+  // Buttons are only as wide as their content, unlike other blocks.
+  "relative w-full cursor-pointer text-start outline-ring transition-shadow motion-effects-default state-layer select-none focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-38 data-dragged:cursor-grabbing data-dragged:after:opacity-16!",
+  {
+    variants: {
+      variant: {
+        elevated: "hover:shadow-md active:shadow data-dragged:shadow-xl",
+        filled: "hover:shadow active:shadow-none data-dragged:shadow-lg",
+        outlined:
+          "hover:shadow focus-visible:border-foreground active:shadow-none data-dragged:shadow-lg",
+      },
+    },
+  }
+)
+
+interface CardButtonProps extends useRender.ComponentProps<"button"> {
+  size?: "default" | "sm"
+  variant?: "elevated" | "filled" | "outlined"
+  /** Lifts the card, for as long as people drag it. */
+  dragged?: boolean
+}
+
+/**
+ * Card that is one large button, in place of `Card`. Use `render={<a href="…" />}` for a link.
+ * It can't hold other buttons, links or controls. Those go in a `Card`.
+ */
+function CardButton({
+  className,
+  size = "default",
+  variant = "elevated",
+  dragged = false,
+  render,
+  ...props
+}: CardButtonProps) {
+  return useRender({
+    defaultTagName: "button",
+    render,
+    props: mergeProps<"button">(
+      {
+        className: cn(
+          cardVariants({ variant }),
+          cardButtonVariants({ variant }),
+          className
+        ),
+      },
+      render ? props : { type: "button", ...props }
+    ),
+    state: { slot: "card-button", size, variant, dragged },
+  })
 }
 
 function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
@@ -113,6 +166,7 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
 
 export {
   Card,
+  CardButton,
   CardHeader,
   CardFooter,
   CardTitle,
@@ -121,3 +175,4 @@ export {
   CardContent,
   cardVariants,
 }
+export type { CardButtonProps }
