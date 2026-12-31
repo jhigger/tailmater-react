@@ -47,6 +47,7 @@ import {
   CarouselNext,
   CarouselPrevious,
   Checkbox,
+  CheckboxGroup,
   ChipGroup,
   CircularProgress,
   Collapsible,
@@ -2460,23 +2461,19 @@ function PhotoFilters({ detached = false }: { detached?: boolean }) {
             <SheetTitle>Filters</SheetTitle>
             <SheetDescription>The photos change right away.</SheetDescription>
           </SheetHeader>
-          <div className="flex flex-col px-6">
+          <CheckboxGroup
+            aria-label="Kinds of photos"
+            className="gap-0 px-6"
+            value={kinds}
+            onValueChange={setKinds}
+          >
             {photoKinds.map((kind) => (
               <ControlLabel key={kind}>
-                <Checkbox
-                  checked={kinds.includes(kind)}
-                  onCheckedChange={(checked) =>
-                    setKinds(
-                      photoKinds.filter((other) =>
-                        other === kind ? checked : kinds.includes(other),
-                      ),
-                    )
-                  }
-                />
+                <Checkbox value={kind} />
                 {kind}
               </ControlLabel>
             ))}
-          </div>
+          </CheckboxGroup>
           <SheetFooter>
             <SheetClose render={<Button />}>Done</SheetClose>
             <Button variant="ghost" onClick={() => setKinds(photoKinds)}>
@@ -2542,6 +2539,28 @@ function Selection() {
           <Checkbox disabled defaultChecked />
           Disabled
         </ControlLabel>
+      </Demo>
+
+      <Demo title="Checkbox group">
+        <CheckboxGroup
+          aria-label="Notifications"
+          className="gap-0"
+          allValues={["Comments", "Likes", "New followers"]}
+          defaultValue={["Comments"]}
+        >
+          <ControlLabel>
+            <Checkbox parent />
+            Notifications
+          </ControlLabel>
+          <div className="flex flex-col ps-8">
+            {["Comments", "Likes", "New followers"].map((kind) => (
+              <ControlLabel key={kind}>
+                <Checkbox value={kind} />
+                {kind}
+              </ControlLabel>
+            ))}
+          </div>
+        </CheckboxGroup>
       </Demo>
 
       <Demo title="Radio">
