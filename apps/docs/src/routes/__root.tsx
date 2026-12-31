@@ -4,6 +4,7 @@ import appCss from "../style.css?url";
 import { Header } from "../components/Header";
 import { Navigation } from "../components/Navigation";
 import { Footer } from "../components/Footer";
+import { Preloader } from "../components/Preloader";
 import { initThemeScript } from "../utils/theme";
 
 declare module "@tanstack/react-router" {
@@ -56,9 +57,10 @@ function RootComponent() {
       <Header title={title} />
       <main className="flex flex-row gap-4 md:pl-24 px-2 md:pr-0 pt-20 md:pt-0">
         <Navigation />
-        <div className="flex flex-col w-full gap-12 md:gap-2 overflow-hidden">
+        <div className="peer flex flex-col w-full gap-12 md:gap-2 overflow-hidden">
           <Outlet />
         </div>
+        <Preloader />
       </main>
       <Footer />
     </RootDocument>
