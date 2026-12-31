@@ -262,7 +262,9 @@ const config = { visitors: { label: "Visitors", color: "var(--chart-1)" } };
 - `ComboboxInput`: a `TextField`, so it takes `label`, `variant`, `description`, `error` and `leading`
 - `CommandDialog`: fills the screen in windows narrower than 600px, with a back button that `backLabel` names
 - `CommandItem`: found by its text without the names of its `Icon`s. Set `value` when the text comes from a component of your own
-- `DialogContent`: `variant="fullscreen"`
+- `DialogContent`: `variant="fullscreen"`, for longer tasks. It fills windows narrower than 600px and is a basic dialog in larger ones, following Material. `DialogHeader` is the bar at the top and `DialogFooter` the one at the bottom
+- `DialogHeader`: `divider`
+- `DialogHeaderAction`: a text button in the bar of a full-screen dialog, like "Save". It replaces the `DialogFooter` there, and larger windows show only the footer, so put the action in both
 - `Drawer`: the handle can be selected as well as dragged. It goes to the next of the `snapPoints`, then closes the drawer
 - `DropdownMenuContent`: `grouped`, for a gap between groups instead of separators, and `color` `standard` or `vibrant`. Submenus take the color of the menu they are in
 - `PaginationLink`: a real link instead of one with the role of a button, and `render` for the links of a router. To disable one, leave out the `href` and set `aria-disabled`

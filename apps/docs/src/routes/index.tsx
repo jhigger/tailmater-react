@@ -82,6 +82,7 @@ import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
+  DialogHeaderAction,
   DialogTitle,
   DialogTrigger,
   Drawer,
@@ -906,6 +907,93 @@ function CarouselDemos() {
   );
 }
 
+const eventFields = { location: "Location", guests: "Guests", notes: "Notes" };
+
+function NewEventDialog() {
+  const formId = React.useId();
+  const [isOpen, setIsOpen] = React.useState(false);
+  const [isDiscarding, setIsDiscarding] = React.useState(false);
+  const [isChanged, setIsChanged] = React.useState(false);
+  const [error, setError] = React.useState("");
+
+  function changeOpen(open: boolean) {
+    if (!open && isChanged) {
+      setIsDiscarding(true);
+      return;
+    }
+    setError("");
+    setIsOpen(open);
+  }
+
+  function close() {
+    setIsDiscarding(false);
+    setIsChanged(false);
+    setIsOpen(false);
+  }
+
+  return (
+    <Dialog open={isOpen} onOpenChange={changeOpen}>
+      <DialogTrigger render={<Button variant="secondary" />}>Show full-screen dialog</DialogTrigger>
+      <DialogContent variant="fullscreen">
+        <DialogHeader divider>
+          <DialogTitle>New event</DialogTitle>
+          <DialogHeaderAction type="submit" form={formId}>
+            Save
+          </DialogHeaderAction>
+        </DialogHeader>
+        <DialogDescription>
+          It fills small windows, like those of phones. In larger ones it is a basic dialog.
+        </DialogDescription>
+        <form
+          id={formId}
+          noValidate
+          className="flex flex-col gap-2"
+          onChange={() => setIsChanged(true)}
+          onSubmit={(event) => {
+            event.preventDefault();
+            const name = new FormData(event.currentTarget).get("name");
+            if (name) {
+              close();
+              return;
+            }
+            setError("Enter a name");
+            event.currentTarget.querySelector("input")?.focus();
+          }}
+        >
+          <TextField
+            label="Event name"
+            name="name"
+            required
+            error={error}
+            onChange={() => setError("")}
+          />
+          {Object.entries(eventFields).map(([name, label]) => (
+            <TextField key={name} label={label} name={name} />
+          ))}
+        </form>
+        <DialogFooter>
+          <DialogClose render={<Button variant="ghost" />}>Cancel</DialogClose>
+          <Button variant="ghost" type="submit" form={formId}>
+            Save
+          </Button>
+        </DialogFooter>
+        <AlertDialog open={isDiscarding} onOpenChange={setIsDiscarding}>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Discard this event?</AlertDialogTitle>
+              <AlertDialogDescription>Your changes have not been saved.</AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Keep editing</AlertDialogCancel>
+              <AlertDialogAction onClick={close}>Discard</AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 function AlertDialogDemo() {
   const [isOpen, setIsOpen] = React.useState(false);
 
@@ -1165,21 +1253,7 @@ function Containment() {
               </DialogFooter>
             </DialogContent>
           </Dialog>
-          <Dialog>
-            <DialogTrigger render={<Button variant="secondary" />}>
-              Show full-screen dialog
-            </DialogTrigger>
-            <DialogContent variant="fullscreen" showCloseButton={false}>
-              <div className="flex items-center gap-2">
-                <DialogClose render={<IconButton aria-label="Close" />}>
-                  <Icon>close</Icon>
-                </DialogClose>
-                <DialogTitle className="text-[1.375rem] leading-7">New event</DialogTitle>
-              </div>
-              <DialogDescription>Full-screen dialogs suit longer tasks.</DialogDescription>
-              <TextField label="Event name" className="max-w-md" />
-            </DialogContent>
-          </Dialog>
+          <NewEventDialog />
         </Demo>
 
         <Demo title="Alert dialog" className="flex flex-wrap gap-4">
