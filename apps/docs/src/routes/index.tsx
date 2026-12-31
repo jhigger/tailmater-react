@@ -48,6 +48,9 @@ import {
   Checkbox,
   ChipGroup,
   CircularProgress,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
   Combobox,
   ComboboxContent,
   ComboboxEmpty,
@@ -1242,6 +1245,10 @@ function Containment() {
           </Accordion>
         </Demo>
 
+        <Demo title="Collapsible" className="w-[360px] max-w-full">
+          <OrderDetails />
+        </Demo>
+
         <Demo title="Sheets" className="flex flex-wrap gap-4">
           <Sheet>
             <SheetTrigger render={<Button variant="secondary" />}>Show side sheet</SheetTrigger>
@@ -2194,6 +2201,30 @@ function InputGroupDemo() {
         </InputGroup>
       </Field>
     </>
+  );
+}
+
+function OrderDetails() {
+  const [isOpen, setIsOpen] = React.useState(false);
+
+  return (
+    <Collapsible open={isOpen} onOpenChange={setIsOpen}>
+      <div className="flex items-center justify-between gap-4">
+        <p>
+          Order 4189 <span className="text-muted-foreground">· $24</span>
+        </p>
+        <CollapsibleTrigger render={<Button variant="ghost" />}>
+          Details
+          <Icon className={cn("transition-transform motion-spatial-fast", isOpen && "rotate-180")}>
+            expand_more
+          </Icon>
+        </CollapsibleTrigger>
+      </div>
+      <CollapsibleContent className="flex flex-col items-start gap-2 pt-2 text-sm">
+        <p>Two prints, 20 × 30 cm. Delivered on August 12.</p>
+        <Button variant="outline">Order again</Button>
+      </CollapsibleContent>
+    </Collapsible>
   );
 }
 
