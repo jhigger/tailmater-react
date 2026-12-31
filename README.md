@@ -87,17 +87,15 @@ Add the `dark` class to the `<html>` element. For only a part of the page, add `
 
 ## Right-to-left
 
-Set `dir="rtl"` on the `<html>` element and wrap your app in Base UI's `DirectionProvider`. The first one flips the layout. The second one makes the arrow keys, sliders and popups follow it.
+Set `dir="rtl"` on the `<html>` element and wrap your app in `DirectionProvider`. The first one flips the layout. The second one makes the arrow keys, sliders and popups follow it. `useDirection` tells your own components which direction it is.
 
 ```tsx
-import { DirectionProvider } from "@base-ui/react/direction-provider";
+import { DirectionProvider } from "@tailmater/react";
 
 <DirectionProvider direction="rtl">
   <App />
 </DirectionProvider>
 ```
-
-If you installed Tailmater as a package, also run `npm install @base-ui/react`.
 
 ## Shape, motion and type
 
@@ -119,7 +117,7 @@ For spacing, use Tailwind's own classes. Its scale covers every Material step.
 
 | Source | Components |
 |--------|------------|
-| shadcn/ui, restyled | Accordion, Alert, Alert Dialog, Avatar, Badge, Breadcrumb, Button, Button Group, Calendar, Card, Carousel, Chart, Checkbox, Collapsible, Combobox, Command, Context Menu, Dialog, Drawer, Dropdown Menu, Empty, Field, Input, Input Group, Input OTP, Label, Menubar, Pagination, Popover, Progress, Radio Group, Resizable, Scroll Area, Select, Separator, Sheet, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
+| shadcn/ui, restyled | Accordion, Alert, Alert Dialog, Aspect Ratio, Avatar, Badge, Breadcrumb, Button, Button Group, Calendar, Card, Carousel, Chart, Checkbox, Collapsible, Combobox, Command, Context Menu, Dialog, Direction, Drawer, Dropdown Menu, Empty, Field, Hover Card, Input, Input Group, Input OTP, Kbd, Label, Menubar, Native Select, Pagination, Popover, Progress, Radio Group, Resizable, Scroll Area, Select, Separator, Sheet, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
 | Material only | App Bar (the bottom one is deprecated), Chip, Circular Progress, Date Picker, FAB, FAB Menu, Icon, Icon Button, List, Navigation Bar, Navigation Drawer (deprecated), Navigation Item, Navigation Rail, Notification Badge, Rich Tooltip, Scroll Field, Search, Segmented Button (deprecated), Shape, Split Button, Text Field, Time Picker, Toolbar |
 
 The chart needs Recharts, so it has [its own import](#charts).
@@ -295,6 +293,8 @@ Base UI provides roles, keyboard support and focus management. Tests run axe on 
 - Name a `Command` with its `label`, and an `InputOTP` with a `FieldLabel` with `htmlFor` or an `aria-label`. For a wrong code, set `aria-invalid` on the `InputOTP`.
 - Name an `InputGroupInput` or `InputGroupTextarea` with a `FieldLabel` with `htmlFor` or an `aria-label`. Screen readers do not read the text in an `InputGroupAddon` along with it, so link text that matters with `aria-describedby`.
 - Give every `ResizableHandle` an `aria-label` that says what it resizes, like "Width of the messages". People can move it with the arrow keys.
+- A `HoverCard` does not open on touch screens, and screen readers do not know about it. Only show what the page behind its link also has. For an explanation, use a `RichTooltip`.
+- Name a `NativeSelect` with a `FieldLabel` with `htmlFor` or an `aria-label`.
 - Name a `ScrollArea` with an `aria-label` or `aria-labelledby`. People can focus it to scroll with the keyboard.
 - Name a `SelectTrigger` with its `label`, a `FieldLabel` with `htmlFor` or an `aria-label`, and a `Menubar` with an `aria-label`.
 - An `Alert` that appears interrupts screen readers. When it can wait, add `role="status"`.

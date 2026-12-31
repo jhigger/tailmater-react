@@ -18,6 +18,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
   AlertTitle,
+  AspectRatio,
   Avatar,
   AvatarFallback,
   AvatarImage,
@@ -88,6 +89,7 @@ import {
   DialogHeaderAction,
   DialogTitle,
   DialogTrigger,
+  DirectionProvider,
   Drawer,
   DrawerClose,
   DrawerContent,
@@ -126,6 +128,9 @@ import {
   FieldDescription,
   FieldLabel,
   FilterChip,
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
   Icon,
   IconButton,
   Input,
@@ -139,6 +144,8 @@ import {
   InputOTPGroup,
   InputOTPSeparator,
   InputOTPSlot,
+  Kbd,
+  KbdGroup,
   InputChip,
   List,
   ListItem,
@@ -174,6 +181,9 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
+  NativeSelect,
+  NativeSelectOptGroup,
+  NativeSelectOption,
   Popover,
   PopoverClose,
   PopoverContent,
@@ -752,6 +762,43 @@ function Communication() {
             {variant}
           </Badge>
         ))}
+      </Demo>
+
+      <Demo title="Hover card" className="max-w-72">
+        <p>
+          Photo by{" "}
+          <HoverCard>
+            <HoverCardTrigger href="#communication" className="text-primary underline">
+              Ana Reyes
+            </HoverCardTrigger>
+            <HoverCardContent className="flex flex-col gap-3">
+              <AspectRatio ratio={16 / 9} className="overflow-hidden rounded-(--corner-small)">
+                <img
+                  src={getPicture(landscapes[1].colors)}
+                  alt=""
+                  className="size-full object-cover"
+                />
+              </AspectRatio>
+              <p>Takes photos of forests and mountains.</p>
+            </HoverCardContent>
+          </HoverCard>
+        </p>
+      </Demo>
+
+      <Demo title="Keys" className="flex flex-wrap items-center gap-4">
+        <p className="flex items-center gap-2">
+          Search
+          <KbdGroup>
+            <Kbd>Ctrl</Kbd>
+            <Kbd>K</Kbd>
+          </KbdGroup>
+        </p>
+        <Tooltip>
+          <TooltipTrigger render={<Button variant="outline" />}>Save</TooltipTrigger>
+          <TooltipContent>
+            Save the photo <Kbd>S</Kbd>
+          </TooltipContent>
+        </Tooltip>
       </Demo>
 
       <Demo title="Rich tooltips" className="flex flex-wrap items-center gap-4">
@@ -2551,6 +2598,16 @@ function Selection() {
         <Slider defaultValue={60} orientation="vertical" aria-label="Brightness" className="h-40" />
       </Demo>
 
+      <Demo title="Right-to-left" className="w-72 max-w-full">
+        <DirectionProvider direction="rtl">
+          <div dir="rtl" lang="ar">
+            <Slider defaultValue={40}>
+              <SliderLabel>مستوى الصوت</SliderLabel>
+              <SliderValue />
+            </Slider>
+          </div>
+        </DirectionProvider>
+      </Demo>
       <Demo title="Slider sizes and inset icon" className="flex w-72 max-w-full flex-col gap-4">
         <Slider defaultValue={50} size="xs" aria-label="Extra small" />
         <Slider defaultValue={50} size="sm" aria-label="Small" />
@@ -2848,6 +2905,30 @@ function TextInputs() {
       ))}
       <Demo title="Select" className="flex w-[360px] max-w-full flex-col gap-6 pt-2">
         <SelectDemo />
+      </Demo>
+      <Demo title="Native select" className="flex w-[360px] max-w-full flex-col gap-6 pt-2">
+        <Field>
+          <FieldLabel htmlFor="native-country">Country</FieldLabel>
+          <NativeSelect id="native-country" className="w-full" defaultValue="ph">
+            <NativeSelectOptGroup label="Asia">
+              <NativeSelectOption value="jp">Japan</NativeSelectOption>
+              <NativeSelectOption value="ph">Philippines</NativeSelectOption>
+            </NativeSelectOptGroup>
+            <NativeSelectOptGroup label="Europe">
+              <NativeSelectOption value="hu">Hungary</NativeSelectOption>
+              <NativeSelectOption value="pt">Portugal</NativeSelectOption>
+            </NativeSelectOptGroup>
+          </NativeSelect>
+        </Field>
+        <div className="flex gap-4">
+          <NativeSelect size="sm" aria-label="Sort by">
+            <NativeSelectOption>Newest</NativeSelectOption>
+            <NativeSelectOption>Oldest</NativeSelectOption>
+          </NativeSelect>
+          <NativeSelect size="sm" aria-label="Disabled" disabled>
+            <NativeSelectOption>Disabled</NativeSelectOption>
+          </NativeSelect>
+        </div>
       </Demo>
       <Demo title="Input OTP" className="flex w-[360px] max-w-full flex-col gap-6 pt-2">
         <OtpDemo />
