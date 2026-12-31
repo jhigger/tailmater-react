@@ -47,6 +47,7 @@ export * from "@/components/ui/native-select";
 export * from "@/components/ui/navigation-bar";
 export * from "@/components/ui/navigation-drawer";
 export * from "@/components/ui/navigation-item";
+export * from "@/components/ui/navigation-menu";
 export * from "@/components/ui/navigation-rail";
 export * from "@/components/ui/notification-badge";
 export * from "@/components/ui/number-field";

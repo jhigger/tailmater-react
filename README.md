@@ -117,7 +117,7 @@ For spacing, use Tailwind's own classes. Its scale covers every Material step.
 
 | Source | Components |
 |--------|------------|
-| shadcn/ui, restyled | Accordion, Alert, Alert Dialog, Aspect Ratio, Attachment, Avatar, Badge, Breadcrumb, Bubble, Button, Button Group, Calendar, Card, Carousel, Chart, Checkbox, Code Block, Collapsible, Combobox, Command, Context Menu, Dialog, Direction, Drawer, Dropdown Menu, Empty, Field, Hover Card, Input, Input Group, Input OTP, Kbd, Label, Marker, Menubar, Message, Message Scroller, Native Select, Pagination, Popover, Progress, Questionnaire, Radio Group, Resizable, Scroll Area, Select, Separator, Sheet, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip, Trace |
+| shadcn/ui, restyled | Accordion, Alert, Alert Dialog, Aspect Ratio, Attachment, Avatar, Badge, Breadcrumb, Bubble, Button, Button Group, Calendar, Card, Carousel, Chart, Checkbox, Code Block, Collapsible, Combobox, Command, Context Menu, Dialog, Direction, Drawer, Dropdown Menu, Empty, Field, Hover Card, Input, Input Group, Input OTP, Kbd, Label, Marker, Menubar, Message, Message Scroller, Native Select, Navigation Menu, Pagination, Popover, Progress, Questionnaire, Radio Group, Resizable, Scroll Area, Select, Separator, Sheet, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip, Trace |
 | Material only | App Bar (the bottom one is deprecated), Chip, Circular Progress, Date Picker, FAB, FAB Menu, Icon, Icon Button, List, Navigation Bar, Navigation Drawer (deprecated), Navigation Item, Navigation Rail, Notification Badge, Number Field, Overflow, Password Field, Rich Tooltip, Scroll Field, Search, Segmented Button (deprecated), Shape, Split Button, Text Field, Time Picker, Toolbar |
 
 The chart needs Recharts, so it has [its own import](#charts). So do the [colors for code](#code), which need Shiki.
@@ -156,6 +156,7 @@ The chart needs Recharts, so it has [its own import](#charts). So do the [colors
 | Bottom app bar | A docked toolbar. `BottomAppBar` still works but is deprecated, following Material |
 | Collapsed navigation rail | `NavigationRail` with a `NavigationItem` for each page |
 | Expanded navigation rail | The same rail in a `NavigationRailProvider`, with a `NavigationRailTrigger` in its `NavigationRailHeader`. `modal` opens it over the page, and `hideWhenCollapsed` hides it until a `NavigationRailTrigger` elsewhere opens it. `NavigationRailSection` adds pages that only show when expanded. An extended `Fab` shrinks to its icon with the rail |
+| Links at the top of a website | `NavigationMenu`, from shadcn/ui, as Material has none. Style links in the bar with `navigationMenuTriggerStyle()`, and mark the current page with `active`. In an app, and in small windows with more than a few links, use a navigation rail or bar |
 | Navigation drawer | An expanded navigation rail. `NavigationDrawer` still works but is deprecated, following Material |
 | Split button | `SplitButton` with a `SplitButtonAction` and, in a `DropdownMenu`, a `SplitButtonTrigger`. It takes the `variant` and `size` of `Button` |
 | Segmented button | A connected button group. `SegmentedButton` still works but is deprecated, following Material |

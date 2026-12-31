@@ -290,6 +290,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ChartDemos } from "../components/ChartDemos";
 import { ChatDemos } from "../components/ChatDemos";
 import { CodeDemos } from "../components/CodeDemos";
+import { NavigationMenuDemo } from "../components/NavigationMenuDemo";
 import { OverflowDemo } from "../components/OverflowDemo";
 import { QuestionnaireDemo } from "../components/QuestionnaireDemo";
 import { Demo, Section } from "../components/Showcase";
@@ -1971,6 +1972,8 @@ function Navigation() {
           <TabsContent value="specs">Specs content</TabsContent>
         </Tabs>
       </Demo>
+
+      <NavigationMenuDemo />
 
       <Demo title="Breadcrumb">
         <Breadcrumb>
