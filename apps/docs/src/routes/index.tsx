@@ -2194,6 +2194,40 @@ function Selection() {
         />
       </Demo>
 
+      <Demo title="Stop and value indicators" className="flex w-72 max-w-full flex-col gap-4 pt-10">
+        <Slider stops valueIndicator step={20} defaultValue={40} aria-label="Font size" />
+        <Slider
+          stops
+          valueIndicator
+          step={5}
+          min={10}
+          max={35}
+          defaultValue={[15, 25]}
+          format={{ style: "unit", unit: "celsius" }}
+          aria-label={["Lowest temperature", "Highest temperature"]}
+        />
+        <Slider
+          stops
+          valueIndicator
+          centered
+          min={-3}
+          max={3}
+          defaultValue={1}
+          size="md"
+          aria-label="Exposure in stops"
+        />
+        <Slider stops disabled step={25} defaultValue={50} aria-label="Disabled with stops" />
+        <Slider
+          stops
+          valueIndicator
+          step={25}
+          defaultValue={50}
+          orientation="vertical"
+          aria-label="Fan speed"
+          className="ms-16 h-40"
+        />
+      </Demo>
+
       <Demo title="Centered sliders" className="flex w-72 max-w-full flex-col gap-4">
         <Slider centered min={-50} max={50} defaultValue={-20} aria-label="Balance" />
         <Slider centered min={-50} max={50} defaultValue={0} aria-label="Tint" />

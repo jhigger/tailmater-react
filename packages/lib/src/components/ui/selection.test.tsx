@@ -245,6 +245,49 @@ describe("Slider", () => {
     expect(icon()).toBeNull();
   });
 
+  it("shows a dot for every step in each part of the track", async () => {
+    const { container, rerender } = render(
+      <Slider {...sliderInJsdom} stops step={25} aria-label="Rating" />,
+    );
+    const stops = () =>
+      Array.from(container.querySelectorAll("[data-slot=slider-stops]"), (part) => [
+        part.getAttribute("aria-hidden"),
+        part.childElementCount,
+      ]);
+    expect(stops()).toEqual([
+      ["true", 5],
+      ["true", 5],
+    ]);
+    await expectAccessible();
+    // The end only needs its own dot when the steps don't reach it.
+    expect(container.querySelector("[data-slot=slider-stop]")).toBeNull();
+    rerender(<Slider {...sliderInJsdom} stops step={30} aria-label="Rating" />);
+    expect(container.querySelector("[data-slot=slider-stop]")).not.toBeNull();
+    rerender(<Slider {...sliderInJsdom} stops step={0.1} max={0.3} centered aria-label="Rating" />);
+    expect(stops()).toEqual([
+      ["true", 4],
+      ["true", 4],
+      ["true", 4],
+    ]);
+  });
+
+  it("shows the formatted value of each handle, but only once to screen readers", async () => {
+    const { container } = render(
+      <Slider
+        {...sliderInJsdom}
+        valueIndicator
+        defaultValue={[20, 80]}
+        format={{ style: "unit", unit: "celsius" }}
+        locale="en"
+        aria-label={["Lowest", "Highest"]}
+      />,
+    );
+    const bubbles = Array.from(container.querySelectorAll("[data-slot=slider-value-indicator]"));
+    expect(bubbles.map((bubble) => bubble.textContent)).toEqual(["20°C", "80°C"]);
+    expect(screen.queryByRole("status")).toBeNull();
+    await expectAccessible();
+  });
+
   it("names each handle of a range", () => {
     render(
       <Slider

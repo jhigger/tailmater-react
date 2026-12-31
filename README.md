@@ -269,7 +269,7 @@ const config = { visitors: { label: "Visitors", color: "var(--chart-1)" } };
 - `Progress`: an animation while `value` is `null`, `shape` `flat` or `wavy`, and `thickness` in pixels
 - `SelectContent`: opens below or above its field, following Material. `alignItemWithTrigger` puts the selected item over the field, like shadcn/ui
 - `SelectTrigger`: looks like a `TextField`, so it takes `label`, `variant`, `description`, `error` and `leading`. `size="sm"` hides the label visually, but screen readers still read it
-- `Slider`: a gap around the handle and a dot at the end of the track, `SliderLabel`, `SliderValue`, and an `aria-label` per thumb. `size` from `xs` (the default) to `xl`, an `icon` inside the track from `md` on, and `centered` for a range with a middle, like -50 to 50
+- `Slider`: a gap around the handle and a dot at the end of the track, `SliderLabel`, `SliderValue`, and an `aria-label` per thumb. `size` from `xs` (the default) to `xl`, an `icon` inside the track from `md` on, `centered` for a range with a middle, like -50 to 50, `stops` for a dot at every `step`, and `valueIndicator` for a bubble with the value while people move the handle, which follows `format`
 - `Spinner`: the Material loading indicator, `contained`, and `role="progressbar"`
 - `Switch`: `showIcons`
 - `Tabs` and `ToggleGroup`: arrow keys follow `orientation`
