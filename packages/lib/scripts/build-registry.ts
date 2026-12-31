@@ -67,10 +67,21 @@ function buildTheme() {
   };
 }
 
+function readImports(path: string) {
+  const source = readFileSync(join(root, path), "utf8");
+  return [...source.matchAll(/from "([^"]+)"/g)].map((match) => match[1] as string);
+}
+
+function toPackageName(specifier: string) {
+  return specifier
+    .split("/")
+    .slice(0, specifier.startsWith("@") ? 2 : 1)
+    .join("/");
+}
+
 function buildComponent(file: string) {
   const name = basename(file, ".tsx");
-  const source = readFileSync(join(root, uiDir, file), "utf8");
-  const imports = [...source.matchAll(/from "([^"]+)"/g)].map((match) => match[1] as string);
+  const imports = readImports(`${uiDir}/${file}`);
 
   const dependencies = new Set<string>();
   const registryDependencies = new Set([`${namespace}/theme`]);
@@ -78,8 +89,7 @@ function buildComponent(file: string) {
     if (specifier.startsWith("@/components/ui/")) {
       registryDependencies.add(`${namespace}/${basename(specifier)}`);
     } else if (specifier !== "react") {
-      const parts = specifier.split("/");
-      dependencies.add(specifier.startsWith("@") ? parts.slice(0, 2).join("/") : parts[0]!);
+      dependencies.add(toPackageName(specifier));
     }
   }
 
@@ -96,6 +106,27 @@ function buildComponent(file: string) {
   };
 }
 
+/** Colors for the code in a `CodeBlock`. Separate from it, as not everyone needs Shiki. */
+function buildHighlighter() {
+  const hook = "src/hooks/use-highlighted-code.ts";
+  const highlighter = "src/lib/highlighter.tsx";
+  const packages = [...readImports(hook), ...readImports(highlighter)]
+    .filter((specifier) => specifier !== "react" && !specifier.startsWith("@/"))
+    .map(toPackageName);
+
+  return {
+    name: "use-highlighted-code",
+    type: "registry:hook",
+    title: "Highlighted code",
+    dependencies: [...new Set(packages)],
+    registryDependencies: [`${namespace}/theme`],
+    files: [
+      { path: hook, type: "registry:hook" },
+      { path: highlighter, type: "registry:lib" },
+    ],
+  };
+}
+
 const components = readdirSync(join(root, uiDir))
   .filter((file) => file.endsWith(".tsx") && !file.endsWith(".test.tsx"))
   .sort()
@@ -105,7 +136,7 @@ const registry = {
   $schema: "https://ui.shadcn.com/schema/registry.json",
   name: "tailmater",
   homepage: "https://github.com/jhigger/tailmater-react",
-  items: [buildTheme(), ...components],
+  items: [buildTheme(), ...components, buildHighlighter()],
 };
 
 // `shadcn build` only adds files, so components that were removed would stay installable.

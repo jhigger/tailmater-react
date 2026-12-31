@@ -117,10 +117,10 @@ For spacing, use Tailwind's own classes. Its scale covers every Material step.
 
 | Source | Components |
 |--------|------------|
-| shadcn/ui, restyled | Accordion, Alert, Alert Dialog, Aspect Ratio, Attachment, Avatar, Badge, Breadcrumb, Bubble, Button, Button Group, Calendar, Card, Carousel, Chart, Checkbox, Collapsible, Combobox, Command, Context Menu, Dialog, Direction, Drawer, Dropdown Menu, Empty, Field, Hover Card, Input, Input Group, Input OTP, Kbd, Label, Marker, Menubar, Message, Message Scroller, Native Select, Pagination, Popover, Progress, Radio Group, Resizable, Scroll Area, Select, Separator, Sheet, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
+| shadcn/ui, restyled | Accordion, Alert, Alert Dialog, Aspect Ratio, Attachment, Avatar, Badge, Breadcrumb, Bubble, Button, Button Group, Calendar, Card, Carousel, Chart, Checkbox, Code Block, Collapsible, Combobox, Command, Context Menu, Dialog, Direction, Drawer, Dropdown Menu, Empty, Field, Hover Card, Input, Input Group, Input OTP, Kbd, Label, Marker, Menubar, Message, Message Scroller, Native Select, Pagination, Popover, Progress, Radio Group, Resizable, Scroll Area, Select, Separator, Sheet, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
 | Material only | App Bar (the bottom one is deprecated), Chip, Circular Progress, Date Picker, FAB, FAB Menu, Icon, Icon Button, List, Navigation Bar, Navigation Drawer (deprecated), Navigation Item, Navigation Rail, Notification Badge, Rich Tooltip, Scroll Field, Search, Segmented Button (deprecated), Shape, Split Button, Text Field, Time Picker, Toolbar |
 
-The chart needs Recharts, so it has [its own import](#charts).
+The chart needs Recharts, so it has [its own import](#charts). So do the [colors for code](#code), which need Shiki.
 
 ### Material names
 
@@ -284,6 +284,49 @@ const config = { visitors: { label: "Visitors", color: "var(--chart-1)" } };
 - Give an `AttachmentTrigger`, an `AttachmentAction` and `BubbleReactions` with only emoji an `aria-label`. The reactions also need `role="img"`.
 - The class `shimmer` animates text such as "Thinking" in a `MarkerContent`. It stands still for people who prefer reduced motion.
 
+### Code
+
+`CodeBlock` shows code with a title, line numbers and a copy button. `useHighlightedCode` adds colors to it with [Shiki](https://shiki.style). Only projects that use it need Shiki, which is about 12 MB in `node_modules`. In the browser, a language loads when it is first used. With the npm package, run `npm install shiki` and import from `@tailmater/react/highlight`. With the shadcn CLI, add `@tailmater/use-highlighted-code`.
+
+```tsx
+import {
+  CodeBlock,
+  CodeBlockActions,
+  CodeBlockContent,
+  CodeBlockCopyButton,
+  CodeBlockHeader,
+  CodeBlockLine,
+  CodeBlockTitle,
+} from "@tailmater/react";
+import { useHighlightedCode } from "@tailmater/react/highlight";
+
+function Example({ code }: { code: string }) {
+  const lines = useHighlightedCode(code, "tsx");
+
+  return (
+    <CodeBlock>
+      <CodeBlockHeader>
+        <CodeBlockTitle id="example-title">example.tsx</CodeBlockTitle>
+        <CodeBlockActions>
+          <CodeBlockCopyButton value={code} />
+        </CodeBlockActions>
+      </CodeBlockHeader>
+      <CodeBlockContent aria-labelledby="example-title" lineNumbers>
+        {lines.map((line, index) => (
+          <CodeBlockLine key={index}>{line}</CodeBlockLine>
+        ))}
+      </CodeBlockContent>
+    </CodeBlock>
+  );
+}
+```
+
+- Without colors, put the text in the `CodeBlockContent` itself.
+- The languages are Bash, CSS, diff, HTML, JavaScript, JSON, JSX, Markdown, Python, SQL, TSX, TypeScript and YAML, and `ansi` for the output of a terminal. Others show without colors. With the shadcn CLI, you can add more in `highlighter.tsx`.
+- On a server, `await highlightCode(code, "tsx")` returns the same lines, or `null` for a language it does not know.
+- The colors are `--primary`, `--code-string`, `--code-constant` and `--code-function`.
+- Name the `CodeBlockContent` with an `aria-label` or `aria-labelledby`. People can focus it to scroll with the keyboard.
+
 ### Additions to the shadcn/ui components
 
 - `AlertDialogAction`: a text button like `AlertDialogCancel`, following Material. As in shadcn/ui, it does not close the dialog by itself
@@ -295,6 +338,7 @@ const config = { visitors: { label: "Visitors", color: "var(--chart-1)" } };
 - `Checkbox`: an icon for the indeterminate state
 - `ComboboxChip`: `removeLabel`, by default "Remove" and the chip's text
 - `ComboboxInput`: a `TextField`, so it takes `label`, `variant`, `description`, `error` and `leading`
+- `CodeBlockCopyButton`: `copiedLabel`, what screen readers say after copying
 - `CollapsibleContent`: slides open and closed. Its `className` goes on an element inside, so padding moves along
 - `CommandDialog`: fills the screen in windows narrower than 600px, with a back button that `backLabel` names
 - `CommandItem`: found by its text without the names of its `Icon`s. Set `value` when the text comes from a component of your own

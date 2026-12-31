@@ -287,6 +287,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { ChartDemos } from "../components/ChartDemos";
 import { ChatDemos } from "../components/ChatDemos";
+import { CodeDemos } from "../components/CodeDemos";
 import { Demo, Section } from "../components/Showcase";
 
 const images = `${import.meta.env.BASE_URL}src/img`;
@@ -1456,6 +1457,8 @@ function Containment() {
           </TableBody>
         </Table>
       </Demo>
+
+      <CodeDemos />
     </Section>
   );
 }

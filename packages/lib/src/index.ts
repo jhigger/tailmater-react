@@ -16,6 +16,7 @@ export * from "@/components/ui/carousel";
 export * from "@/components/ui/checkbox";
 export * from "@/components/ui/chip";
 export * from "@/components/ui/circular-progress";
+export * from "@/components/ui/code-block";
 export * from "@/components/ui/collapsible";
 export * from "@/components/ui/combobox";
 export * from "@/components/ui/command";
