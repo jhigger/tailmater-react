@@ -166,6 +166,9 @@ import {
   MenubarSubContent,
   MenubarSubTrigger,
   MenubarTrigger,
+  Meter,
+  MeterLabel,
+  MeterValue,
   NavigationBar,
   NavigationItem,
   NavigationRail,
@@ -671,7 +674,7 @@ function Communication() {
         <Progress shape="wavy" aria-label="Loading albums" value={null} />
         <Progress shape="wavy" aria-label="Uploading album" value={60} />
         <Progress shape="wavy" thickness={8} aria-label="Uploading video" value={60} />
-        <Progress thickness={8} aria-label="Storage used" value={60} />
+        <Progress thickness={8} aria-label="Restoring backup" value={60} />
         <div className="grid grid-cols-3 place-items-center gap-6">
           <CircularProgress aria-label="Loading contacts" />
           <CircularProgress aria-label="Downloading update" value={60} />
@@ -680,6 +683,24 @@ function Communication() {
           <CircularProgress shape="wavy" aria-label="Downloading album" value={60} />
           <CircularProgress shape="wavy" thickness={8} aria-label="Exporting video" value={60} />
         </div>
+      </Demo>
+
+      <Demo title="Meter" framed className="flex w-72 flex-col gap-6 p-10">
+        <Meter value={38}>
+          <MeterLabel>Memory</MeterLabel>
+          <MeterValue />
+        </Meter>
+        <Meter
+          variant="destructive"
+          thickness={8}
+          locale="en"
+          max={15}
+          value={14.2}
+          format={{ style: "unit", unit: "gigabyte" }}
+        >
+          <MeterLabel>Storage almost full</MeterLabel>
+          <MeterValue />
+        </Meter>
       </Demo>
 
       <Demo

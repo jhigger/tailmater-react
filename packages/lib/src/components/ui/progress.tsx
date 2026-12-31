@@ -4,6 +4,12 @@ import * as React from "react"
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
 import { cn } from "cn"
 
+import {
+  progressIndicatorClassName,
+  progressLabelClassName,
+  progressTrackClassName,
+  progressValueClassName,
+} from "@/components/ui/progress-line"
 import { ProgressWave } from "@/components/ui/progress-wave"
 
 function Progress({
@@ -48,7 +54,7 @@ function Progress({
             // The smallest progress shows as a dot, but no progress shows nothing.
             progress !== null && progress <= 0 && "min-w-0",
             isWavy &&
-              "bg-transparent not-data-indeterminate:after:inset-y-[3px]"
+              "bg-transparent not-data-indeterminate:after:inset-y-[3px] not-data-indeterminate:forced-colors:bg-transparent"
           )}
         >
           {progress === null ? (
@@ -223,12 +229,7 @@ function IndeterminateLines({ isWavy }: { isWavy: boolean }) {
 function ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {
   return (
     <ProgressPrimitive.Track
-      className={cn(
-        "@container relative flex h-[var(--progress-thickness,4px)] w-full items-center",
-        // Marks the end of the track, which has little contrast with the page.
-        "not-data-indeterminate:after:absolute not-data-indeterminate:after:end-[calc((var(--progress-thickness,4px)-4px)/2)] not-data-indeterminate:after:size-1 not-data-indeterminate:after:rounded-full not-data-indeterminate:after:bg-primary",
-        className
-      )}
+      className={cn(progressTrackClassName, className)}
       data-slot="progress-track"
       {...props}
     />
@@ -242,12 +243,7 @@ function ProgressIndicator({
   return (
     <ProgressPrimitive.Indicator
       data-slot="progress-indicator"
-      className={cn(
-        "relative h-full min-w-[var(--progress-thickness,4px)] rounded-full bg-primary transition-all data-indeterminate:w-full data-indeterminate:bg-transparent",
-        // The rest of the track, 4px away from the indicator.
-        "not-data-indeterminate:after:absolute not-data-indeterminate:after:inset-y-0 not-data-indeterminate:after:start-[calc(100%+min(100%,4px))] not-data-indeterminate:after:w-[calc(100cqw-100%-min(100%,4px))] not-data-indeterminate:after:rounded-full not-data-indeterminate:after:bg-secondary",
-        className
-      )}
+      className={cn(progressIndicatorClassName, className)}
       {...props}
     />
   )
@@ -256,7 +252,7 @@ function ProgressIndicator({
 function ProgressLabel({ className, ...props }: ProgressPrimitive.Label.Props) {
   return (
     <ProgressPrimitive.Label
-      className={cn("text-sm font-medium", className)}
+      className={cn(progressLabelClassName, className)}
       data-slot="progress-label"
       {...props}
     />
@@ -266,10 +262,7 @@ function ProgressLabel({ className, ...props }: ProgressPrimitive.Label.Props) {
 function ProgressValue({ className, ...props }: ProgressPrimitive.Value.Props) {
   return (
     <ProgressPrimitive.Value
-      className={cn(
-        "ml-auto text-sm text-muted-foreground tabular-nums",
-        className
-      )}
+      className={cn(progressValueClassName, className)}
       data-slot="progress-value"
       {...props}
     />

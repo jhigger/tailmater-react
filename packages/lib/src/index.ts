@@ -41,6 +41,7 @@ export * from "@/components/ui/label";
 export * from "@/components/ui/list";
 export * from "@/components/ui/marker";
 export * from "@/components/ui/menubar";
+export * from "@/components/ui/meter";
 export * from "@/components/ui/message";
 export * from "@/components/ui/message-scroller";
 export * from "@/components/ui/native-select";
