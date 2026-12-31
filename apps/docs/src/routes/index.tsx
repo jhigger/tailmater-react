@@ -191,7 +191,9 @@ import {
   Shape,
   Sheet,
   SheetContent,
+  SheetClose,
   SheetDescription,
+  SheetFooter,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
@@ -1114,6 +1116,13 @@ function Containment() {
           </Drawer>
         </Demo>
 
+        <Demo title="Standard side sheet" framed className="flex h-[480px] w-[720px] max-w-full">
+          <PhotoFilters />
+        </Demo>
+        <Demo title="Detached side sheet" framed className="flex h-[480px] w-[720px] max-w-full">
+          <PhotoFilters detached />
+        </Demo>
+
         <Demo title="Dialog" className="flex flex-wrap gap-4">
           <Dialog>
             <DialogTrigger render={<Button variant="secondary" />}>Show dialog</DialogTrigger>
@@ -1917,6 +1926,81 @@ function RangeDialog({
         {...props}
       />
     </Dialog>
+  );
+}
+
+const compactWindow = "(max-width: 599.98px)";
+
+function subscribeToWindowSize(onChange: () => void) {
+  const query = window.matchMedia(compactWindow);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+const photoKinds = ["Portraits", "Landscapes", "Screenshots", "Videos"];
+
+/** Standard side sheet that becomes modal in compact windows. */
+function PhotoFilters({ detached = false }: { detached?: boolean }) {
+  const [open, setOpen] = React.useState(true);
+  const isCompact = React.useSyncExternalStore(
+    subscribeToWindowSize,
+    () => window.matchMedia(compactWindow).matches,
+    () => false,
+  );
+  const [kinds, setKinds] = React.useState(["Portraits", "Landscapes"]);
+
+  // Only the standard sheet is open from the start.
+  const [wasCompact, setWasCompact] = React.useState(isCompact);
+  if (wasCompact !== isCompact) {
+    setWasCompact(isCompact);
+    if (isCompact) setOpen(false);
+  }
+
+  return (
+    <>
+      <div className="flex min-w-0 grow flex-col items-start gap-4 p-6">
+        <Button
+          variant="secondary"
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          Filters
+        </Button>
+        <p>{kinds.length > 0 ? `Shows ${kinds.join(", ").toLowerCase()}.` : "Shows nothing."}</p>
+      </div>
+      <Sheet variant={isCompact ? "modal" : "standard"} open={open} onOpenChange={setOpen}>
+        <SheetContent detached={detached} divider className="w-72">
+          <SheetHeader>
+            <SheetTitle>Filters</SheetTitle>
+            <SheetDescription>The photos change right away.</SheetDescription>
+          </SheetHeader>
+          <div className="flex flex-col px-6">
+            {photoKinds.map((kind) => (
+              <ControlLabel key={kind}>
+                <Checkbox
+                  checked={kinds.includes(kind)}
+                  onCheckedChange={(checked) =>
+                    setKinds(
+                      photoKinds.filter((other) =>
+                        other === kind ? checked : kinds.includes(other),
+                      ),
+                    )
+                  }
+                />
+                {kind}
+              </ControlLabel>
+            ))}
+          </div>
+          <SheetFooter>
+            <SheetClose render={<Button />}>Done</SheetClose>
+            <Button variant="ghost" onClick={() => setKinds(photoKinds)}>
+              Show all
+            </Button>
+          </SheetFooter>
+        </SheetContent>
+      </Sheet>
+    </>
   );
 }
 
