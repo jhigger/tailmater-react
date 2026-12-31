@@ -26,7 +26,7 @@ function ComboboxTrigger({
       {...props}
     >
       {children}
-      <ArrowDropDownIcon className="pointer-events-none size-6 shrink-0 text-muted-foreground transition-transform motion-spatial-fast group-data-popup-open/combobox-trigger:rotate-180 motion-reduce:transition-none" />
+      <ArrowDropDownIcon className="pointer-events-none size-6 shrink-0 text-muted-foreground transition-[rotate] motion-effects-fast group-data-popup-open/combobox-trigger:rotate-180 motion-reduce:transition-none" />
     </ComboboxPrimitive.Trigger>
   )
 }
