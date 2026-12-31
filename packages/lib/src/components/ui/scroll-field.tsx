@@ -13,6 +13,9 @@ const TYPING_PAUSE = 1000
 /** Wheel events with less time between them, in milliseconds, belong to the same movement. */
 const WHEEL_PAUSE = 200
 
+/** How far a pressed mouse has to move, in pixels, to drag the list instead of clicking. */
+const DRAG_THRESHOLD = 4
+
 interface ScrollFieldProps extends Omit<
   React.ComponentProps<"div">,
   "children" | "defaultValue" | "onChange" | "role" | "tabIndex"
@@ -89,9 +92,9 @@ const ScrollFieldItem = React.memo(function ScrollFieldItem({
       data-slot="scroll-field-item"
       data-active={isActive || undefined}
       className={cn(
-        "flex h-(--scroll-field-row) cursor-pointer snap-center items-center justify-center whitespace-nowrap transition-[color,font-size] motion-spatial-fast group-data-disabled/scroll-field:cursor-default group-data-disabled/scroll-field:text-foreground/38 in-data-jumping:transition-none!",
+        "flex h-(--scroll-field-row) cursor-pointer snap-center items-center justify-center whitespace-nowrap in-data-dragging:cursor-grabbing transition-[color,font-size] motion-spatial-fast group-data-disabled/scroll-field:cursor-default group-data-disabled/scroll-field:text-foreground/38 in-data-jumping:transition-none!",
         isActive
-          ? "cursor-default type-display-large type-emphasized text-foreground"
+          ? "cursor-grab type-display-large type-emphasized text-foreground"
           : "type-display-medium text-input",
         className
       )}
@@ -148,7 +151,10 @@ function ScrollFieldList({
   const listRef = React.useRef<HTMLDivElement>(null)
   // The row an animation is on its way to. The rows it passes are not selected.
   const targetRef = React.useRef<number | null>(null)
-  const isTouchedRef = React.useRef(false)
+  // By a finger or a dragging mouse.
+  const isHeldRef = React.useRef(false)
+  const stopFollowingRef = React.useRef(() => {})
+  const wasDraggedRef = React.useRef(false)
   const isJumpingRef = React.useRef(false)
   const pauseRef = React.useRef<number>(undefined)
   const typedRef = React.useRef({ text: "", time: 0 })
@@ -192,7 +198,8 @@ function ScrollFieldList({
   // when the same value of another copy takes over.
   React.useLayoutEffect(() => {
     const list = listRef.current
-    if (!isReady || !list) return
+    // A dragged list is already where it should be, and may have moved on.
+    if (!isReady || !list || list.hasAttribute("data-dragging")) return
     const height = rowHeight(list)
     if (isJumpingRef.current) {
       isJumpingRef.current = false
@@ -210,21 +217,31 @@ function ScrollFieldList({
     scrollToRow(list, row)
   }, [row, isReady])
 
-  React.useEffect(() => () => window.clearTimeout(pauseRef.current), [])
+  React.useEffect(
+    () => () => {
+      window.clearTimeout(pauseRef.current)
+      stopFollowingRef.current()
+    },
+    []
+  )
 
   // The timer below needs the state of the last render, not of the scroll event that set it.
   const settleRef = React.useRef(() => {})
   React.useLayoutEffect(() => {
     settleRef.current = () => {
       const list = listRef.current
-      if (!list || isTouchedRef.current) return
+      if (!list || isHeldRef.current) return
       targetRef.current = null
       if (Math.abs(list.scrollTop - row * rowHeight(list)) > 0.5) {
         // Chrome stops snapping when the text size changes meanwhile, and the owner of a
         // controlled value may not have accepted the new one.
         targetRef.current = row
         scrollToRow(list, row)
-      } else if (copy !== middleCopy) {
+        return
+      }
+      // Turned off by dragging.
+      list.style.scrollSnapType = ""
+      if (copy !== middleCopy) {
         // Back to the middle, so that a looping field never reaches an end. The rows there look
         // the same, so nothing may animate.
         isJumpingRef.current = true
@@ -234,13 +251,17 @@ function ScrollFieldList({
     }
   })
 
-  function handleScroll(event: React.UIEvent<HTMLDivElement>) {
-    const list = event.currentTarget
+  function settleAfterPause() {
     window.clearTimeout(pauseRef.current)
     pauseRef.current = window.setTimeout(
       () => settleRef.current(),
       SCROLL_PAUSE
     )
+  }
+
+  function handleScroll(event: React.UIEvent<HTMLDivElement>) {
+    const list = event.currentTarget
+    settleAfterPause()
     // Hiding the field resets its position without anyone scrolling.
     if (list.clientHeight === 0) return
     if (targetRef.current !== null) {
@@ -283,12 +304,78 @@ function ScrollFieldList({
     const item = (event.target as Element).closest(
       "[data-slot=scroll-field-item]"
     )
-    if (disabled || !item) return
+    // Browsers also send a click at the end of a drag.
+    const wasDragged = wasDraggedRef.current
+    wasDraggedRef.current = false
+    if (disabled || !item || wasDragged) return
     selectRow(Array.from(event.currentTarget.children).indexOf(item))
   }
 
   const takeOver = () => {
     targetRef.current = null
+  }
+
+  // Browsers only scroll by dragging for touch and most pens.
+  function handlePointerDown(event: React.PointerEvent<HTMLDivElement>) {
+    wasDraggedRef.current = false
+    stopFollowingRef.current()
+    if (disabled || event.pointerType !== "mouse" || event.button !== 0) return
+    const list = event.currentTarget
+    const startY = event.clientY
+    let startTop = 0
+
+    function handleMove(move: PointerEvent) {
+      if ((move.buttons & 1) === 0) {
+        stopFollowingRef.current()
+        return
+      }
+      if (!list.hasAttribute("data-dragging")) {
+        if (Math.abs(move.clientY - startY) < DRAG_THRESHOLD) return
+        list.setPointerCapture(move.pointerId)
+        list.setAttribute("data-dragging", "")
+        // Would pull the list back to a value all the time.
+        list.style.scrollSnapType = "none"
+        isHeldRef.current = true
+        wasDraggedRef.current = true
+        takeOver()
+        // What the list scrolled since the press, by an animation, stays.
+        startTop = list.scrollTop
+      }
+      list.scrollTop = startTop + startY - move.clientY
+    }
+
+    // On the document, because a fast mouse has left the list before its first move. Capturing
+    // the mouse right away would hide from clicks which value they are on.
+    const { ownerDocument } = list
+    ownerDocument.addEventListener("pointermove", handleMove)
+    stopFollowingRef.current = () =>
+      ownerDocument.removeEventListener("pointermove", handleMove)
+  }
+
+  // Safari scrolls a list towards a pressed mouse outside of it, against the direction of the
+  // drag. Only preventing the press stops that, which also prevents the focus. Not in other
+  // browsers, because Chrome would then not show the focus when the keyboard is used next.
+  function handleMouseDown(event: React.MouseEvent<HTMLDivElement>) {
+    const isSafari = navigator.vendor.startsWith("Apple")
+    if (!isSafari || disabled || event.button !== 0) return
+    event.preventDefault()
+    event.currentTarget.focus({ preventScroll: true, focusVisible: false })
+  }
+
+  // Comes after both releasing and cancelling.
+  function handleLostPointerCapture(event: React.PointerEvent<HTMLDivElement>) {
+    const list = event.currentTarget
+    // Touch is captured by the browser.
+    if (!list.hasAttribute("data-dragging")) return
+    list.removeAttribute("data-dragging")
+    stopFollowingRef.current()
+    isHeldRef.current = false
+    const next = Math.round(list.scrollTop / rowHeight(list))
+    targetRef.current = next
+    selectRow(next)
+    scrollToRow(list, next)
+    // There is nothing to scroll when it is already in the middle.
+    settleAfterPause()
   }
 
   // One notch of a mouse wheel scrolls further than a row, which would skip values, so it is
@@ -299,6 +386,10 @@ function ScrollFieldList({
     wheelHandlerRef.current = (event) => {
       const list = listRef.current
       if (disabled || !list || event.ctrlKey || event.deltaY === 0) return
+      if (list.hasAttribute("data-dragging")) {
+        event.preventDefault()
+        return
+      }
       // Firefox only counts in lines, which trackpads never do, when this is read first.
       const isInPixels = event.deltaMode === WheelEvent.DOM_DELTA_PIXEL
       const distance = Math.abs(event.deltaY)
@@ -341,7 +432,7 @@ function ScrollFieldList({
       aria-activedescendant={`${itemId}-${row}`}
       aria-disabled={disabled || undefined}
       className={cn(
-        "size-full px-(--scroll-field-padding) select-none snap-y snap-mandatory [scrollbar-width:none] overflow-x-hidden overscroll-contain rounded-[inherit] outline-none",
+        "size-full px-(--scroll-field-padding) select-none snap-y snap-mandatory data-dragging:cursor-grabbing [scrollbar-width:none] overflow-x-hidden overscroll-contain rounded-[inherit] outline-none",
         // Room to bring the first and last value to the middle.
         "before:block before:h-[calc(50%-var(--scroll-field-row)/2)] after:block after:h-[calc(50%-var(--scroll-field-row)/2)]",
         disabled ? "overflow-y-hidden" : "overflow-y-auto"
@@ -349,15 +440,18 @@ function ScrollFieldList({
       onScroll={handleScroll}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
+      onPointerDown={handlePointerDown}
+      onMouseDown={handleMouseDown}
+      onLostPointerCapture={handleLostPointerCapture}
       onTouchStart={() => {
-        isTouchedRef.current = true
+        isHeldRef.current = true
         takeOver()
       }}
       onTouchEnd={() => {
-        isTouchedRef.current = false
+        isHeldRef.current = false
       }}
       onTouchCancel={() => {
-        isTouchedRef.current = false
+        isHeldRef.current = false
       }}
       {...props}
     >
