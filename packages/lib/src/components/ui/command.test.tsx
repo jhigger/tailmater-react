@@ -45,6 +45,19 @@ function Commands({ onSelect }: { onSelect?: (value: string) => void }) {
 const optionNames = () => screen.queryAllByRole("option").map((option) => option.textContent);
 
 describe("Command", () => {
+  it("only scrolls the page while it is used", async () => {
+    const user = userEvent.setup();
+    const scrollIntoView = vi.spyOn(Element.prototype, "scrollIntoView");
+    render(<Commands />);
+    expect(screen.getByRole("option", { selected: true }).textContent).toContain("Compose");
+    expect(scrollIntoView).not.toHaveBeenCalled();
+
+    await user.click(screen.getByRole("combobox"));
+    await user.keyboard("{ArrowDown}");
+    expect(scrollIntoView.mock.contexts).toContain(screen.getByRole("option", { name: /Profile/ }));
+    scrollIntoView.mockRestore();
+  });
+
   it("filters and runs commands with the keyboard", async () => {
     const user = userEvent.setup();
     const onSelect = vi.fn();
