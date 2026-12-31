@@ -49,6 +49,7 @@ export * from "@/components/ui/navigation-drawer";
 export * from "@/components/ui/navigation-item";
 export * from "@/components/ui/navigation-rail";
 export * from "@/components/ui/notification-badge";
+export * from "@/components/ui/number-field";
 export * from "@/components/ui/overflow";
 export * from "@/components/ui/pagination";
 export * from "@/components/ui/password-field";
