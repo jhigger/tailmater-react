@@ -186,6 +186,9 @@ import {
   ProgressValue,
   RadioGroup,
   RadioGroupItem,
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
   RichTooltip,
   RichTooltipAction,
   RichTooltipActions,
@@ -361,7 +364,7 @@ function Actions() {
         ))}
       </Demo>
 
-      <div className="flex flex-col gap-8">
+      <div className="flex max-w-full flex-col gap-8">
         <Demo title="Floating action buttons (FABs)" className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center gap-4">
             {(["default", "md", "lg"] as const).map((size) => (
@@ -1231,7 +1234,7 @@ function Containment() {
         </List>
       </Demo>
 
-      <div className="flex flex-col gap-8">
+      <div className="flex max-w-full flex-col gap-8">
         <Demo title="Accordion" className="w-[360px] max-w-full">
           <Accordion defaultValue={["shipping"]}>
             <AccordionItem value="shipping">
@@ -1247,6 +1250,38 @@ function Containment() {
 
         <Demo title="Collapsible" className="w-[360px] max-w-full">
           <OrderDetails />
+        </Demo>
+
+        <Demo title="Resizable panels" className="flex w-[720px] max-w-full flex-wrap gap-6">
+          <div className="h-60 min-w-72 flex-1">
+            <ResizablePanelGroup>
+              <ResizablePanel
+                defaultSize="40%"
+                minSize="25%"
+                className="rounded-(--corner-large) bg-surface-container p-4"
+              >
+                Messages
+              </ResizablePanel>
+              <ResizableHandle withHandle aria-label="Width of the messages" />
+              <ResizablePanel
+                minSize="25%"
+                className="rounded-(--corner-large) bg-surface-container p-4"
+              >
+                Lunch on Friday?
+              </ResizablePanel>
+            </ResizablePanelGroup>
+          </div>
+          <div className="h-60 min-w-72 flex-1 overflow-hidden rounded-(--corner-large) border border-border">
+            <ResizablePanelGroup orientation="vertical">
+              <ResizablePanel defaultSize="60%" minSize="20%" className="p-4">
+                Text
+              </ResizablePanel>
+              <ResizableHandle aria-label="Height of the text" />
+              <ResizablePanel minSize="20%" className="p-4">
+                Preview
+              </ResizablePanel>
+            </ResizablePanelGroup>
+          </div>
         </Demo>
 
         <Demo title="Sheets" className="flex flex-wrap gap-4">
