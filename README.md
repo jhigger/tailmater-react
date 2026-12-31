@@ -119,7 +119,7 @@ For spacing, use Tailwind's own classes. Its scale covers every Material step.
 
 | Source | Components |
 |--------|------------|
-| shadcn/ui, restyled | Accordion, Alert, Alert Dialog, Avatar, Badge, Breadcrumb, Button, Button Group, Calendar, Card, Carousel, Chart, Checkbox, Combobox, Command, Context Menu, Dialog, Drawer, Dropdown Menu, Field, Input, Input OTP, Label, Menubar, Pagination, Progress, Radio Group, Select, Separator, Sheet, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
+| shadcn/ui, restyled | Accordion, Alert, Alert Dialog, Avatar, Badge, Breadcrumb, Button, Button Group, Calendar, Card, Carousel, Chart, Checkbox, Combobox, Command, Context Menu, Dialog, Drawer, Dropdown Menu, Field, Input, Input OTP, Label, Menubar, Pagination, Popover, Progress, Radio Group, Select, Separator, Sheet, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
 | Material only | App Bar (the bottom one is deprecated), Chip, Circular Progress, Date Picker, FAB, FAB Menu, Icon, Icon Button, List, Navigation Bar, Navigation Drawer (deprecated), Navigation Item, Navigation Rail, Notification Badge, Rich Tooltip, Scroll Field, Search, Segmented Button (deprecated), Shape, Split Button, Text Field, Time Picker, Toolbar |
 
 The chart needs Recharts, so it has [its own import](#charts).
@@ -181,7 +181,7 @@ The chart needs Recharts, so it has [its own import](#charts).
 | Carousel | `Carousel` with `layout` `multi-browse`, `hero`, `center-aligned-hero`, `uncontained` or `full-screen`, and an `aria-label`. Put a `CarouselItemContent` in each `CarouselItem`, rendered as a link or button so that the keyboard can reach it. A picture or video in it fills the item. Text can adapt to its size with classes such as `@max-[7rem]:hidden`. Set the height on the `CarouselContent`, or on the `Carousel` for `full-screen` |
 | Large item width | `itemSize`, the preferred width in pixels. Without it, heroes show one large item, and multi-browse items are about 186px wide. `uncontained` also takes classes such as `basis-1/2`, or `basis-auto aspect-video` for items of different widths |
 | Show all items | On pages that scroll vertically, add a "Show all" button below the carousel or an arrow `IconButton` next to its title. `CarouselPrevious` and `CarouselNext` go below or above too, as Material wants no buttons in or beside a carousel |
-| Rich tooltip | `RichTooltip` with a `RichTooltipTrigger` and, in a `RichTooltipContent`, an optional `RichTooltipTitle`, a `RichTooltipDescription` and optional `RichTooltipActions` with one or two `RichTooltipAction`s. It opens on hover, on keyboard focus and when a finger holds the trigger. Do not put anything in it that people must know |
+| Rich tooltip | `RichTooltip` with a `RichTooltipTrigger` and, in a `RichTooltipContent`, an optional `RichTooltipTitle`, a `RichTooltipDescription` and optional `RichTooltipActions` with one or two `RichTooltipAction`s. It opens on hover, on keyboard focus and when a finger holds the trigger. Do not put anything in it that people must know. For fields and other controls, use a `Popover` |
 | Persistent rich tooltip | `<RichTooltip persistent>`. It opens with a click and stays until people press something else. `defaultOpen` shows it when the page loads, for example to explain a new feature |
 | Primary and secondary tabs | `TabsList` with `variant` `default` and `line` |
 
@@ -268,6 +268,8 @@ const config = { visitors: { label: "Visitors", color: "var(--chart-1)" } };
 - `Drawer`: the handle can be selected as well as dragged. It goes to the next of the `snapPoints`, then closes the drawer
 - `DropdownMenuContent`: `grouped`, for a gap between groups instead of separators, and `color` `standard` or `vibrant`. Submenus take the color of the menu they are in
 - `PaginationLink`: a real link instead of one with the role of a button, and `render` for the links of a router. To disable one, leave out the `href` and set `aria-disabled`
+- `PopoverClose`: closes the `Popover` it is in
+- `PopoverContent`: `anchor`, an element other than the trigger to open next to
 - `Progress`: an animation while `value` is `null`, `shape` `flat` or `wavy`, and `thickness` in pixels
 - `SelectContent`: opens below or above its field, following Material. `alignItemWithTrigger` puts the selected item over the field, like shadcn/ui
 - `SelectTrigger`: looks like a `TextField`, so it takes `label`, `variant`, `description`, `error` and `leading`. `size="sm"` hides the label visually, but screen readers still read it
@@ -285,7 +287,7 @@ Base UI provides roles, keyboard support and focus management. Tests run axe on 
 
 - Icon-only controls need an `aria-label`. TypeScript enforces this for `IconButton`, `SplitButtonTrigger`, `NavigationRailTrigger`, `Fab`, `FabMenuTrigger`, `CircularProgress`, navigation landmarks and search inputs.
 - Name `Checkbox`, `Switch` and `RadioGroupItem` with a `<label>` or an `aria-label`, `Progress` with a `ProgressLabel` or an `aria-label`, and `ScrollField` and `TimePicker` with an `aria-label` or `aria-labelledby`. The time and date pickers take translations of their texts in `labels`.
-- Give every `Dialog`, `AlertDialog`, `Drawer` and `Sheet` a title.
+- Give every `Dialog`, `AlertDialog`, `Drawer`, `Sheet` and `Popover` a title. A `PopoverContent` without room for one takes an `aria-label`.
 - Name a `Command` with its `label`, and an `InputOTP` with a `FieldLabel` with `htmlFor` or an `aria-label`. For a wrong code, set `aria-invalid` on the `InputOTP`.
 - Name a `SelectTrigger` with its `label`, a `FieldLabel` with `htmlFor` or an `aria-label`, and a `Menubar` with an `aria-label`.
 - An `Alert` that appears interrupts screen readers. When it can wait, add `role="status"`.

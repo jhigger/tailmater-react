@@ -158,6 +158,13 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
   Progress,
   ProgressLabel,
   ProgressValue,
@@ -1259,6 +1266,10 @@ function Containment() {
         <Demo title="Alert dialog" className="flex flex-wrap gap-4">
           <AlertDialogDemo />
         </Demo>
+
+        <Demo title="Popover" className="flex flex-wrap gap-4">
+          <PhotoSizePopover />
+        </Demo>
       </div>
 
       <Demo title="Table" framed className="w-[480px] max-w-full">
@@ -2042,6 +2053,59 @@ function subscribeToWindowSize(onChange: () => void) {
 const photoKinds = ["Portraits", "Landscapes", "Screenshots", "Videos"];
 
 /** Standard side sheet that becomes modal in compact windows. */
+function PhotoSizePopover() {
+  const [isOpen, setIsOpen] = React.useState(false);
+  const [size, setSize] = React.useState({ width: "1200", height: "800" });
+
+  return (
+    <Popover open={isOpen} onOpenChange={setIsOpen}>
+      <PopoverTrigger render={<Button variant="secondary" />}>
+        {size.width} × {size.height}
+      </PopoverTrigger>
+      <PopoverContent align="start">
+        <PopoverHeader>
+          <PopoverTitle>Photo size</PopoverTitle>
+          <PopoverDescription>Width and height in pixels.</PopoverDescription>
+        </PopoverHeader>
+        <form
+          className="flex flex-col gap-4"
+          onSubmit={(event) => {
+            event.preventDefault();
+            const data = Object.fromEntries(new FormData(event.currentTarget));
+            setSize(data as typeof size);
+            setIsOpen(false);
+          }}
+        >
+          <div className="flex gap-2">
+            <TextField
+              label="Width"
+              name="width"
+              inputMode="numeric"
+              pattern="[1-9][0-9]*"
+              required
+              defaultValue={size.width}
+            />
+            <TextField
+              label="Height"
+              name="height"
+              inputMode="numeric"
+              pattern="[1-9][0-9]*"
+              required
+              defaultValue={size.height}
+            />
+          </div>
+          <div className="flex justify-end gap-2">
+            <PopoverClose render={<Button variant="ghost" />}>Cancel</PopoverClose>
+            <Button variant="ghost" type="submit">
+              Resize
+            </Button>
+          </div>
+        </form>
+      </PopoverContent>
+    </Popover>
+  );
+}
+
 function PhotoFilters({ detached = false }: { detached?: boolean }) {
   const [open, setOpen] = React.useState(true);
   const isCompact = React.useSyncExternalStore(
