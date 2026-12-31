@@ -119,7 +119,7 @@ For spacing, use Tailwind's own classes. Its scale covers every Material step.
 
 | Source | Components |
 |--------|------------|
-| shadcn/ui, restyled | Accordion, Alert, Alert Dialog, Avatar, Badge, Breadcrumb, Button, Button Group, Calendar, Card, Carousel, Chart, Checkbox, Combobox, Command, Context Menu, Dialog, Drawer, Dropdown Menu, Empty, Field, Input, Input Group, Input OTP, Label, Menubar, Pagination, Popover, Progress, Radio Group, Select, Separator, Sheet, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
+| shadcn/ui, restyled | Accordion, Alert, Alert Dialog, Avatar, Badge, Breadcrumb, Button, Button Group, Calendar, Card, Carousel, Chart, Checkbox, Collapsible, Combobox, Command, Context Menu, Dialog, Drawer, Dropdown Menu, Empty, Field, Input, Input Group, Input OTP, Label, Menubar, Pagination, Popover, Progress, Radio Group, Select, Separator, Sheet, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
 | Material only | App Bar (the bottom one is deprecated), Chip, Circular Progress, Date Picker, FAB, FAB Menu, Icon, Icon Button, List, Navigation Bar, Navigation Drawer (deprecated), Navigation Item, Navigation Rail, Notification Badge, Rich Tooltip, Scroll Field, Search, Segmented Button (deprecated), Shape, Split Button, Text Field, Time Picker, Toolbar |
 
 The chart needs Recharts, so it has [its own import](#charts).
@@ -261,6 +261,7 @@ const config = { visitors: { label: "Visitors", color: "var(--chart-1)" } };
 - `Checkbox`: an icon for the indeterminate state
 - `ComboboxChip`: `removeLabel`, by default "Remove" and the chip's text
 - `ComboboxInput`: a `TextField`, so it takes `label`, `variant`, `description`, `error` and `leading`
+- `CollapsibleContent`: slides open and closed. Its `className` goes on an element inside, so padding moves along
 - `CommandDialog`: fills the screen in windows narrower than 600px, with a back button that `backLabel` names
 - `CommandItem`: found by its text without the names of its `Icon`s. Set `value` when the text comes from a component of your own
 - `DialogContent`: `variant="fullscreen"`, for longer tasks. It fills windows narrower than 600px and is a basic dialog in larger ones, following Material. `DialogHeader` is the bar at the top and `DialogFooter` the one at the bottom
