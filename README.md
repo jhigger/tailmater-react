@@ -397,7 +397,7 @@ function Example({ code }: { code: string }) {
 - `SelectTrigger`: looks like a `TextField`, so it takes `label`, `variant`, `description`, `error` and `leading`. `size="sm"` hides the label visually, but screen readers still read it
 - `Slider`: a gap around the handle and a dot at the end of the track, `SliderLabel`, `SliderValue`, and an `aria-label` per thumb. `size` from `xs` (the default) to `xl`, an `icon` inside the track from `md` on, `centered` for a range with a middle, like -50 to 50, `stops` for a dot at every `step`, and `valueIndicator` for a bubble with the value while people move the handle, which follows `format`
 - `Spinner`: the Material loading indicator, `contained`, and `role="progressbar"`
-- `Switch`: `showIcons`
+- `Switch`: `showIcons`, and a handle that people can drag
 - `Tabs` and `ToggleGroup`: arrow keys follow `orientation`
 - `ToggleGroup`: `required`, and spacing that follows the size of the items
 - `Toggle`: `variant` `filled`, `secondary` and `elevated`, `shape`, and the sizes of `Button`. Use an `icon` size for a toggle with only an icon. `ToggleGroup` takes the same
