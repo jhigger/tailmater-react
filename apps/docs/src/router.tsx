@@ -1,10 +1,13 @@
 import { createRouter as createTanStackRouter } from "@tanstack/react-router";
+
+import { Preloader } from "./components/Preloader";
 import { routeTree } from "./routeTree.gen";
 
 export function getRouter() {
   return createTanStackRouter({
     routeTree,
     defaultPreload: "intent",
+    defaultPendingComponent: Preloader,
   });
 }
 
