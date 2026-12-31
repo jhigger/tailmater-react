@@ -410,7 +410,11 @@ function Example({ code }: { code: string }) {
 
 ## Accessibility
 
-Base UI provides roles, keyboard support and focus management. Tests run axe on the components. A few things are up to you:
+Base UI provides roles, keyboard support and focus management. Tests run axe on the components.
+
+High contrast themes, like the contrast themes of Windows, remove background colors and shadows. The components then show their edges with lines and what is selected in the theme's own highlight color. For your own components there are the classes `forced-colors:edge`, for a surface, and `forced-colors:highlight` and `forced-colors:edge-selected`, for what is selected.
+
+A few things are up to you:
 
 - Icon-only controls need an `aria-label`. TypeScript enforces this for `IconButton`, `SplitButtonTrigger`, `NavigationRailTrigger`, `Fab`, `FabMenuTrigger`, `CircularProgress`, navigation landmarks and search inputs.
 - Name `Checkbox`, `Switch` and `RadioGroupItem` with a `<label>` or an `aria-label`, `CheckboxGroup` and `RadioGroup` with an `aria-label` or the `FieldLegend` of a `FieldSet` around them, `Progress` with a `ProgressLabel` or an `aria-label`, and `ScrollField` and `TimePicker` with an `aria-label` or `aria-labelledby`. The time and date pickers take translations of their texts in `labels`.

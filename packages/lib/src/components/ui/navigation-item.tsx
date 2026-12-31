@@ -50,7 +50,7 @@ function NavigationItem({
               className={cn(
                 "absolute inset-x-0 top-0 mx-auto h-8 w-14 rounded-full outline-ring transition-[width,height] motion-spatial-default group-focus-visible/navigation-item:outline-2 group-focus-visible/navigation-item:outline-offset-2",
                 "group-data-expanded/navigation-rail:mx-0 group-data-expanded/navigation-rail:h-full group-data-expanded/navigation-rail:w-full @min-[600px]/navigation-bar:h-full @min-[600px]/navigation-bar:w-full",
-                "before:absolute before:inset-0 before:scale-x-50 before:rounded-full before:bg-secondary before:opacity-0 before:transition-[scale,opacity] before:motion-spatial-fast group-aria-[current=page]/navigation-item:before:scale-x-100 group-aria-[current=page]/navigation-item:before:opacity-100",
+                "before:absolute before:inset-0 before:scale-x-50 before:rounded-full before:bg-secondary before:opacity-0 before:transition-[scale,opacity] before:motion-spatial-fast group-aria-[current=page]/navigation-item:before:scale-x-100 group-aria-[current=page]/navigation-item:before:opacity-100 forced-colors:before:edge-selected",
                 "after:absolute after:inset-0 after:rounded-full after:bg-secondary-foreground after:opacity-0 after:transition-opacity after:motion-effects-fast group-hover/navigation-item:after:opacity-8 group-focus-visible/navigation-item:after:opacity-10 group-active/navigation-item:after:opacity-10"
               )}
             />

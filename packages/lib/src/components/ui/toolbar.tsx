@@ -15,7 +15,7 @@ import { Overflow, type OverflowProps } from "@/components/ui/overflow"
  * from the toolbar. Selected toggles stay round, to match the ends of a floating toolbar.
  */
 const toolbarVariants = cva(
-  "group/toolbar flex items-center gap-3 [&_[aria-pressed=true]]:[--button-square:var(--button-round)]",
+  "group/toolbar flex items-center gap-3 forced-colors:edge forced-colors:[&_[data-variant=default][aria-pressed=true]:not([data-disabled])]:highlight [&_[aria-pressed=true]]:[--button-square:var(--button-round)]",
   {
     variants: {
       variant: {
@@ -111,7 +111,7 @@ function ToolbarSeparator({
     <ToolbarPrimitive.Separator
       data-slot="toolbar-separator"
       className={cn(
-        "shrink-0 bg-border group-data-[color=vibrant]/toolbar:bg-primary-container-foreground/38 data-horizontal:h-px data-horizontal:w-8 data-vertical:h-8 data-vertical:w-px",
+        "shrink-0 bg-border forced-colors:bg-[CanvasText] group-data-[color=vibrant]/toolbar:bg-primary-container-foreground/38 data-horizontal:h-px data-horizontal:w-8 data-vertical:h-8 data-vertical:w-px",
         className
       )}
       {...props}

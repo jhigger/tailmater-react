@@ -14,7 +14,7 @@ function NavigationBar({
     <nav
       data-slot="navigation-bar"
       className={cn(
-        "@container/navigation-bar flex min-h-16 w-full justify-center bg-surface-container *:data-[slot=navigation-item]:flex-1 @min-[600px]/navigation-bar:*:data-[slot=navigation-item]:max-w-35",
+        "@container/navigation-bar flex min-h-16 w-full justify-center bg-surface-container forced-colors:edge *:data-[slot=navigation-item]:flex-1 @min-[600px]/navigation-bar:*:data-[slot=navigation-item]:max-w-35",
         className
       )}
       {...props}

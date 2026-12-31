@@ -83,7 +83,7 @@ function TextField({
               render={multiline ? <textarea rows={3} /> : undefined}
               className={cn(
                 // The label only overlaps the placeholder while it is resting, so hide it then.
-                "peer w-full min-w-0 bg-transparent px-4 text-base tracking-[0.03125em] caret-primary outline-none placeholder:text-transparent focus:placeholder:text-muted-foreground data-invalid:caret-destructive",
+                "peer w-full min-w-0 bg-transparent px-4 text-base tracking-[0.03125em] caret-primary outline-none placeholder:text-muted-foreground placeholder:opacity-0 focus:placeholder:opacity-100 data-invalid:caret-destructive",
                 // Margins keep long text from scrolling behind the label.
                 multiline ? "mt-6 mb-2 min-h-6" : "h-14 pt-6 pb-2"
               )}

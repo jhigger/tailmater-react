@@ -199,7 +199,7 @@ function RichTooltipContent({
             persistent && type === "keyboard" && popupRef.current
           }
           className={cn(
-            "z-50 flex w-max max-w-[min(20rem,calc(100vw-1rem))] origin-(--transform-origin) flex-col rounded-(--corner-medium) bg-surface-container px-4 pt-3 pb-3 text-muted-foreground shadow-md outline-ring focus-visible:outline-2 has-[>[data-slot=rich-tooltip-actions]]:pb-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 motion-reduce:duration-0",
+            "z-50 flex w-max max-w-[min(20rem,calc(100vw-1rem))] origin-(--transform-origin) flex-col rounded-(--corner-medium) bg-surface-container px-4 pt-3 pb-3 text-muted-foreground shadow-md forced-colors:not-focus-visible:edge outline-ring focus-visible:outline-2 has-[>[data-slot=rich-tooltip-actions]]:pb-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 motion-reduce:duration-0",
             className
           )}
           {...props}

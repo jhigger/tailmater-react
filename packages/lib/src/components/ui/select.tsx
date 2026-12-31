@@ -172,7 +172,7 @@ function SelectContent({
           data-slot="select-content"
           data-align-trigger={alignItemWithTrigger}
           className={cn(
-            "relative isolate z-50 flex max-h-(--available-height) w-max max-w-[min(max(17.5rem,var(--anchor-width)),var(--available-width))] min-w-[max(7rem,var(--anchor-width))] origin-(--transform-origin) flex-col overflow-hidden rounded-(--corner-large) bg-surface-container-low text-popover-foreground shadow-md transition-[scale,opacity] outline-none motion-spatial-fast data-ending-style:scale-80 data-ending-style:opacity-0 data-ending-style:motion-effects-fast data-starting-style:scale-80 data-starting-style:opacity-0 motion-reduce:data-ending-style:scale-100 motion-reduce:data-starting-style:scale-100",
+            "relative isolate z-50 flex max-h-(--available-height) w-max max-w-[min(max(17.5rem,var(--anchor-width)),var(--available-width))] min-w-[max(7rem,var(--anchor-width))] origin-(--transform-origin) flex-col overflow-hidden rounded-(--corner-large) bg-surface-container-low text-popover-foreground shadow-md forced-colors:edge transition-[scale,opacity] outline-none motion-spatial-fast data-ending-style:scale-80 data-ending-style:opacity-0 data-ending-style:motion-effects-fast data-starting-style:scale-80 data-starting-style:opacity-0 motion-reduce:data-ending-style:scale-100 motion-reduce:data-starting-style:scale-100",
             className
           )}
           {...props}
@@ -247,7 +247,7 @@ function SelectSeparator({
     <SelectPrimitive.Separator
       data-slot="select-separator"
       className={cn(
-        "pointer-events-none mx-2 my-1.5 h-px bg-border",
+        "pointer-events-none mx-2 my-1.5 h-px bg-border forced-colors:bg-[CanvasText]",
         className
       )}
       {...props}

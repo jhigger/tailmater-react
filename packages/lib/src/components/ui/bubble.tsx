@@ -84,7 +84,7 @@ function BubbleContent({
           // At the end, the small corners of a group are on the other side.
           "in-[[data-slot=bubble][data-align=end],[data-slot=message][data-align=end]]:rounded-ss-(--corner-large-increased) in-[[data-slot=bubble][data-align=end],[data-slot=message][data-align=end]]:rounded-se-(--bubble-top) in-[[data-slot=bubble][data-align=end],[data-slot=message][data-align=end]]:rounded-ee-(--bubble-bottom) in-[[data-slot=bubble][data-align=end],[data-slot=message][data-align=end]]:rounded-es-(--corner-large-increased)",
           // The focus ring is inside, as a list that scrolls would cut it off.
-          "[button,a]:cursor-pointer [button,a]:text-start [button,a]:outline-current [button,a]:state-layer [button,a]:focus-visible:outline-2 [button,a]:focus-visible:-outline-offset-4",
+          "[button,a]:cursor-pointer [button,a]:text-start [button,a]:outline-current [button,a]:state-layer [button,a]:focus-visible:outline-2 [button,a]:focus-visible:-outline-offset-4 forced-colors:not-focus-visible:group-not-data-[variant=ghost]/bubble:edge",
           className
         ),
       },
@@ -98,7 +98,7 @@ function BubbleContent({
 }
 
 const bubbleReactionsVariants = cva(
-  "absolute z-10 flex w-fit shrink-0 items-center justify-center gap-1 rounded-full bg-surface-container-high px-2 py-0.5 type-body-medium text-foreground ring-2 ring-background has-[button]:p-0",
+  "absolute z-10 flex w-fit shrink-0 items-center justify-center gap-1 rounded-full bg-surface-container-high forced-colors:edge px-2 py-0.5 type-body-medium text-foreground ring-2 ring-background has-[button]:p-0",
   {
     variants: {
       side: {

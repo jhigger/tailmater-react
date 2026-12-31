@@ -176,7 +176,7 @@ function ButtonGroupText({
     props: mergeProps<"div">(
       {
         className: cn(
-          "flex items-center rounded-(--button-corner) bg-surface-container text-sm font-medium tracking-[0.00714em] text-muted-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-(--icon-size)",
+          "flex items-center rounded-(--button-corner) bg-surface-container forced-colors:edge text-sm font-medium tracking-[0.00714em] text-muted-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-(--icon-size)",
           buttonSizes.default,
           buttonShapes.round,
           className

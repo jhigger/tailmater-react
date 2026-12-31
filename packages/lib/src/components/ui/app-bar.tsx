@@ -207,7 +207,7 @@ function BottomAppBar({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="bottom-app-bar"
       className={cn(
-        "flex min-h-20 w-full items-center justify-between gap-2 bg-surface-container py-3 ps-2 pe-4",
+        "flex min-h-20 w-full items-center justify-between gap-2 bg-surface-container forced-colors:edge py-3 ps-2 pe-4",
         className
       )}
       {...props}

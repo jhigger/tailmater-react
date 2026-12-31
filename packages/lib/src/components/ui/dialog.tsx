@@ -51,7 +51,7 @@ function DialogOverlay({
 }
 
 const dialogContentVariants = cva(
-  "group/dialog-content fixed z-50 flex flex-col gap-4 overflow-y-auto bg-surface-container-high p-6 text-sm text-foreground duration-200 outline-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:duration-0",
+  "group/dialog-content fixed z-50 flex flex-col gap-4 overflow-y-auto bg-surface-container-high p-6 text-sm text-foreground forced-colors:edge duration-200 outline-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:duration-0",
   {
     variants: {
       variant: {

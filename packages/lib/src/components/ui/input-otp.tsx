@@ -23,7 +23,11 @@ function InputOTP({
         containerClassName
       )}
       spellCheck={false}
-      className={cn("disabled:cursor-not-allowed", className)}
+      className={cn(
+        // High contrast themes would show its text, which is transparent otherwise.
+        "disabled:cursor-not-allowed forced-colors:opacity-0!",
+        className
+      )}
       {...props}
     />
   )
@@ -66,7 +70,7 @@ function InputOTPSlot({
       {char}
       {hasFakeCaret && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="h-6 w-px animate-caret-blink bg-primary duration-1000 motion-reduce:animate-none" />
+          <div className="h-6 w-px animate-caret-blink bg-primary forced-colors:bg-[CanvasText] duration-1000 motion-reduce:animate-none" />
         </div>
       )}
     </div>

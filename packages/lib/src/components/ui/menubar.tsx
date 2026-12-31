@@ -27,7 +27,7 @@ function Menubar({ className, ...props }: MenubarPrimitive.Props) {
     <MenubarPrimitive
       data-slot="menubar"
       className={cn(
-        "flex min-h-12 items-center gap-1 rounded-(--corner-large) bg-surface-container p-1",
+        "flex min-h-12 items-center gap-1 rounded-(--corner-large) bg-surface-container forced-colors:edge p-1",
         className
       )}
       {...props}

@@ -132,7 +132,7 @@ function ComboboxContent({
           data-slot="combobox-content"
           data-chips={!!anchor}
           className={cn(
-            "group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-28 origin-(--transform-origin) overflow-hidden rounded-(--corner-large) bg-surface-container-low text-popover-foreground shadow-md transition-[scale,opacity] outline-none motion-spatial-fast data-ending-style:scale-80 data-ending-style:opacity-0 data-ending-style:motion-effects-fast data-starting-style:scale-80 data-starting-style:opacity-0 motion-reduce:data-ending-style:scale-100 motion-reduce:data-starting-style:scale-100",
+            "group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-28 origin-(--transform-origin) overflow-hidden rounded-(--corner-large) bg-surface-container-low text-popover-foreground shadow-md forced-colors:edge transition-[scale,opacity] outline-none motion-spatial-fast data-ending-style:scale-80 data-ending-style:opacity-0 data-ending-style:motion-effects-fast data-starting-style:scale-80 data-starting-style:opacity-0 motion-reduce:data-ending-style:scale-100 motion-reduce:data-starting-style:scale-100",
             className
           )}
           {...props}
@@ -165,7 +165,7 @@ function ComboboxItem({
       data-slot="combobox-item"
       // `data-selected:` from shadcn's styles only matches `data-selected="true"`.
       className={cn(
-        "relative my-1 flex min-h-11 cursor-default items-center gap-2 rounded-(--corner-extra-small) py-2 ps-3 pe-10 type-label-large outline-hidden transition-[border-radius,background-color] motion-spatial-fast select-none state-layer [--icon-size:1.25rem] before:absolute before:inset-x-0 before:-inset-y-0.5 first:rounded-t-[var(--combobox-item-top,var(--corner-medium))] last:rounded-b-[var(--combobox-item-bottom,var(--corner-medium))] data-disabled:pointer-events-none data-disabled:opacity-38 data-[selected]:rounded-(--corner-medium)! data-[selected]:bg-tertiary-container data-[selected]:text-tertiary-container-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--icon-size)",
+        "relative my-1 flex min-h-11 cursor-default items-center gap-2 rounded-(--corner-extra-small) py-2 ps-3 pe-10 type-label-large outline-none transition-[border-radius,background-color] motion-spatial-fast select-none state-layer [--icon-size:1.25rem] before:absolute before:inset-x-0 before:-inset-y-0.5 first:rounded-t-[var(--combobox-item-top,var(--corner-medium))] last:rounded-b-[var(--combobox-item-bottom,var(--corner-medium))] data-disabled:pointer-events-none data-disabled:opacity-38 data-[selected]:rounded-(--corner-medium)! data-[selected]:bg-tertiary-container data-[selected]:text-tertiary-container-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--icon-size)",
         className
       )}
       {...props}
@@ -237,7 +237,10 @@ function ComboboxSeparator({
   return (
     <ComboboxPrimitive.Separator
       data-slot="combobox-separator"
-      className={cn("mx-2 my-1.5 h-px bg-border", className)}
+      className={cn(
+        "mx-2 my-1.5 h-px bg-border forced-colors:bg-[CanvasText]",
+        className
+      )}
       {...props}
     />
   )

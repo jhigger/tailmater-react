@@ -596,8 +596,8 @@ function ScrollField({
       className={cn(
         "group/scroll-field state-layer relative h-30 w-fit rounded-(--corner-large) bg-surface-container-lowest outline-ring [--scroll-field-row:3.25rem] has-aria-invalid:bg-destructive-container data-disabled:bg-surface-container-lowest/38",
         mode === "input"
-          ? "outline-offset-[-2px] focus-within:outline-2 has-aria-invalid:outline-2 has-aria-invalid:outline-destructive"
-          : "outline-offset-2 has-focus-visible:outline-2",
+          ? "outline-offset-[-2px] focus-within:outline-2 forced-colors:not-focus-within:edge has-aria-invalid:outline-2 has-aria-invalid:outline-destructive"
+          : "outline-offset-2 has-focus-visible:outline-2 forced-colors:not-has-focus-visible:edge",
         sizeFor(labels),
         className
       )}

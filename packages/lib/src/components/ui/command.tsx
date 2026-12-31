@@ -249,7 +249,10 @@ function CommandSeparator({
       data-slot="command-separator"
       // Not allowed in a list box. Screen readers get the groups instead.
       aria-hidden
-      className={cn("mx-4 my-2 h-px bg-border", className)}
+      className={cn(
+        "mx-4 my-2 h-px bg-border forced-colors:bg-[CanvasText]",
+        className
+      )}
       {...props}
     />
   )
@@ -286,7 +289,7 @@ function CommandItem({
       value={value ?? ((hasIcon && getItemText(children)) || undefined)}
       className={cn(
         // Not `state-layer`: every item has `data-disabled`, even when it is "false".
-        "group/command-item relative flex min-h-13 cursor-default items-center gap-3 rounded-(--corner-medium) px-4 py-2.5 type-body-large outline-hidden transition-colors motion-effects-fast select-none [--icon-size:1.25rem] data-selected:bg-foreground/10 data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-38 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--icon-size) [&>:is(svg,[data-slot=icon])]:text-muted-foreground",
+        "group/command-item relative flex min-h-13 cursor-default items-center gap-3 rounded-(--corner-medium) px-4 py-2.5 type-body-large outline-none transition-colors motion-effects-fast select-none [--icon-size:1.25rem] data-selected:bg-foreground/10 forced-colors:data-selected:edge-selected data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-38 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--icon-size) [&>:is(svg,[data-slot=icon])]:text-muted-foreground",
         className
       )}
       {...props}

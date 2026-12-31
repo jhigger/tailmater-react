@@ -116,7 +116,7 @@ function TimePickerPeriod({
           value={period}
           className={cn(
             // `before` makes the touch target 48px or larger.
-            "state-layer relative flex cursor-pointer items-center justify-center bg-surface-container-lowest type-label-large text-muted-foreground outline-ring transition-[background-color,border-radius,color] select-none motion-spatial-fast before:absolute before:-inset-1 focus-visible:outline-2 focus-visible:outline-offset-2 active:rounded-(--corner-medium) data-checked:rounded-(--corner-medium) data-checked:bg-primary-container data-checked:text-primary-container-foreground data-disabled:cursor-default data-disabled:opacity-38",
+            "state-layer relative flex cursor-pointer items-center justify-center bg-surface-container-lowest type-label-large text-muted-foreground outline-ring transition-[background-color,border-radius,color] select-none motion-spatial-fast before:absolute before:-inset-1 focus-visible:outline-2 focus-visible:outline-offset-2 active:rounded-(--corner-medium) data-checked:rounded-(--corner-medium) data-checked:bg-primary-container data-checked:text-primary-container-foreground forced-colors:not-focus-visible:edge forced-colors:data-checked:highlight data-disabled:cursor-default data-disabled:opacity-38",
             itemClassName
           )}
         >
@@ -172,7 +172,7 @@ function TimePickerFields({
           aria-pressed={unit === fieldUnit}
           onClick={() => onUnitChange?.(fieldUnit)}
           className={cn(
-            "state-layer relative min-w-25 flex-1 cursor-pointer rounded-(--corner-large) bg-surface-container-lowest type-display-large type-emphasized outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 aria-pressed:text-primary aria-pressed:inset-ring-2 aria-pressed:inset-ring-primary",
+            "state-layer relative min-w-25 flex-1 cursor-pointer rounded-(--corner-large) bg-surface-container-lowest type-display-large type-emphasized outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 aria-pressed:text-primary aria-pressed:inset-ring-2 aria-pressed:inset-ring-primary forced-colors:not-focus-visible:edge forced-colors:aria-pressed:highlight",
             fieldClassName
           )}
         >
@@ -218,7 +218,7 @@ function TimePickerFields({
       <div
         aria-hidden
         className={cn(
-          "flex w-4 shrink-0 flex-col items-center justify-center gap-4 self-center text-foreground *:size-2 *:rounded-full *:bg-current",
+          "flex w-4 shrink-0 flex-col items-center justify-center gap-4 self-center text-foreground *:size-2 *:rounded-full *:bg-current forced-colors:*:bg-[CanvasText]",
           disabled && "opacity-38"
         )}
       >
@@ -462,7 +462,7 @@ function TimePickerDial({
       aria-activedescendant={`${id}-${selected}`}
       data-slot="time-picker-dial"
       className={cn(
-        "group/time-picker-dial relative aspect-square shrink-0 cursor-pointer touch-none rounded-full bg-surface-container-lowest text-foreground outline-none select-none",
+        "group/time-picker-dial relative aspect-square shrink-0 cursor-pointer touch-none rounded-full bg-surface-container-lowest forced-colors:edge text-foreground outline-none select-none",
         !isDragging &&
           "transition-[--time-picker-angle,--time-picker-radius] motion-spatial-fast",
         className
@@ -519,21 +519,21 @@ function TimePickerDial({
       ))}
       <span
         aria-hidden
-        className="pointer-events-none absolute bottom-1/2 left-1/2 -ms-px h-(--time-picker-radius) w-0.5 origin-bottom rotate-(--time-picker-angle) bg-primary"
+        className="pointer-events-none absolute bottom-1/2 left-1/2 -ms-px h-(--time-picker-radius) w-0.5 origin-bottom rotate-(--time-picker-angle) bg-primary forced-colors:bg-[Highlight]"
       />
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-0 m-auto size-2 rounded-full bg-primary"
+        className="pointer-events-none absolute inset-0 m-auto size-2 rounded-full bg-primary forced-colors:bg-[Highlight]"
       />
       <span
         aria-hidden
-        className="pointer-events-none absolute size-12 -translate-1/2 rounded-full bg-primary outline-offset-2 outline-ring group-focus-visible/time-picker-dial:outline-2"
+        className="pointer-events-none absolute size-12 -translate-1/2 rounded-full bg-primary forced-colors:bg-[Highlight] outline-offset-2 outline-ring group-focus-visible/time-picker-dial:outline-2"
         style={{ left: `calc(${handleX})`, top: `calc(${handleY})` }}
       />
       {/* The same numbers in the color for on the handle, cut out where the handle is. */}
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-0 text-primary-foreground"
+        className="pointer-events-none absolute inset-0 text-primary-foreground forced-colors:forced-color-adjust-none forced-colors:text-[HighlightText]"
         style={{
           clipPath: `circle(1.5rem at calc(${handleX}) calc(${handleY}))`,
         }}
