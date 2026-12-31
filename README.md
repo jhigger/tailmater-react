@@ -118,7 +118,7 @@ For spacing, use Tailwind's own classes. Its scale covers every Material step.
 | Source | Components |
 |--------|------------|
 | shadcn/ui, restyled | Accordion, Alert, Alert Dialog, Aspect Ratio, Attachment, Avatar, Badge, Breadcrumb, Bubble, Button, Button Group, Calendar, Card, Carousel, Chart, Checkbox, Code Block, Collapsible, Combobox, Command, Context Menu, Dialog, Direction, Drawer, Dropdown Menu, Empty, Field, Hover Card, Input, Input Group, Input OTP, Kbd, Label, Marker, Menubar, Message, Message Scroller, Native Select, Navigation Menu, Pagination, Popover, Progress, Questionnaire, Radio Group, Resizable, Scroll Area, Select, Separator, Sheet, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip, Trace |
-| Material only | App Bar (the bottom one is deprecated), Chip, Circular Progress, Date Picker, FAB, FAB Menu, Icon, Icon Button, List, Meter, Navigation Bar, Navigation Drawer (deprecated), Navigation Item, Navigation Rail, Notification Badge, Number Field, Overflow, Password Field, Rich Tooltip, Scroll Field, Search, Segmented Button (deprecated), Shape, Split Button, Text Field, Time Picker, Toolbar |
+| Material only | App Bar (the bottom one is deprecated), Checkbox Group, Chip, Circular Progress, Date Picker, FAB, FAB Menu, Icon, Icon Button, List, Meter, Navigation Bar, Navigation Drawer (deprecated), Navigation Item, Navigation Rail, Notification Badge, Number Field, Overflow, Password Field, Rich Tooltip, Scroll Field, Search, Segmented Button (deprecated), Shape, Split Button, Text Field, Time Picker, Toolbar |
 
 The chart needs Recharts, so it has [its own import](#charts). So do the [colors for code](#code), which need Shiki.
 
@@ -169,6 +169,7 @@ The chart needs Recharts, so it has [its own import](#charts). So do the [colors
 | Password field | `PasswordField`, a `TextField` with a button that shows the password. It hides it again when the form is sent. Set `autoComplete="new-password"` where people choose a password, so that password managers suggest one. `toggleLabel` translates the name of the button, and `revealed` and `onRevealedChange` control it |
 | Connected text fields | `TextFieldGroup` around up to three `TextField`s, `NumberField`s, `PasswordField`s, `ComboboxInput`s or `SelectTrigger`s |
 | Standard and segmented list | `List` with `variant` `standard` and `segmented`. Place a segmented one on a container such as `bg-surface-container`, or color its items with a class such as `*:bg-surface-container` |
+| Checkboxes about one subject | `CheckboxGroup`, from Base UI, with a `value` for each `Checkbox` in it. `value` or `defaultValue` of the group lists those that are on. For a checkbox that selects all, pass every value as `allValues` and add a `<Checkbox parent />`, which shows a line while only some are on. It can also go around a `List` |
 | Selection list | A `ListItemButton` with `render={<label />}` around a `Checkbox`, `RadioGroupItem` or `Switch`. The whole row is selected when it is on. For the current page, use `aria-current` on the `ListItemButton` |
 | List item with several actions | A `ListItemButton` for the main one, then a `ListItemTrailing` with an `IconButton` |
 | Basic dialog | `Dialog`, or `AlertDialog` when people have to choose before they go on. An `AlertDialogMedia` holds its icon and centers the title |
@@ -412,7 +413,7 @@ function Example({ code }: { code: string }) {
 Base UI provides roles, keyboard support and focus management. Tests run axe on the components. A few things are up to you:
 
 - Icon-only controls need an `aria-label`. TypeScript enforces this for `IconButton`, `SplitButtonTrigger`, `NavigationRailTrigger`, `Fab`, `FabMenuTrigger`, `CircularProgress`, navigation landmarks and search inputs.
-- Name `Checkbox`, `Switch` and `RadioGroupItem` with a `<label>` or an `aria-label`, `Progress` with a `ProgressLabel` or an `aria-label`, and `ScrollField` and `TimePicker` with an `aria-label` or `aria-labelledby`. The time and date pickers take translations of their texts in `labels`.
+- Name `Checkbox`, `Switch` and `RadioGroupItem` with a `<label>` or an `aria-label`, `CheckboxGroup` and `RadioGroup` with an `aria-label` or the `FieldLegend` of a `FieldSet` around them, `Progress` with a `ProgressLabel` or an `aria-label`, and `ScrollField` and `TimePicker` with an `aria-label` or `aria-labelledby`. The time and date pickers take translations of their texts in `labels`.
 - Give every `Dialog`, `AlertDialog`, `Drawer`, `Sheet` and `Popover` a title. A `PopoverContent` without room for one takes an `aria-label`.
 - Name a `Command` with its `label`, and an `InputOTP` with a `FieldLabel` with `htmlFor` or an `aria-label`. For a wrong code, set `aria-invalid` on the `InputOTP`.
 - Name an `InputGroupInput` or `InputGroupTextarea` with a `FieldLabel` with `htmlFor` or an `aria-label`. Screen readers do not read the text in an `InputGroupAddon` along with it, so link text that matters with `aria-describedby`.
