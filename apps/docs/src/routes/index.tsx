@@ -184,6 +184,7 @@ import {
   NativeSelect,
   NativeSelectOptGroup,
   NativeSelectOption,
+  PasswordField,
   Popover,
   PopoverClose,
   PopoverContent,
@@ -2891,6 +2892,12 @@ function TextInputs() {
             type="email"
             defaultValue="ada@"
             error="Enter a complete email address"
+          />
+          <PasswordField
+            variant={variant}
+            label="Password"
+            autoComplete="new-password"
+            description="At least 8 characters"
           />
           <TextField variant={variant} label="Comments" multiline />
           <TextField variant={variant} label="Disabled" disabled defaultValue="Read only" />
