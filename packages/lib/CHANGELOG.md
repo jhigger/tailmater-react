@@ -1,5 +1,12 @@
 # @tailmater/react
 
+## 0.9.0
+
+### Minor Changes
+
+- 0baedfd: Add `Overflow`, `OverflowItem` and `ToolbarOverflow`, which move the actions that do not fit into a menu. They work in app bars, toolbars and button groups. Also adds `MoreVerticalIcon`.
+- 4fcdc95: People can drag the handle of a `Switch`, and it grows while it is pressed.
+
 ## 0.8.0
 
 ### Minor Changes
