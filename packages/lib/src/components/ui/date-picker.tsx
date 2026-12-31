@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 import { useDirection } from "@base-ui/react/direction-provider"
 import { cn } from "cn"
 
@@ -14,6 +13,12 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
+import {
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
 import {
   ArrowDropDownIcon,
   CalendarIcon,
@@ -763,7 +768,7 @@ function DatePickerActions({
   onClear,
   className,
 }: {
-  Close: typeof DialogClose | typeof PopoverPrimitive.Close
+  Close: typeof DialogClose | typeof PopoverClose
   cancelRef?: React.Ref<HTMLButtonElement>
   labels: DatePickerLabels
   isComplete: boolean
@@ -893,7 +898,7 @@ function DockedDatePicker({
             className="py-0"
           />
           <DatePickerActions
-            Close={PopoverPrimitive.Close}
+            Close={PopoverClose}
             cancelRef={cancelRef}
             labels={labels}
             isComplete={Boolean(value)}
@@ -1765,10 +1770,10 @@ function DatePicker({
     if (next) setOpenings(openings + 1)
   }
 
-  const Trigger = isCompact ? DialogTrigger : PopoverPrimitive.Trigger
+  const Trigger = isCompact ? DialogTrigger : PopoverTrigger
 
   return (
-    <PopoverPrimitive.Root
+    <Popover
       open={isOpen && !isCompact}
       onOpenChange={changeOpen}
       modal="trap-focus"
@@ -1821,31 +1826,23 @@ function DatePicker({
           />
         )}
       </Dialog>
-      <PopoverPrimitive.Portal>
-        <PopoverPrimitive.Positioner
-          anchor={fieldRef}
-          align="start"
-          side="bottom"
-          sideOffset={4}
-          className="isolate z-50"
-        >
-          <PopoverPrimitive.Popup
-            ref={popupRef}
-            data-slot="date-picker-content"
-            aria-label={label}
-            initialFocus={() => getInitialFocus(popupRef.current)}
-            className="max-h-(--available-height) w-90 max-w-(--available-width) origin-(--transform-origin) overflow-y-auto rounded-(--corner-large) bg-surface-container-high text-foreground shadow-lg outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 motion-reduce:duration-0"
-          >
-            <DockedDatePicker
-              key={openings}
-              settings={settings}
-              initialValue={value}
-              onConfirm={changeValue}
-            />
-          </PopoverPrimitive.Popup>
-        </PopoverPrimitive.Positioner>
-      </PopoverPrimitive.Portal>
-    </PopoverPrimitive.Root>
+      <PopoverContent
+        ref={popupRef}
+        data-slot="date-picker-content"
+        aria-label={label}
+        anchor={fieldRef}
+        align="start"
+        initialFocus={() => getInitialFocus(popupRef.current)}
+        className="w-90 gap-0 p-0 tracking-normal"
+      >
+        <DockedDatePicker
+          key={openings}
+          settings={settings}
+          initialValue={value}
+          onConfirm={changeValue}
+        />
+      </PopoverContent>
+    </Popover>
   )
 }
 
