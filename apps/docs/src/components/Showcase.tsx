@@ -1,4 +1,4 @@
-import type * as React from "react";
+import * as React from "react";
 import { cn } from "@tailmater/react";
 
 export function Section({
@@ -29,6 +29,25 @@ export function Section({
   );
 }
 
+/**
+ * The page has so many demos that animations out of view, such as skeletons, would take most of
+ * the browser's time. The style that pauses them is in style.css.
+ */
+function usePauseOutOfView() {
+  const ref = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    const demo = ref.current;
+    if (!demo) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => demo.toggleAttribute("data-out-of-view", !entry?.isIntersecting),
+      { rootMargin: "200px" },
+    );
+    observer.observe(demo);
+    return () => observer.disconnect();
+  }, []);
+  return ref;
+}
+
 export function Demo({
   title,
   framed = false,
@@ -40,8 +59,9 @@ export function Demo({
   className?: string;
   children: React.ReactNode;
 }) {
+  const ref = usePauseOutOfView();
   return (
-    <div className="flex max-w-full flex-col gap-3">
+    <div ref={ref} className="flex max-w-full flex-col gap-3">
       <h3 className="text-sm tracking-[0.1px]">{title}</h3>
       <div className={cn(framed && "overflow-hidden rounded-2xl border border-border", className)}>
         {children}

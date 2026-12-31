@@ -77,13 +77,14 @@ function SelectTrigger({
         data-size={size}
         className={cn(
           // `TextFieldGroup` sets the variables of the corners.
-          "group/select-trigger peer relative flex h-14 w-full cursor-default items-center gap-4 rounded-t-[var(--text-field-top,var(--corner-large))] rounded-b-[var(--text-field-bottom,var(--corner-large))] px-4 text-start text-base tracking-[0.03125em] whitespace-nowrap text-foreground outline-ring transition-[background-color] motion-effects-fast select-none state-layer before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:border before:border-transparent focus:outline-2 focus:-outline-offset-2 aria-invalid:outline-destructive data-disabled:pointer-events-none data-placeholder:text-muted-foreground data-popup-open:outline-2 data-popup-open:-outline-offset-2 data-[size=sm]:h-10 data-[size=sm]:gap-2 data-[size=sm]:rounded-(--corner-medium) data-[size=sm]:px-3 data-[size=sm]:text-sm data-[size=sm]:tracking-[0.25px]",
+          "group/select-trigger peer relative flex h-14 w-full cursor-default items-center gap-4 rounded-t-[var(--text-field-top,var(--corner-large))] rounded-b-[var(--text-field-bottom,var(--corner-large))] px-4 text-start text-base tracking-[0.03125em] whitespace-nowrap text-foreground outline-ring transition-[background-color] motion-effects-fast select-none state-layer before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:border before:border-transparent focus-visible:outline-2 focus-visible:-outline-offset-2 aria-invalid:outline-destructive data-disabled:pointer-events-none data-placeholder:text-muted-foreground data-popup-open:outline-2 data-popup-open:-outline-offset-2 data-[size=sm]:h-10 data-[size=sm]:gap-2 data-[size=sm]:rounded-(--corner-medium) data-[size=sm]:px-3 data-[size=sm]:text-sm data-[size=sm]:tracking-[0.25px]",
           variant === "outlined"
             ? "before:border-border aria-invalid:before:border-destructive"
             : "bg-surface-container aria-invalid:bg-destructive-container",
-          // The label rests on the placeholder until the field is active.
+          // The label rests on the placeholder until the field is active. Closing the list returns the
+          // focus, so with a mouse only `focus-visible` lets the label go back.
           hasFloatingLabel &&
-            "pt-6 pb-2 data-placeholder:not-focus:not-data-popup-open:*:data-[slot=select-value]:opacity-0"
+            "pt-6 pb-2 data-placeholder:not-focus-visible:not-data-popup-open:*:data-[slot=select-value]:opacity-0"
         )}
         aria-invalid={error ? true : undefined}
         {...(message && { "aria-describedby": messageId })}
@@ -118,8 +119,9 @@ function SelectTrigger({
         <SelectPrimitive.Label
           data-slot="select-field-label"
           className={cn(
+            // Transforms stay smooth while the page is busy, unlike `top` and `font-size`.
             hasFloatingLabel
-              ? "pointer-events-none absolute end-12 top-4 truncate text-base tracking-[0.03125em] text-muted-foreground transition-[top,font-size,line-height] motion-spatial-fast peer-focus:top-2 peer-focus:text-xs peer-aria-invalid:text-destructive peer-data-popup-open:top-2 peer-data-popup-open:text-xs peer-not-data-placeholder:top-2 peer-not-data-placeholder:text-xs"
+              ? "pointer-events-none absolute end-12 top-4 truncate text-base tracking-[0.03125em] text-muted-foreground origin-top-left transition-[translate,scale] motion-spatial-fast rtl:origin-top-right peer-focus-visible:-translate-y-2.25 peer-focus-visible:scale-75 peer-aria-invalid:text-destructive peer-data-popup-open:-translate-y-2.25 peer-data-popup-open:scale-75 peer-not-data-placeholder:-translate-y-2.25 peer-not-data-placeholder:scale-75"
               : "sr-only",
             leading ? "start-14" : "start-4"
           )}

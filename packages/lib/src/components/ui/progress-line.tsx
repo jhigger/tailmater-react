@@ -5,6 +5,8 @@
 
 const progressTrackClassName = [
   "@container relative flex h-[var(--progress-thickness,4px)] w-full items-center",
+  // Browsers would keep animating it out of view, which slows down the whole page.
+  "[content-visibility:auto]",
   // Marks the end of the track, which has little contrast with the page.
   "not-data-indeterminate:after:absolute not-data-indeterminate:after:end-[calc((var(--progress-thickness,4px)-4px)/2)] not-data-indeterminate:after:size-1 not-data-indeterminate:after:rounded-full not-data-indeterminate:after:bg-primary",
   // High contrast themes remove other background colors, which are all there is to see here.

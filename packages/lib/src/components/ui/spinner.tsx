@@ -56,6 +56,8 @@ function Spinner({
       className={cn(
         // Components with an icon size of their own, such as buttons, make it fit.
         "size-[max(1.5rem,var(--icon-size,3rem))] shrink-0",
+        // Browsers would keep animating it out of view, which slows down the whole page.
+        "[content-visibility:auto]",
         contained
           ? "rounded-full bg-primary-container text-primary-container-foreground forced-colors:bg-[Canvas] forced-colors:text-inherit"
           : "text-primary in-[button,a]:text-inherit forced-colors:text-inherit",
