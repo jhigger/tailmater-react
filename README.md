@@ -255,6 +255,7 @@ const config = { visitors: { label: "Visitors", color: "var(--chart-1)" } };
 - `Button`: `variant="elevated"`, sizes `xl` and `2xl`, and `shape` `round` or `square`
 - `ButtonGroup`: `variant` `standard` or `connected`. The buttons of a `standard` group have space between them, and the ones beside a pressed button make room for it
 - `Card`: `variant` `elevated`, `filled` or `outlined`
+- `CardButton`: a card that is one large button, or a link with `render={<a href="…" />}`. `dragged` lifts it while people drag it. Use `Card` when it holds its own buttons
 - `ChartTooltipContent`: read by screen readers while the arrow keys move through the chart
 - `Checkbox`: an icon for the indeterminate state
 - `ComboboxChip`: `removeLabel`, by default "Remove" and the chip's text
