@@ -4,7 +4,11 @@ import { Toolbar as ToolbarPrimitive } from "@base-ui/react/toolbar"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
+import { DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { MoreVerticalIcon } from "@/components/ui/icon"
+import { IconButton } from "@/components/ui/icon-button"
 import { Input } from "@/components/ui/input"
+import { Overflow, type OverflowProps } from "@/components/ui/overflow"
 
 /*
  * Text buttons and standard toggles have no background of their own, so they take their colors
@@ -115,12 +119,36 @@ function ToolbarSeparator({
   )
 }
 
+/**
+ * Moves the buttons that do not fit into a menu. Fill it with one `OverflowItem` for each button.
+ * It measures the toolbar, so put it directly in there and not in a `ToolbarGroup`.
+ */
+function ToolbarOverflow({ ...props }: OverflowProps) {
+  return (
+    <Overflow
+      trigger={
+        <ToolbarButton
+          render={
+            <DropdownMenuTrigger
+              render={<IconButton aria-label="More options" />}
+            />
+          }
+        >
+          <MoreVerticalIcon />
+        </ToolbarButton>
+      }
+      {...props}
+    />
+  )
+}
+
 export {
   Toolbar,
   ToolbarButton,
   ToolbarGroup,
   ToolbarInput,
   ToolbarLink,
+  ToolbarOverflow,
   ToolbarSeparator,
   toolbarVariants,
 }

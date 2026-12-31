@@ -82,6 +82,9 @@ const MinusIcon = createIcon("M19 13H5v-2h14z")
 const MoreHorizontalIcon = createIcon(
   "M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"
 )
+const MoreVerticalIcon = createIcon(
+  "M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"
+)
 const XIcon = createIcon(
   "M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
 )
@@ -152,6 +155,7 @@ export {
   MenuOpenIcon,
   MinusIcon,
   MoreHorizontalIcon,
+  MoreVerticalIcon,
   OctagonXIcon,
   PencilIcon,
   SearchIcon,

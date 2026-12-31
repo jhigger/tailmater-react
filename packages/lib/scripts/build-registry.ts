@@ -67,6 +67,9 @@ function buildTheme() {
   };
 }
 
+/** Every project has these, and installing one again could give it a version unlike the other. */
+const builtIn = new Set(["react", "react-dom"]);
+
 function readImports(path: string) {
   const source = readFileSync(join(root, path), "utf8");
   return [...source.matchAll(/from "([^"]+)"/g)].map((match) => match[1] as string);
@@ -88,7 +91,7 @@ function buildComponent(file: string) {
   for (const specifier of imports) {
     if (specifier.startsWith("@/components/ui/")) {
       registryDependencies.add(`${namespace}/${basename(specifier)}`);
-    } else if (specifier !== "react") {
+    } else if (!builtIn.has(specifier)) {
       dependencies.add(toPackageName(specifier));
     }
   }
@@ -111,7 +114,7 @@ function buildHighlighter() {
   const hook = "src/hooks/use-highlighted-code.ts";
   const highlighter = "src/lib/highlighter.tsx";
   const packages = [...readImports(hook), ...readImports(highlighter)]
-    .filter((specifier) => specifier !== "react" && !specifier.startsWith("@/"))
+    .filter((specifier) => !builtIn.has(specifier) && !specifier.startsWith("@/"))
     .map(toPackageName);
 
   return {

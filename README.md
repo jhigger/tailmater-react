@@ -118,7 +118,7 @@ For spacing, use Tailwind's own classes. Its scale covers every Material step.
 | Source | Components |
 |--------|------------|
 | shadcn/ui, restyled | Accordion, Alert, Alert Dialog, Aspect Ratio, Attachment, Avatar, Badge, Breadcrumb, Bubble, Button, Button Group, Calendar, Card, Carousel, Chart, Checkbox, Code Block, Collapsible, Combobox, Command, Context Menu, Dialog, Direction, Drawer, Dropdown Menu, Empty, Field, Hover Card, Input, Input Group, Input OTP, Kbd, Label, Marker, Menubar, Message, Message Scroller, Native Select, Pagination, Popover, Progress, Questionnaire, Radio Group, Resizable, Scroll Area, Select, Separator, Sheet, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip, Trace |
-| Material only | App Bar (the bottom one is deprecated), Chip, Circular Progress, Date Picker, FAB, FAB Menu, Icon, Icon Button, List, Navigation Bar, Navigation Drawer (deprecated), Navigation Item, Navigation Rail, Notification Badge, Rich Tooltip, Scroll Field, Search, Segmented Button (deprecated), Shape, Split Button, Text Field, Time Picker, Toolbar |
+| Material only | App Bar (the bottom one is deprecated), Chip, Circular Progress, Date Picker, FAB, FAB Menu, Icon, Icon Button, List, Navigation Bar, Navigation Drawer (deprecated), Navigation Item, Navigation Rail, Notification Badge, Overflow, Rich Tooltip, Scroll Field, Search, Segmented Button (deprecated), Shape, Split Button, Text Field, Time Picker, Toolbar |
 
 The chart needs Recharts, so it has [its own import](#charts). So do the [colors for code](#code), which need Shiki.
 
@@ -144,6 +144,7 @@ The chart needs Recharts, so it has [its own import](#charts). So do the [colors
 | Docked toolbar | `Toolbar`, with `<ToolbarButton render={<IconButton aria-label="…" />}>` for each button. Place it with classes such as `fixed inset-x-0 bottom-0` |
 | Floating toolbar | `<Toolbar variant="floating">`, 16px from the edge of the window, or 24px with `orientation="vertical"`. A `Fab` goes next to it, 8px away |
 | App bar | `TopAppBar` with an `IconButton`, a `TopAppBarTitle` and `TopAppBarActions`. `variant` is `small`, `medium-flexible` or `large-flexible`, and `align="center"` centers the title. `TopAppBarHeading` holds a title and a `TopAppBarSubtitle` |
+| Overflow menu | `Overflow` in `TopAppBarActions` or a `ButtonGroup`, and `ToolbarOverflow` in a `Toolbar`. Fill it with an `OverflowItem` for each action, whose `menuItem` takes its place in a menu when it does not fit. `maxItems` limits the visible ones, and `trigger` replaces the button of the menu. Put it directly in those components, in a parent that has a size of its own. A long title keeps its space before the actions do |
 | App bar on scroll | `<TopAppBar scrolled={useScrolled()}>`. Pass `useScrolled` a ref when an element scrolls instead of the page |
 | Search app bar | `<TopAppBar variant="search">`, with a `SearchBar` or `SearchAutocomplete` in a `TopAppBarSearch` |
 | Center-aligned, medium and large app bar | `align="center"`, `medium-flexible` and `large-flexible`. The old variants still work but are deprecated, following Material |
