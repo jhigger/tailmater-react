@@ -119,7 +119,7 @@ For spacing, use Tailwind's own classes. Its scale covers every Material step.
 
 | Source | Components |
 |--------|------------|
-| shadcn/ui, restyled | Accordion, Alert, Alert Dialog, Avatar, Badge, Breadcrumb, Button, Button Group, Calendar, Card, Carousel, Chart, Checkbox, Combobox, Command, Context Menu, Dialog, Drawer, Dropdown Menu, Field, Input, Input OTP, Label, Menubar, Pagination, Popover, Progress, Radio Group, Select, Separator, Sheet, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
+| shadcn/ui, restyled | Accordion, Alert, Alert Dialog, Avatar, Badge, Breadcrumb, Button, Button Group, Calendar, Card, Carousel, Chart, Checkbox, Combobox, Command, Context Menu, Dialog, Drawer, Dropdown Menu, Field, Input, Input Group, Input OTP, Label, Menubar, Pagination, Popover, Progress, Radio Group, Select, Separator, Sheet, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
 | Material only | App Bar (the bottom one is deprecated), Chip, Circular Progress, Date Picker, FAB, FAB Menu, Icon, Icon Button, List, Navigation Bar, Navigation Drawer (deprecated), Navigation Item, Navigation Rail, Notification Badge, Rich Tooltip, Scroll Field, Search, Segmented Button (deprecated), Shape, Split Button, Text Field, Time Picker, Toolbar |
 
 The chart needs Recharts, so it has [its own import](#charts).
@@ -163,6 +163,7 @@ The chart needs Recharts, so it has [its own import](#charts).
 | Bottom sheet | `Drawer`, with `modal={false}` and `disablePointerDismissal` for a standard one. `showSwipeHandle` adds the drag handle |
 | Modal side sheet | `Sheet`. `detached` on the `SheetContent` keeps it 16px away from the edges |
 | Standard side sheet | `<Sheet variant="standard">`, with the `SheetContent` in a flex row next to the content, which gets narrower. `divider` adds a line between them, and `className` sets the width, up to 400px. Material prefers a modal one in compact windows, for which you can change `variant` with the width of the window. The parts stay the same, but the content of the sheet starts over |
+| Text field with a prefix or suffix | `InputGroup` with a `FieldLabel`. It also holds several buttons, or a row of them above or below the text. For one icon or icon button, `TextField` has `leading` and `trailing`, and a floating label |
 | Connected text fields | `TextFieldGroup` around up to three `TextField`s, `ComboboxInput`s or `SelectTrigger`s |
 | Standard and segmented list | `List` with `variant` `standard` and `segmented`. Place a segmented one on a container such as `bg-surface-container`, or color its items with a class such as `*:bg-surface-container` |
 | Selection list | A `ListItemButton` with `render={<label />}` around a `Checkbox`, `RadioGroupItem` or `Switch`. The whole row is selected when it is on. For the current page, use `aria-current` on the `ListItemButton` |
@@ -267,6 +268,7 @@ const config = { visitors: { label: "Visitors", color: "var(--chart-1)" } };
 - `DialogHeaderAction`: a text button in the bar of a full-screen dialog, like "Save". It replaces the `DialogFooter` there, and larger windows show only the footer, so put the action in both
 - `Drawer`: the handle can be selected as well as dragged. It goes to the next of the `snapPoints`, then closes the drawer
 - `DropdownMenuContent`: `grouped`, for a gap between groups instead of separators, and `color` `standard` or `vibrant`. Submenus take the color of the menu they are in
+- `InputGroupButton`: `size="icon"`, the size of the icon buttons in a `TextField`
 - `PaginationLink`: a real link instead of one with the role of a button, and `render` for the links of a router. To disable one, leave out the `href` and set `aria-disabled`
 - `PopoverClose`: closes the `Popover` it is in
 - `PopoverContent`: `anchor`, an element other than the trigger to open next to
@@ -289,6 +291,7 @@ Base UI provides roles, keyboard support and focus management. Tests run axe on 
 - Name `Checkbox`, `Switch` and `RadioGroupItem` with a `<label>` or an `aria-label`, `Progress` with a `ProgressLabel` or an `aria-label`, and `ScrollField` and `TimePicker` with an `aria-label` or `aria-labelledby`. The time and date pickers take translations of their texts in `labels`.
 - Give every `Dialog`, `AlertDialog`, `Drawer`, `Sheet` and `Popover` a title. A `PopoverContent` without room for one takes an `aria-label`.
 - Name a `Command` with its `label`, and an `InputOTP` with a `FieldLabel` with `htmlFor` or an `aria-label`. For a wrong code, set `aria-invalid` on the `InputOTP`.
+- Name an `InputGroupInput` or `InputGroupTextarea` with a `FieldLabel` with `htmlFor` or an `aria-label`. Screen readers do not read the text in an `InputGroupAddon` along with it, so link text that matters with `aria-describedby`.
 - Name a `SelectTrigger` with its `label`, a `FieldLabel` with `htmlFor` or an `aria-label`, and a `Menubar` with an `aria-label`.
 - An `Alert` that appears interrupts screen readers. When it can wait, add `role="status"`.
 - While `Skeleton`s stand in for content, set `aria-busy` on the element around them.
