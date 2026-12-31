@@ -110,7 +110,7 @@ function SelectTrigger({
           <OctagonXIcon className="hidden size-6 text-destructive group-aria-invalid/select-trigger:block" />
           <SelectPrimitive.Icon
             render={
-              <ArrowDropDownIcon className="pointer-events-none size-6 shrink-0 text-muted-foreground transition-transform motion-spatial-fast group-data-popup-open/select-trigger:rotate-180 motion-reduce:transition-none" />
+              <ArrowDropDownIcon className="pointer-events-none size-6 shrink-0 text-muted-foreground transition-[rotate] motion-effects-fast group-data-popup-open/select-trigger:rotate-180 motion-reduce:transition-none" />
             }
           />
         </span>

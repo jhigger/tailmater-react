@@ -83,7 +83,7 @@ function NavigationMenuTrigger({
       {...props}
     >
       {children}
-      <ChevronDownIcon className="size-4.5 transition-[rotate] motion-spatial-fast group-data-popup-open/navigation-menu-trigger:rotate-180" />
+      <ChevronDownIcon className="size-4.5 transition-[rotate] motion-effects-fast group-data-popup-open/navigation-menu-trigger:rotate-180 motion-reduce:transition-none" />
     </NavigationMenuPrimitive.Trigger>
   )
 }
