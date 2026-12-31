@@ -1,5 +1,11 @@
 # @tailmater/react
 
+## 0.10.2
+
+### Patch Changes
+
+- eecdd04: Open the list of `Select` at the same time as its label moves up
+
 ## 0.10.1
 
 ### Patch Changes
