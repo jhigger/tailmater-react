@@ -196,6 +196,8 @@ import {
   RichTooltipDescription,
   RichTooltipTitle,
   RichTooltipTrigger,
+  ScrollArea,
+  ScrollBar,
   ScrollField,
   SearchAutocomplete,
   SearchAutocompleteBar,
@@ -217,6 +219,7 @@ import {
   SelectValue,
   Separator,
   Shape,
+  shapeNames,
   Sheet,
   SheetContent,
   SheetClose,
@@ -1282,6 +1285,29 @@ function Containment() {
               </ResizablePanel>
             </ResizablePanelGroup>
           </div>
+        </Demo>
+
+        <Demo title="Scroll area" className="flex w-[720px] max-w-full flex-wrap gap-6">
+          <ScrollArea
+            aria-label="Albums"
+            className="h-60 min-w-72 flex-1 rounded-(--corner-large) border border-border"
+          >
+            <ul className="p-4">
+              {Array.from({ length: 20 }, (_, index) => (
+                <li key={index} className="border-b border-border py-3 last:border-0">
+                  Album {index + 1}
+                </li>
+              ))}
+            </ul>
+          </ScrollArea>
+          <ScrollArea aria-label="Shapes" className="h-fit min-w-72 flex-1">
+            <div className="flex w-max gap-4 pb-5">
+              {shapeNames.slice(0, 12).map((name) => (
+                <Shape key={name} shape={name} className="size-28" />
+              ))}
+            </div>
+            <ScrollBar orientation="horizontal" />
+          </ScrollArea>
         </Demo>
 
         <Demo title="Sheets" className="flex flex-wrap gap-4">
