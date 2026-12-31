@@ -1,5 +1,23 @@
 # @tailmater/react
 
+## 0.10.0
+
+### Minor Changes
+
+- 0e40863: Add `NumberField`, a `TextField` for amounts with buttons that lower and raise them. Also adds `PlusIcon`, and a `control` prop for `TextField`.
+- 2a6ffe4: Add `NavigationMenu` from shadcn/ui, for the links at the top of a website.
+- a9cba6d: Add `PasswordField`, a `TextField` with a button that shows the password. Also adds `EyeIcon` and `EyeOffIcon`.
+- e7f6778: Add `CheckboxGroup`, for checkboxes that share a value, with an optional one that selects all of them.
+- 7038771: Add SwipeToDismiss, for list items that people swipe sideways to delete them or do something else. ListItem takes `render`
+- 811f004: Add `Meter`, for a known amount such as used storage.
+
+### Patch Changes
+
+- 811f004: Show the line of a `Progress` in high contrast themes.
+- e7f6778: Show an indeterminate `Checkbox` with `aria-invalid` in the error color.
+- 811f004: In right-to-left layouts, put `ProgressValue` at the end of its line and indent the list of a `FieldError` on the right side.
+- 829a0ff: Keep components and what is selected in them visible in high contrast themes, which remove background colors and shadows
+
 ## 0.9.0
 
 ### Minor Changes
