@@ -182,12 +182,54 @@ function CommandEmpty({
   )
 }
 
+/*
+ * cmdk scrolls to the selected item, and to the heading above it, also when nobody uses the
+ * list. The first item is selected from the start, so a page with a list would jump to it.
+ */
+function keepPageStill(element: HTMLElement) {
+  element.scrollIntoView = (options) => {
+    const root = element.closest("[cmdk-root]")
+    if (root?.contains(document.activeElement)) {
+      HTMLElement.prototype.scrollIntoView.call(element, options)
+      return
+    }
+    const list = element.closest("[cmdk-list]")
+    if (!list) return
+    const { top, bottom } = element.getBoundingClientRect()
+    const view = list.getBoundingClientRect()
+    if (top < view.top) list.scrollTop -= view.top - top
+    else if (bottom > view.bottom) list.scrollTop += bottom - view.bottom
+  }
+}
+
+function assignRef<T>(ref: React.Ref<T> | undefined, node: T | null) {
+  if (typeof ref === "function") return ref(node)
+  if (ref) ref.current = node
+}
+
+/** Adds `keepPageStill` to an item, or to the heading of a group. */
+function useStillRef(ref: React.Ref<HTMLDivElement> | undefined) {
+  return React.useCallback(
+    (node: HTMLDivElement | null) => {
+      const target = node?.hasAttribute("cmdk-group")
+        ? node.querySelector<HTMLElement>("[cmdk-group-heading]")
+        : node
+      if (target) keepPageStill(target)
+
+      return assignRef(ref, node)
+    },
+    [ref]
+  )
+}
+
 function CommandGroup({
   className,
+  ref,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Group>) {
   return (
     <CommandPrimitive.Group
+      ref={useStillRef(ref)}
       data-slot="command-group"
       className={cn(
         "overflow-hidden text-foreground **:[[cmdk-group-heading]]:flex **:[[cmdk-group-heading]]:min-h-8 **:[[cmdk-group-heading]]:items-center **:[[cmdk-group-heading]]:px-4 **:[[cmdk-group-heading]]:pt-1 **:[[cmdk-group-heading]]:type-label-medium **:[[cmdk-group-heading]]:text-muted-foreground",
@@ -229,6 +271,7 @@ function CommandItem({
   className,
   children,
   value,
+  ref,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Item>) {
   const hasIcon = React.Children.toArray(children).some(
@@ -237,6 +280,7 @@ function CommandItem({
 
   return (
     <CommandPrimitive.Item
+      ref={useStillRef(ref)}
       data-slot="command-item"
       // Otherwise "mail" would find an item with that icon, whatever it is called.
       value={value ?? ((hasIcon && getItemText(children)) || undefined)}
