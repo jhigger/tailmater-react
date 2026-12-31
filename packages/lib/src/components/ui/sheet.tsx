@@ -243,7 +243,7 @@ function StandardSheetContent({
         className: cn(
           "sticky top-0 flex max-h-dvh w-90 max-w-100 shrink-0 flex-col gap-4 overflow-x-hidden overflow-y-auto bg-background text-sm text-foreground outline-none has-[>[data-slot=sheet-close]]:*:data-[slot=sheet-header]:pe-12",
           detached &&
-            "top-4 m-4 max-h-[calc(100dvh-2rem)] rounded-(--corner-large)",
+            "top-4 max-h-[calc(100dvh-2rem)] rounded-(--corner-large)",
           divider &&
             cn(
               "border-border",
@@ -279,7 +279,8 @@ function StandardSheetContent({
           side === "left" && "justify-end"
         )}
       >
-        {content}
+        {/* The space is not a margin, because Base UI would miss the end of it in the width. */}
+        <div className={cn("flex shrink-0", detached && "p-4")}>{content}</div>
       </CollapsiblePrimitive.Panel>
     </CollapsiblePrimitive.Root>
   )
