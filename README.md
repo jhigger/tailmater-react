@@ -118,7 +118,7 @@ For spacing, use Tailwind's own classes. Its scale covers every Material step.
 | Source | Components |
 |--------|------------|
 | shadcn/ui, restyled | Accordion, Alert, Alert Dialog, Aspect Ratio, Attachment, Avatar, Badge, Breadcrumb, Bubble, Button, Button Group, Calendar, Card, Carousel, Chart, Checkbox, Code Block, Collapsible, Combobox, Command, Context Menu, Dialog, Direction, Drawer, Dropdown Menu, Empty, Field, Hover Card, Input, Input Group, Input OTP, Kbd, Label, Marker, Menubar, Message, Message Scroller, Native Select, Navigation Menu, Pagination, Popover, Progress, Questionnaire, Radio Group, Resizable, Scroll Area, Select, Separator, Sheet, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip, Trace |
-| Material only | App Bar (the bottom one is deprecated), Chip, Circular Progress, Date Picker, FAB, FAB Menu, Icon, Icon Button, List, Navigation Bar, Navigation Drawer (deprecated), Navigation Item, Navigation Rail, Notification Badge, Number Field, Overflow, Password Field, Rich Tooltip, Scroll Field, Search, Segmented Button (deprecated), Shape, Split Button, Text Field, Time Picker, Toolbar |
+| Material only | App Bar (the bottom one is deprecated), Chip, Circular Progress, Date Picker, FAB, FAB Menu, Icon, Icon Button, List, Meter, Navigation Bar, Navigation Drawer (deprecated), Navigation Item, Navigation Rail, Notification Badge, Number Field, Overflow, Password Field, Rich Tooltip, Scroll Field, Search, Segmented Button (deprecated), Shape, Split Button, Text Field, Time Picker, Toolbar |
 
 The chart needs Recharts, so it has [its own import](#charts). So do the [colors for code](#code), which need Shiki.
 
@@ -179,6 +179,7 @@ The chart needs Recharts, so it has [its own import](#charts). So do the [colors
 | Text field with a dropdown menu | `Select` with a `SelectTrigger`, or `Combobox` with a `ComboboxInput` when people can type to filter the options |
 | Loading indicator | `Spinner`, with `contained` over other content. It is for waits of up to about 5 seconds and replaces most uses of a `CircularProgress` without a `value`. It is 48px, or the size of the icons in a button. For another size, add a class such as `size-24`, from 24px to 240px |
 | Progress indicators | `Progress` and `CircularProgress`, for waits of more than about 5 seconds. `shape="wavy"` gives them a moving wave, which flattens near the start and the end. `thickness` is 4 by default, and 8 is Material's example of a thick one. Leave out the `value` of a `CircularProgress`, or pass `null` to both, while the progress is unknown |
+| Used storage, battery level | `Meter`, from Base UI, for an amount that is known and not a task under way. It looks like `Progress`, with a `MeterLabel` and `MeterValue`, but screen readers announce a measurement. `format` sets the unit. `variant="destructive"` is for an amount that needs attention, which the text should say too |
 | Shape library | `Shape` with a `shape` such as `cookie-9` or `heart`, for images and decoration. See [Shapes](#shapes) |
 | Snackbar | `Toaster` and `toast.add()` |
 | Plain tooltip | `Tooltip` |
