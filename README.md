@@ -118,7 +118,7 @@ For spacing, use Tailwind's own classes. Its scale covers every Material step.
 | Source | Components |
 |--------|------------|
 | shadcn/ui, restyled | Accordion, Alert, Alert Dialog, Aspect Ratio, Attachment, Avatar, Badge, Breadcrumb, Bubble, Button, Button Group, Calendar, Card, Carousel, Chart, Checkbox, Code Block, Collapsible, Combobox, Command, Context Menu, Dialog, Direction, Drawer, Dropdown Menu, Empty, Field, Hover Card, Input, Input Group, Input OTP, Kbd, Label, Marker, Menubar, Message, Message Scroller, Native Select, Navigation Menu, Pagination, Popover, Progress, Questionnaire, Radio Group, Resizable, Scroll Area, Select, Separator, Sheet, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip, Trace |
-| Material only | App Bar (the bottom one is deprecated), Checkbox Group, Chip, Circular Progress, Date Picker, FAB, FAB Menu, Icon, Icon Button, List, Meter, Navigation Bar, Navigation Drawer (deprecated), Navigation Item, Navigation Rail, Notification Badge, Number Field, Overflow, Password Field, Rich Tooltip, Scroll Field, Search, Segmented Button (deprecated), Shape, Split Button, Text Field, Time Picker, Toolbar |
+| Material only | App Bar (the bottom one is deprecated), Checkbox Group, Chip, Circular Progress, Date Picker, FAB, FAB Menu, Icon, Icon Button, List, Meter, Navigation Bar, Navigation Drawer (deprecated), Navigation Item, Navigation Rail, Notification Badge, Number Field, Overflow, Password Field, Rich Tooltip, Scroll Field, Search, Segmented Button (deprecated), Shape, Split Button, Swipe to Dismiss, Text Field, Time Picker, Toolbar |
 
 The chart needs Recharts, so it has [its own import](#charts). So do the [colors for code](#code), which need Shiki.
 
@@ -172,6 +172,7 @@ The chart needs Recharts, so it has [its own import](#charts). So do the [colors
 | Checkboxes about one subject | `CheckboxGroup`, from Base UI, with a `value` for each `Checkbox` in it. `value` or `defaultValue` of the group lists those that are on. For a checkbox that selects all, pass every value as `allValues` and add a `<Checkbox parent />`, which shows a line while only some are on. It can also go around a `List` |
 | Selection list | A `ListItemButton` with `render={<label />}` around a `Checkbox`, `RadioGroupItem` or `Switch`. The whole row is selected when it is on. For the current page, use `aria-current` on the `ListItemButton` |
 | List item with several actions | A `ListItemButton` for the main one, then a `ListItemTrailing` with an `IconButton` |
+| Swipe to dismiss | A `SwipeToDismiss` around a `<ListItem render={<div />}>`, with a `SwipeToDismissAction` for the `start`, the `end` or both. `onSwipe` gets the side, and is where you remove the item. An action with `keepsItem`, like "Mark as read", slides the item back. `variant="destructive"` is red, and a class such as `bg-tertiary text-tertiary-foreground` gives another color |
 | Basic dialog | `Dialog`, or `AlertDialog` when people have to choose before they go on. An `AlertDialogMedia` holds its icon and centers the title |
 | Vertical menu | `DropdownMenu`. `<DropdownMenuContent grouped>` puts a gap between its groups, and `color="vibrant"` makes it stand out |
 | Search bar | `SearchBar` with a `SearchInput`, or a `SearchAutocomplete` when it has suggestions. It is 24px narrower than its container and fills it on focus, so leave 12px around it on phones |
@@ -423,6 +424,7 @@ A few things are up to you:
 - Name an `InputGroupInput` or `InputGroupTextarea` with a `FieldLabel` with `htmlFor` or an `aria-label`. Screen readers do not read the text in an `InputGroupAddon` along with it, so link text that matters with `aria-describedby`.
 - Give every `ResizableHandle` an `aria-label` that says what it resizes, like "Width of the messages". People can move it with the arrow keys.
 - A `HoverCard` does not open on touch screens, and screen readers do not know about it. Only show what the page behind its link also has. For an explanation, use a `RichTooltip`.
+- People cannot swipe a `SwipeToDismiss` with a keyboard or screen reader, so offer the same actions in a button or menu in the item. When the item with the focus is removed, the focus moves to the next one. After the last one, move it yourself.
 - Name a `NativeSelect` with a `FieldLabel` with `htmlFor` or an `aria-label`.
 - Name a `ScrollArea` with an `aria-label` or `aria-labelledby`. People can focus it to scroll with the keyboard.
 - Name a `SelectTrigger` with its `label`, a `FieldLabel` with `htmlFor` or an `aria-label`, and a `Menubar` with an `aria-label`.

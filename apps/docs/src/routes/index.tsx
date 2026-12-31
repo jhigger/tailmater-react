@@ -297,6 +297,7 @@ import { CodeDemos } from "../components/CodeDemos";
 import { NavigationMenuDemo } from "../components/NavigationMenuDemo";
 import { OverflowDemo } from "../components/OverflowDemo";
 import { QuestionnaireDemo } from "../components/QuestionnaireDemo";
+import { SwipeDemo } from "../components/SwipeDemo";
 import { Demo, Section } from "../components/Showcase";
 
 const images = `${import.meta.env.BASE_URL}src/img`;
@@ -1314,6 +1315,8 @@ function Containment() {
           ))}
         </List>
       </Demo>
+
+      <SwipeDemo />
 
       <div className="flex max-w-full flex-col gap-8">
         <Demo title="Accordion" className="w-[360px] max-w-full">
