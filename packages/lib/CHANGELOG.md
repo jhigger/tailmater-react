@@ -1,5 +1,11 @@
 # @tailmater/react
 
+## 0.10.3
+
+### Patch Changes
+
+- 67789f9: Turn the arrows of `Select`, `Combobox` and `NavigationMenu` faster, without swinging past their end
+
 ## 0.10.2
 
 ### Patch Changes
