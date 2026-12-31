@@ -174,7 +174,8 @@ function SelectContent({
           data-slot="select-content"
           data-align-trigger={alignItemWithTrigger}
           className={cn(
-            "relative isolate z-50 flex max-h-(--available-height) w-max max-w-[min(max(17.5rem,var(--anchor-width)),var(--available-width))] min-w-[max(7rem,var(--anchor-width))] origin-(--transform-origin) flex-col overflow-hidden rounded-(--corner-large) bg-surface-container-low text-popover-foreground shadow-md forced-colors:edge transition-[scale,opacity] outline-none motion-spatial-fast data-ending-style:scale-80 data-ending-style:opacity-0 data-ending-style:motion-effects-fast data-starting-style:scale-80 data-starting-style:opacity-0 motion-reduce:data-ending-style:scale-100 motion-reduce:data-starting-style:scale-100",
+            // A transition would only start a few frames after the one of the label.
+            "relative isolate z-50 flex max-h-(--available-height) w-max max-w-[min(max(17.5rem,var(--anchor-width)),var(--available-width))] min-w-[max(7rem,var(--anchor-width))] origin-(--transform-origin) flex-col overflow-hidden rounded-(--corner-large) bg-surface-container-low text-popover-foreground shadow-md forced-colors:edge transition-[scale,opacity] outline-none motion-spatial-fast data-ending-style:scale-80 data-ending-style:opacity-0 data-ending-style:motion-effects-fast data-open:animate-in data-open:fade-in-0 data-open:zoom-in-80 motion-reduce:data-ending-style:scale-100",
             className
           )}
           {...props}
