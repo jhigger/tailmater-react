@@ -288,6 +288,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ChartDemos } from "../components/ChartDemos";
 import { ChatDemos } from "../components/ChatDemos";
 import { CodeDemos } from "../components/CodeDemos";
+import { OverflowDemo } from "../components/OverflowDemo";
 import { QuestionnaireDemo } from "../components/QuestionnaireDemo";
 import { Demo, Section } from "../components/Showcase";
 
@@ -1719,6 +1720,8 @@ function Navigation() {
           </ToolbarButton>
         </Toolbar>
       </Demo>
+
+      <OverflowDemo />
 
       <Demo title="Navigation bar" className="flex w-[640px] max-w-full flex-col gap-6">
         {["w-[412px] max-w-full", "w-full"].map((width) => (
