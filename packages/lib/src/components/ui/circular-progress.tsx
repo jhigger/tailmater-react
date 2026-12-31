@@ -97,7 +97,12 @@ function CircularProgress({
       value={value}
       min={min}
       max={max}
-      className={cn("inline-block size-(--circular-progress-size)", className)}
+      className={cn(
+        "inline-block size-(--circular-progress-size)",
+        // Browsers would keep animating it out of view, which slows down the whole page.
+        "[content-visibility:auto]",
+        className
+      )}
       style={(state) =>
         ({
           "--circular-progress-size": `${size}px`,
