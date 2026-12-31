@@ -108,6 +108,52 @@ describe("ScrollField", () => {
     expect(selected()).toBe("0");
   });
 
+  it("follows a dragged mouse, and selects nothing else when it is released", () => {
+    render(<ScrollField aria-label="Rounds" max={9} defaultValue={2} />);
+    const list = screen.getByRole("listbox");
+    // jsdom has no sizes and can't capture the pointer.
+    vi.spyOn(list, "clientHeight", "get").mockReturnValue(120);
+    list.setPointerCapture = vi.fn();
+    const mouse = { pointerType: "mouse", button: 0, buttons: 1 };
+    const drag = (from: number, to: number) => {
+      fireEvent.pointerDown(list, { ...mouse, clientY: from });
+      // A fast mouse has already left the list.
+      fireEvent.pointerMove(document.body, { ...mouse, clientY: to });
+      fireEvent.scroll(list);
+    };
+
+    drag(500, 500 - 2 * 52 - 10);
+    expect(list.hasAttribute("data-dragging")).toBe(true);
+    expect(selected()).toBe("4");
+    fireEvent.lostPointerCapture(list);
+    fireEvent.click(screen.getByRole("option", { name: "7" }));
+    expect(list.hasAttribute("data-dragging")).toBe(false);
+    expect(selected()).toBe("4");
+
+    // The next click counts again, also when the mouse moves a little.
+    fireEvent.pointerDown(list, { ...mouse, clientY: 500 });
+    fireEvent.pointerMove(list, { ...mouse, clientY: 498 });
+    fireEvent.click(screen.getByRole("option", { name: "7" }));
+    expect(selected()).toBe("7");
+  });
+
+  it("can't be dragged with another button, by touch or while it is disabled", () => {
+    const { rerender } = render(<ScrollField aria-label="Rounds" max={9} />);
+    const list = screen.getByRole("listbox");
+    const capture = vi.fn();
+    list.setPointerCapture = capture;
+    const drag = (init: object) => {
+      fireEvent.pointerDown(list, { ...init, clientY: 500 });
+      fireEvent.pointerMove(list, { ...init, clientY: 300 });
+    };
+    drag({ pointerType: "mouse", button: 2, buttons: 2 });
+    drag({ pointerType: "touch", button: 0, buttons: 1 });
+    rerender(<ScrollField aria-label="Rounds" max={9} disabled />);
+    drag({ pointerType: "mouse", button: 0, buttons: 1 });
+    expect(capture).not.toHaveBeenCalled();
+    expect(list.scrollTop).toBe(0);
+  });
+
   it("takes typed values in input mode", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
