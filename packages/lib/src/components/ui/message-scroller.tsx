@@ -27,7 +27,9 @@ function MessageScroller({
     <MessageScrollerPrimitive.Root
       data-slot="message-scroller"
       className={cn(
-        "group/message-scroller relative flex size-full min-h-0 flex-col overflow-hidden",
+        // Messages change their height when they come into view. Chrome would scroll the page by the
+        // difference, which looks like jumping back while scrolling up.
+        "group/message-scroller relative flex size-full min-h-0 flex-col overflow-hidden [overflow-anchor:none]",
         className
       )}
       {...props}
