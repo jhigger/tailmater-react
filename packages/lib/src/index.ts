@@ -74,6 +74,7 @@ export * from "@/components/ui/skeleton";
 export * from "@/components/ui/slider";
 export * from "@/components/ui/spinner";
 export * from "@/components/ui/split-button";
+export * from "@/components/ui/swipe-to-dismiss";
 export * from "@/components/ui/switch";
 export * from "@/components/ui/table";
 export * from "@/components/ui/tabs";

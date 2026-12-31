@@ -47,25 +47,37 @@ function List({
  *
  * An item is selected when its `ListItemButton` has `aria-current` or `aria-pressed`, or when a
  * checkbox, radio button or switch in it is on.
+ *
+ * In a `SwipeToDismiss`, which is the item of the list, use `render={<div />}`.
  */
-function ListItem({ className, ...props }: React.ComponentProps<"li">) {
-  return (
-    <li
-      data-slot="list-item"
-      className={cn(
-        rowClassName,
-        // A state sets all corners through one variable, which wins over the item's own corners.
-        "rounded-t-[var(--list-item-corner,var(--list-item-top,var(--corner-extra-small)))] rounded-b-[var(--list-item-corner,var(--list-item-bottom,var(--corner-extra-small)))] transition-[border-radius,background-color] motion-spatial-fast",
-        "group-data-[variant=segmented]/list:bg-background group-data-[variant=segmented]/list:first:[--list-item-top:var(--corner-large)] group-data-[variant=segmented]/list:last:[--list-item-bottom:var(--corner-large)]",
-        "has-[>[data-slot=list-item-button]]:gap-0 has-[>[data-slot=list-item-button]]:p-0 [&>[data-slot=list-item-button]~[data-slot=list-item-trailing]]:pe-1.5",
-        // `:where` keeps hover weaker than the states below.
-        "has-[>:where([data-slot=list-item-button]:hover:not(:disabled))]:[--list-item-corner:var(--corner-medium)] has-[>[data-slot=list-item-button]:is(:active:not(:disabled),:focus-visible)]:[--list-item-corner:var(--corner-large)]",
-        selectedClassName,
-        className
-      )}
-      {...props}
-    />
-  )
+function ListItem({
+  className,
+  render,
+  ...props
+}: useRender.ComponentProps<"li">) {
+  return useRender({
+    defaultTagName: "li",
+    render,
+    props: mergeProps<"li">(
+      {
+        className: cn(
+          rowClassName,
+          // A state sets all corners through one variable, which wins over the item's own corners.
+          "rounded-t-[var(--list-item-corner,var(--list-item-top,var(--corner-extra-small)))] rounded-b-[var(--list-item-corner,var(--list-item-bottom,var(--corner-extra-small)))] transition-[border-radius,background-color] motion-spatial-fast",
+          "group-data-[variant=segmented]/list:bg-background",
+          // Not in a `SwipeToDismiss`, which is the item of the list then.
+          "group-data-[variant=segmented]/list:[li]:first:[--list-item-top:var(--corner-large)] group-data-[variant=segmented]/list:[li]:last:[--list-item-bottom:var(--corner-large)]",
+          "has-[>[data-slot=list-item-button]]:gap-0 has-[>[data-slot=list-item-button]]:p-0 [&>[data-slot=list-item-button]~[data-slot=list-item-trailing]]:pe-1.5",
+          // `:where` keeps hover weaker than the states below.
+          "has-[>:where([data-slot=list-item-button]:hover:not(:disabled))]:[--list-item-corner:var(--corner-medium)] has-[>[data-slot=list-item-button]:is(:active:not(:disabled),:focus-visible)]:[--list-item-corner:var(--corner-large)]",
+          selectedClassName,
+          className
+        ),
+      },
+      props
+    ),
+    state: { slot: "list-item" },
+  })
 }
 
 /** Fills the row. Use `render={<a href="…" />}` for a link, or `<label />` around a checkbox. */

@@ -587,6 +587,13 @@
   }
 }
 
+/* How far a `SwipeToDismiss` is from its place. Browsers only animate variables with a known type. */
+@property --swipe-offset {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
 /*
  * High contrast themes remove background colors and shadows. Use these with `forced-colors:`, to
  * show what is lost with them. `edge` is the edge of a surface; on something that can take the
