@@ -161,7 +161,8 @@ The chart needs Recharts, so it has [its own import](#charts).
 | Split button | `SplitButton` with a `SplitButtonAction` and, in a `DropdownMenu`, a `SplitButtonTrigger`. It takes the `variant` and `size` of `Button` |
 | Segmented button | A connected button group. `SegmentedButton` still works but is deprecated, following Material |
 | Bottom sheet | `Drawer`, with `modal={false}` and `disablePointerDismissal` for a standard one. `showSwipeHandle` adds the drag handle |
-| Side sheet | `Sheet` |
+| Modal side sheet | `Sheet`. `detached` on the `SheetContent` keeps it 16px away from the edges |
+| Standard side sheet | `<Sheet variant="standard">`, with the `SheetContent` in a flex row next to the content, which gets narrower. `divider` adds a line between them, and `className` sets the width, up to 400px. Material prefers a modal one in compact windows, for which you can change `variant` with the width of the window. The parts stay the same, but the content of the sheet starts over |
 | Connected text fields | `TextFieldGroup` around up to three `TextField`s, `ComboboxInput`s or `SelectTrigger`s |
 | Standard and segmented list | `List` with `variant` `standard` and `segmented`. Place a segmented one on a container such as `bg-surface-container`, or color its items with a class such as `*:bg-surface-container` |
 | Selection list | A `ListItemButton` with `render={<label />}` around a `Checkbox`, `RadioGroupItem` or `Switch`. The whole row is selected when it is on. For the current page, use `aria-current` on the `ListItemButton` |

@@ -31,7 +31,14 @@ import {
   DropdownMenuTrigger,
 } from "./dropdown-menu";
 import { IconButton } from "./icon-button";
-import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "./sheet";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+  SheetTrigger,
+} from "./sheet";
 import { SplitButton, SplitButtonAction, SplitButtonTrigger } from "./split-button";
 import { Toaster, toast } from "./toast";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip";
@@ -82,6 +89,68 @@ describe("Sheet", () => {
     const sheet = await screen.findByRole("dialog", { name: "Filters" });
     await expectAccessible(sheet);
     await user.click(screen.getByRole("button", { name: "Close" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+});
+
+describe("Standard sheet", () => {
+  function Example(props: { defaultOpen?: boolean; onOpenChange?: (open: boolean) => void }) {
+    return (
+      <Sheet variant="standard" {...props}>
+        <SheetTrigger>Filters</SheetTrigger>
+        <button>Photo</button>
+        <SheetContent>
+          <SheetTitle>Filter photos</SheetTitle>
+          <SheetDescription>They change right away.</SheetDescription>
+          <SheetClose>Done</SheetClose>
+        </SheetContent>
+        <button>Next page</button>
+      </Sheet>
+    );
+  }
+  const focused = () => document.activeElement?.textContent;
+
+  it("takes the focus, stays open while the page is used, and is part of its tab order", async () => {
+    const user = userEvent.setup();
+    render(<Example />);
+    const trigger = screen.getByRole("button", { name: "Filters" });
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    await user.click(trigger);
+    const sheet = screen.getByRole("dialog", { name: "Filter photos" });
+    expect(document.activeElement).toBe(sheet);
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
+    await expectAccessible();
+
+    await user.tab();
+    expect(focused()).toBe("Done");
+    await user.tab();
+    await user.tab();
+    expect(focused()).toBe("Next page");
+
+    // Escape belongs to the page while the focus is there.
+    await user.click(screen.getByRole("button", { name: "Photo" }));
+    await user.keyboard("{Escape}");
+    expect(screen.getByRole("dialog")).toBe(sheet);
+  });
+
+  it.each(["Done", "Close", "Escape"])("returns the focus after %s", async (way) => {
+    const user = userEvent.setup();
+    const onOpenChange = vi.fn();
+    render(<Example onOpenChange={onOpenChange} />);
+    const trigger = screen.getByRole("button", { name: "Filters" });
+    await user.click(trigger);
+    if (way === "Escape") await user.keyboard("{Escape}");
+    else await user.click(screen.getByRole("button", { name: way }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(document.activeElement).toBe(trigger);
+    expect(onOpenChange.mock.calls).toEqual([[true], [false]]);
+  });
+
+  it("leaves the focus alone when it is open from the start, and its trigger closes it", async () => {
+    const user = userEvent.setup();
+    render(<Example defaultOpen />);
+    expect(document.activeElement).toBe(document.body);
+    await user.click(screen.getByRole("button", { name: "Filters" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 });
