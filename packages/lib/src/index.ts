@@ -52,6 +52,7 @@ export * from "@/components/ui/notification-badge";
 export * from "@/components/ui/pagination";
 export * from "@/components/ui/popover";
 export * from "@/components/ui/progress";
+export * from "@/components/ui/questionnaire";
 export * from "@/components/ui/radio-group";
 export * from "@/components/ui/resizable";
 export * from "@/components/ui/rich-tooltip";

@@ -117,7 +117,7 @@ For spacing, use Tailwind's own classes. Its scale covers every Material step.
 
 | Source | Components |
 |--------|------------|
-| shadcn/ui, restyled | Accordion, Alert, Alert Dialog, Aspect Ratio, Attachment, Avatar, Badge, Breadcrumb, Bubble, Button, Button Group, Calendar, Card, Carousel, Chart, Checkbox, Code Block, Collapsible, Combobox, Command, Context Menu, Dialog, Direction, Drawer, Dropdown Menu, Empty, Field, Hover Card, Input, Input Group, Input OTP, Kbd, Label, Marker, Menubar, Message, Message Scroller, Native Select, Pagination, Popover, Progress, Radio Group, Resizable, Scroll Area, Select, Separator, Sheet, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip, Trace |
+| shadcn/ui, restyled | Accordion, Alert, Alert Dialog, Aspect Ratio, Attachment, Avatar, Badge, Breadcrumb, Bubble, Button, Button Group, Calendar, Card, Carousel, Chart, Checkbox, Code Block, Collapsible, Combobox, Command, Context Menu, Dialog, Direction, Drawer, Dropdown Menu, Empty, Field, Hover Card, Input, Input Group, Input OTP, Kbd, Label, Marker, Menubar, Message, Message Scroller, Native Select, Pagination, Popover, Progress, Questionnaire, Radio Group, Resizable, Scroll Area, Select, Separator, Sheet, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip, Trace |
 | Material only | App Bar (the bottom one is deprecated), Chip, Circular Progress, Date Picker, FAB, FAB Menu, Icon, Icon Button, List, Navigation Bar, Navigation Drawer (deprecated), Navigation Item, Navigation Rail, Notification Badge, Rich Tooltip, Scroll Field, Search, Segmented Button (deprecated), Shape, Split Button, Text Field, Time Picker, Toolbar |
 
 The chart needs Recharts, so it has [its own import](#charts). So do the [colors for code](#code), which need Shiki.
@@ -284,6 +284,45 @@ const config = { visitors: { label: "Visitors", color: "var(--chart-1)" } };
 - Give an `AttachmentTrigger`, an `AttachmentAction` and `BubbleReactions` with only emoji an `aria-label`. The reactions also need `role="img"`.
 - `Trace` lists the steps an assistant went through. A `TraceCollapsible` holds a step with details, and a `TraceLine` in a link or button is clickable. The `status` of a line is only visible, so say it in the `TraceTitle` too, like "Running the tests" or "The tests failed".
 - The class `shimmer` animates text such as "Thinking" in a `MarkerContent`. It stands still for people who prefer reduced motion.
+
+### Questionnaire
+
+`Questionnaire` is a form that asks one question at a time. `onSubmit` gets the answers as form data, by the `name` of each `QuestionnaireItem`.
+
+```tsx
+<Questionnaire
+  aria-label="Plan a trip"
+  onSubmit={(event) => {
+    event.preventDefault();
+    save(new FormData(event.currentTarget));
+  }}
+>
+  <QuestionnaireProgress />
+  <QuestionnaireItem name="place" required>
+    <QuestionnaireTitle>Where do you want to go?</QuestionnaireTitle>
+    <QuestionnaireChoices>
+      <QuestionnaireChoice value="lake">The lake</QuestionnaireChoice>
+      <QuestionnaireChoice value="sea">The sea</QuestionnaireChoice>
+    </QuestionnaireChoices>
+    <QuestionnaireError />
+  </QuestionnaireItem>
+  <QuestionnaireItem name="bring" multiple>
+    …
+  </QuestionnaireItem>
+  <QuestionnaireActions>
+    <QuestionnairePrevious />
+    <QuestionnaireSkip />
+    <QuestionnaireNext />
+    <QuestionnaireSubmit />
+  </QuestionnaireActions>
+</Questionnaire>
+```
+
+- The choices are radio buttons, or checkboxes with `multiple` on the item. A `QuestionnaireInput` takes an answer in people's own words. Name it with an `aria-label`.
+- Questions that are not `required` can be skipped.
+- `shortcuts` `letters` or `numbers` selects a choice with a key.
+- On a server, pass the questions as `items` too, or the first one only shows once the page has loaded its JavaScript.
+- To translate it, give the buttons and `QuestionnaireError` your own text. `QuestionnaireProgress` takes it as its content, and as `aria-valuetext` and `aria-label` for screen readers.
 
 ### Code
 

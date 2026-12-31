@@ -288,6 +288,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ChartDemos } from "../components/ChartDemos";
 import { ChatDemos } from "../components/ChatDemos";
 import { CodeDemos } from "../components/CodeDemos";
+import { QuestionnaireDemo } from "../components/QuestionnaireDemo";
 import { Demo, Section } from "../components/Showcase";
 
 const images = `${import.meta.env.BASE_URL}src/img`;
@@ -2753,6 +2754,7 @@ function Selection() {
           className="rounded-(--corner-large)"
         />
       </Demo>
+      <QuestionnaireDemo />
     </Section>
   );
 }
