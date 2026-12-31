@@ -286,6 +286,7 @@ import {
 import { createFileRoute } from "@tanstack/react-router";
 
 import { ChartDemos } from "../components/ChartDemos";
+import { ChatDemos } from "../components/ChatDemos";
 import { Demo, Section } from "../components/Showcase";
 
 const images = `${import.meta.env.BASE_URL}src/img`;
@@ -854,6 +855,8 @@ function Communication() {
           Rooms
         </NavigationItem>
       </Demo>
+
+      <ChatDemos />
     </Section>
   );
 }

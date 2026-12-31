@@ -117,7 +117,7 @@ For spacing, use Tailwind's own classes. Its scale covers every Material step.
 
 | Source | Components |
 |--------|------------|
-| shadcn/ui, restyled | Accordion, Alert, Alert Dialog, Aspect Ratio, Avatar, Badge, Breadcrumb, Button, Button Group, Calendar, Card, Carousel, Chart, Checkbox, Collapsible, Combobox, Command, Context Menu, Dialog, Direction, Drawer, Dropdown Menu, Empty, Field, Hover Card, Input, Input Group, Input OTP, Kbd, Label, Menubar, Native Select, Pagination, Popover, Progress, Radio Group, Resizable, Scroll Area, Select, Separator, Sheet, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
+| shadcn/ui, restyled | Accordion, Alert, Alert Dialog, Aspect Ratio, Attachment, Avatar, Badge, Breadcrumb, Bubble, Button, Button Group, Calendar, Card, Carousel, Chart, Checkbox, Collapsible, Combobox, Command, Context Menu, Dialog, Direction, Drawer, Dropdown Menu, Empty, Field, Hover Card, Input, Input Group, Input OTP, Kbd, Label, Marker, Menubar, Message, Message Scroller, Native Select, Pagination, Popover, Progress, Radio Group, Resizable, Scroll Area, Select, Separator, Sheet, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
 | Material only | App Bar (the bottom one is deprecated), Chip, Circular Progress, Date Picker, FAB, FAB Menu, Icon, Icon Button, List, Navigation Bar, Navigation Drawer (deprecated), Navigation Item, Navigation Rail, Notification Badge, Rich Tooltip, Scroll Field, Search, Segmented Button (deprecated), Shape, Split Button, Text Field, Time Picker, Toolbar |
 
 The chart needs Recharts, so it has [its own import](#charts).
@@ -248,6 +248,41 @@ const config = { visitors: { label: "Visitors", color: "var(--chart-1)" } };
 - `--chart-1` to `--chart-5` can be told apart with and without color blindness, in light and dark. Add a legend or labels anyway, so that color is never the only difference.
 - Give every chart an `aria-label`. People can focus it and read its values with the arrow keys. When the exact numbers matter, show them in a `Table` too.
 - In a right-to-left layout, add `reversed` to the horizontal axis and `orientation="right"` to the vertical one.
+
+### Chat
+
+`Message`, `Bubble`, `Marker`, `Attachment` and `MessageScroller` are the parts of a chat. Material 3 has none of them, so they take their colors, corners and type from the theme.
+
+```tsx
+<MessageScrollerProvider autoScroll defaultScrollPosition="end">
+  <MessageScroller className="h-96">
+    <MessageScrollerViewport aria-label="Chat with Ana">
+      <MessageScrollerContent className="p-4">
+        {messages.map(({ id, sender, text }) => (
+          <MessageScrollerItem key={id} messageId={id}>
+            <Message align={sender === "You" ? "end" : "start"}>
+              <MessageContent>
+                <MessageHeader>{sender}</MessageHeader>
+                <Bubble variant={sender === "You" ? "default" : "muted"}>
+                  <BubbleContent>{text}</BubbleContent>
+                </Bubble>
+              </MessageContent>
+            </Message>
+          </MessageScrollerItem>
+        ))}
+      </MessageScrollerContent>
+    </MessageScrollerViewport>
+    <MessageScrollerButton />
+  </MessageScroller>
+</MessageScrollerProvider>
+```
+
+- With `autoScroll`, it stays at the newest message until people scroll up. The `MessageScrollerButton` brings them back. So does `scrollToEnd` from `useMessageScroller`, for example when they send a message.
+- Screen readers hear the messages that are added. They do not notice the side a message is on, so name its sender in a `MessageHeader`, with `className="sr-only"` when it should not show.
+- A `BubbleGroup` holds what one person sent in a row. It keeps the bubbles close together, with small corners between them.
+- The `state` of an `Attachment` is only visible, so say it in its `AttachmentDescription` too, like "Uploading" or "Too large".
+- Give an `AttachmentTrigger`, an `AttachmentAction` and `BubbleReactions` with only emoji an `aria-label`. The reactions also need `role="img"`.
+- The class `shimmer` animates text such as "Thinking" in a `MarkerContent`. It stands still for people who prefer reduced motion.
 
 ### Additions to the shadcn/ui components
 
