@@ -26,6 +26,8 @@ interface TextFieldProps extends Omit<Field.Control.Props, "render"> {
   multiline?: boolean
   /** Element that replaces the box around the input, so popups can line up with it. */
   container?: useRender.RenderProp
+  /** Replaces `Field.Control`, for inputs with their own behavior such as in `NumberField`. */
+  control?: React.ComponentType<Field.Control.Props>
   /** Passed to `Field.Root`, for validation inside a Base UI `Form`. */
   validate?: Field.Root.Props["validate"]
 }
@@ -44,6 +46,7 @@ function TextField({
   trailing,
   multiline = false,
   container,
+  control: Control = Field.Control,
   validate,
   name,
   disabled,
@@ -74,7 +77,7 @@ function TextField({
             </span>
           )}
           <div className="flex min-w-0 grow">
-            <Field.Control
+            <Control
               data-slot="text-field-control"
               placeholder={placeholder}
               render={multiline ? <textarea rows={3} /> : undefined}

@@ -184,6 +184,7 @@ import {
   NativeSelect,
   NativeSelectOptGroup,
   NativeSelectOption,
+  NumberField,
   PasswordField,
   Popover,
   PopoverClose,
@@ -2898,6 +2899,22 @@ function TextInputs() {
             label="Password"
             autoComplete="new-password"
             description="At least 8 characters"
+          />
+          <NumberField
+            variant={variant}
+            label="Guests"
+            defaultValue={2}
+            min={1}
+            max={8}
+            description="Up to 8"
+          />
+          <NumberField
+            variant={variant}
+            label="Budget"
+            min={0}
+            step={50}
+            locale="en-US"
+            format={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }}
           />
           <TextField variant={variant} label="Comments" multiline />
           <TextField variant={variant} label="Disabled" disabled defaultValue="Read only" />
