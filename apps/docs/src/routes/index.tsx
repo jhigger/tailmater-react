@@ -107,6 +107,12 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
   Fab,
   FabMenu,
   FabMenuContent,
@@ -700,6 +706,35 @@ function Communication() {
         <Skeleton className="h-36 rounded-(--corner-medium)" />
         <Skeleton className="h-4" />
         <Skeleton className="h-4 w-4/5" />
+      </Demo>
+
+      <Demo title="Empty" className="flex w-[720px] max-w-full flex-wrap gap-4">
+        <Empty className="min-w-72 border">
+          <EmptyHeader>
+            <EmptyMedia>
+              <Shape shape="cookie-9" className="size-28 [--icon-size:3rem]">
+                <Icon>photo_library</Icon>
+              </Shape>
+            </EmptyMedia>
+            <EmptyTitle>No photos yet</EmptyTitle>
+            <EmptyDescription>Photos you add show up here, on all your devices.</EmptyDescription>
+          </EmptyHeader>
+          <EmptyContent>
+            <Button>Add photos</Button>
+            <Button variant="ghost">Import from another app</Button>
+          </EmptyContent>
+        </Empty>
+        <Empty className="min-w-72 border">
+          <EmptyHeader>
+            <EmptyMedia variant="icon">
+              <Icon>search_off</Icon>
+            </EmptyMedia>
+            <EmptyTitle>No results</EmptyTitle>
+            <EmptyDescription>
+              Try a shorter word, or <a href="#communication">look in all albums</a>.
+            </EmptyDescription>
+          </EmptyHeader>
+        </Empty>
       </Demo>
 
       <Demo title="Badges" className="flex flex-col items-start gap-2">
