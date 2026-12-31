@@ -1,5 +1,14 @@
 # @tailmater/react
 
+## 0.10.1
+
+### Patch Changes
+
+- eb2216e: Return the label of an empty `Select` to its place after a click outside the list
+- 0380696: Fix the page jumping back when it is scrolled up to a `MessageScroller`
+- d22752d: Stop the animations of `Progress`, `CircularProgress` and `Spinner` while they are out of view. They slowed down the whole page
+- 54ad862: Make the label of `Select` and `TextField` move smoothly
+
 ## 0.10.0
 
 ### Minor Changes
