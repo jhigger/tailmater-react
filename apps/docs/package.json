@@ -20,6 +20,7 @@
     "react-dom": "catalog:",
     "react-is": "^19.2.0",
     "recharts": "catalog:",
+    "shiki": "catalog:",
     "vite": "catalog:"
   },
   "devDependencies": {

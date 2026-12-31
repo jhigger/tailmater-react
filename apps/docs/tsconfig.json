@@ -16,7 +16,8 @@
       "~/*": ["./src/*"],
       "@/*": ["../../packages/lib/src/*"],
       "@tailmater/react": ["../../packages/lib/src/index.ts"],
-      "@tailmater/react/chart": ["../../packages/lib/src/chart.ts"]
+      "@tailmater/react/chart": ["../../packages/lib/src/chart.ts"],
+      "@tailmater/react/highlight": ["../../packages/lib/src/highlight.ts"]
     }
   },
   "include": ["src", "vite.config.ts"]

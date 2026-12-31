@@ -37,6 +37,10 @@
       "types": "./dist/chart.d.ts",
       "import": "./dist/chart.js"
     },
+    "./highlight": {
+      "types": "./dist/highlight.d.ts",
+      "import": "./dist/highlight.js"
+    },
     "./theme.css": "./dist/theme.css",
     "./package.json": "./package.json"
   },
@@ -78,6 +82,7 @@
     "react-is": "^19.2.0",
     "recharts": "catalog:",
     "shadcn": "^4.24.1",
+    "shiki": "catalog:",
     "tailwindcss": "catalog:",
     "typescript": "^5.9.3",
     "vite": "catalog:",
@@ -87,10 +92,14 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "recharts": "^3.8.0",
+    "shiki": "^4.0.0",
     "tailwindcss": "^4.0.0"
   },
   "peerDependenciesMeta": {
     "recharts": {
+      "optional": true
+    },
+    "shiki": {
       "optional": true
     }
   }

@@ -45,6 +45,7 @@ export default defineConfig({
     alias: [
       { find: /^@tailmater\/react$/, replacement: lib("index.ts") },
       { find: /^@tailmater\/react\/chart$/, replacement: lib("chart.ts") },
+      { find: /^@tailmater\/react\/highlight$/, replacement: lib("highlight.ts") },
       { find: /^@\//, replacement: lib("") },
     ],
   },

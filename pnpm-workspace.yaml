@@ -12,6 +12,7 @@ catalog:
   react: ^19.2.0
   react-dom: ^19.2.0
   recharts: ^3.8.0
+  shiki: ^4.8.3
   tailwindcss: ^4.3.5
   vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
   vite-plus: 1.12.0

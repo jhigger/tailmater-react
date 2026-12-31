@@ -71,6 +71,9 @@ const CalendarIcon = createIcon(
 const CheckIcon = createIcon(
   "M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"
 )
+const CopyIcon = createIcon(
+  "M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2m0 16H8V7h11z"
+)
 const MenuIcon = createIcon("M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z")
 const MenuOpenIcon = createIcon(
   "M3 18h13v-2H3v2zm0-5h10v-2H3v2zm0-7v2h13V6H3zm18 9.59L17.42 12 21 8.41 19.59 7l-5 5 5 5L21 15.59z"
@@ -141,6 +144,7 @@ export {
   ChevronUpIcon,
   CircleCheckIcon,
   ClockIcon,
+  CopyIcon,
   InfoIcon,
   KeyboardIcon,
   Loader2Icon,

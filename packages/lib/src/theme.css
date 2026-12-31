@@ -216,6 +216,14 @@
   --chart-4: #a73c59;
   --chart-5: #236000;
 
+  /*
+   * Highlighted code, together with `--primary` for keywords. They have a contrast of 4.5:1 on
+   * every line of a `CodeBlock`. Check that again when changing one.
+   */
+  --code-string: #236000;
+  --code-constant: #7a4a00;
+  --code-function: #00575c;
+
   --surface-container-lowest: #ffffff;
   --surface-container-low: #f8f3f9;
   --surface-container: #f3eef7;
@@ -271,6 +279,10 @@
   --chart-3: #b67237;
   --chart-4: #fe9db4;
   --chart-5: #92bd54;
+
+  --code-string: #a9d36c;
+  --code-constant: #f2bc82;
+  --code-function: #7fd3d8;
 
   --surface-container-lowest: #0f0d13;
   --surface-container-low: #26242a;
